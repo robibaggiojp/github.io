@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>よみものリーダー</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <p><a href="index.html">← 一覧にもどる</a></p>
+    <h1 id="story-title">読み込み中...</h1>
+    <p style="font-size: 0.875rem; color: var(--muted);">
+      ※ 文をタップで和訳表示 ／ 青い下線の単語をタップで意味を表示
+    </p>
+
+    <div class="controls">
+      <div class="mode-group">
+        <button class="mode-btn active" data-mode="plain">ふつう</button>
+        <button class="mode-btn" data-mode="slash">スラッシュ</button>
+        <button class="mode-btn" data-mode="parallel">対訳</button>
+      </div>
+      <button id="speak-btn" class="btn-outline">🔊 音声</button>
+    </div>
+
+    <main id="reader" class="article-card"></main>
+
+    <div class="done-area">
+      <button id="done-btn" class="btn-primary">✓ 読み終わった！（一覧へもどる）</button>
+    </div>
+  </div>
+
+  <!-- 単語の意味ポップアップ -->
+  <div id="vocab-popup" class="vocab-popup">
+    <div>
+      <strong id="vocab-word"></strong>：<span id="vocab-meaning"></span>
+    </div>
+    <button id="vocab-close" style="background:transparent; color:#cbd5e0; padding:2px 6px;">✕</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const storyId = params.get("id") || "001";
+
+    let storyData = null;
+    let currentMode = "plain";
+    const openSentences = new Set();
+
+    const readerEl = document.getElementById("reader");
+    const titleEl = document.getElementById("story-title");
+    const vocabPopup = document.getElementById("vocab-popup");
+
+    async function init() {
+      // 安全のため英数字とハイフンのみ許可
+      if (!/^[a-zA-Z0-9_-]+$/.test(storyId)) {
+        readerEl.textContent = "不正な記事IDです。";
+        return;
+      }
+      try {
+        const res = await fetch(`data/${storyId}.json`);
+        if (!res.ok) throw new Error("Not found");
+        storyData = await res.json();
+        document.title = storyData.title;
+        titleEl.textContent = storyData.title;
+        render();
+      } catch (e) {
+        readerEl.textContent = "記事データが見つかりませんでした。";
+      }
+    }
+
+    function showVocab(word, meaning) {
+      document.getElementById("vocab-word").textContent = word;
+      document.getElementById("vocab-meaning").textContent = meaning;
+      vocabPopup.classList.add("show");
+    }
+
+    document.getElementById("vocab-close").addEventListener("click", () => {
+      vocabPopup.classList.remove("show");
+    });
+
+    function render() {
+      if (!storyData) return;
+      readerEl.innerHTML = "";
+      const vocab = storyData.vocab || {};
+      const showSlash = currentMode === "slash" || currentMode === "parallel";
+
+      storyData.paragraphs.forEach((paragraph, pIdx) => {
+        const pEl = document.createElement("div");
+        pEl.className = "paragraph";
+
+        paragraph.forEach((sentence, sIdx) => {
+          const id = `${pIdx}-${sIdx}`;
+          const isParallel = currentMode === "parallel";
+          const isOpen = openSentences.has(id);
+          const showJa = isParallel || isOpen;
+
+          const blockEl = document.createElement("span");
+          blockEl.className = "sentence-block";
+          if (showJa) blockEl.classList.add("has-ja");
+          if (isOpen && !isParallel) blockEl.classList.add("is-open");
+
+          const enEl = document.createElement("span");
+          enEl.className = "en-text";
+
+          // スラッシュ色分け＆単語辞書ハイライト
+          const text = showSlash ? sentence.slash : sentence.en;
+          const tokens = text.split(" ");
+          tokens.forEach((token, idx) => {
+            if (token === "/") {
+              const slashEl = document.createElement("span");
+              slashEl.className = "slash";
+              slashEl.textContent = "/";
+              enEl.appendChild(slashEl);
+            } else {
+              const cleanWord = token.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, "");
+              if (vocab[cleanWord]) {
+                const wordEl = document.createElement("span");
+                wordEl.className = "vocab-word";
+                wordEl.textContent = token;
+                wordEl.addEventListener("click", (e) => {
+                  e.stopPropagation(); // 文の和訳開閉を止めて単語の意味だけ出す
+                  showVocab(cleanWord, vocab[cleanWord]);
+                });
+                enEl.appendChild(wordEl);
+              } else {
+                enEl.appendChild(document.createTextNode(token));
+              }
+            }
+            if (idx < tokens.length - 1) {
+              enEl.appendChild(document.createTextNode(" "));
+            }
+          });
+
+          // 1タップで和訳開閉
+          enEl.addEventListener("click", () => {
+            if (currentMode === "parallel") return;
+            openSentences.has(id) ? openSentences.delete(id) : openSentences.add(id);
+            render();
+          });
+
+          const jaEl = document.createElement("div");
+          jaEl.className = "ja-text";
+          jaEl.textContent = sentence.ja;
+
+          blockEl.appendChild(enEl);
+          blockEl.appendChild(jaEl);
+          pEl.appendChild(blockEl);
+          if (!showJa) pEl.appendChild(document.createTextNode(" "));
+        });
+
+        readerEl.appendChild(pEl);
+      });
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    // 音声読み上げ
+    const speakBtn = document.getElementById("speak-btn");
+    speakBtn.addEventListener("click", () => {
+      if (!storyData || !("speechSynthesis" in window)) return;
+      if (speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+        speakBtn.textContent = "🔊 音声";
+        return;
+      }
+      const fullText = storyData.paragraphs.flat().map((s) => s.en).join(" ");
+      const uttr = new SpeechSynthesisUtterance(fullText);
+      uttr.lang = "en-US";
+      uttr.rate = 0.9;
+      uttr.onend = () => (speakBtn.textContent = "🔊 音声");
+      speakBtn.textContent = "⏹ 停止";
+      speechSynthesis.speak(uttr);
+    });
+
+    // 読了ボタン
+    document.getElementById("done-btn").addEventListener("click", () => {
+      const readIds = JSON.parse(localStorage.getItem("read_articles") || "[]");
+      if (!readIds.includes(storyId)) {
+        readIds.push(storyId);
+        localStorage.setItem("read_articles", JSON.stringify(readIds));
+      }
+      window.location.href = "index.html";
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    });
+
+    init();
+  </script>
+</body>
+</html>
