@@ -1,0 +1,148 @@
+```json
+{
+  "id": "university-education-ai-01",
+  "title": "The Value of University Education in the AI Era",
+  "level": "Advanced",
+  "vocab": {
+    "institution": "機関、施設",
+    "abundance": "豊富さ、大量",
+    "consequence": "結果、影響",
+    "cognitive": "認知の",
+    "cultivate": "育む、養う",
+    "virtually": "事実上、ほとんど",
+    "dehumanize": "非人間的に扱う",
+    "intergenerational": "世代間の",
+    "contradictory": "矛盾する",
+    "isolated": "孤立した"
+  },
+  "paragraphs": [
+    [
+      {
+        "en": "Across the United States, people are questioning the value and role of university education, and institutions are experiencing a crisis in public trust.",
+        "slash": "Across the United States, / people are questioning / the value and role of university education, / and institutions are experiencing / a crisis in public trust.",
+        "ja": "アメリカ全土で、人々は大学教育の価値と役割に疑問を投げかけており、教育機関は社会的信用の危機を経験している。"
+      },
+      {
+        "en": "On top of that, some are convinced that AI will break university education, while others worry about its negative influence and ask whether the mind-expanding purpose and qualities of a university are gone forever.",
+        "slash": "On top of that, / some are convinced / that AI will break university education, / while others worry about / its negative influence / and ask / whether the mind-expanding purpose and qualities of a university / are gone forever.",
+        "ja": "その上、AIが大学教育を破壊すると確信している人もいれば、AIの悪影響を懸念し、精神を拡張するという大学の目的や特質が永遠に失われてしまったのではないかと問う人もいる。"
+      }
+    ],
+    [
+      {
+        "en": "(1) The idea that university education is no longer useful to society, however, means taking an astonishingly narrow view of the true purpose of universities.",
+        "slash": "(1) The idea / that university education is no longer useful / to society, / however, / means taking / an astonishingly narrow view / of the true purpose of universities.",
+        "ja": "しかしながら、大学教育はもはや社会にとって役に立たないという考えは、大学の真の目的について驚くほど狭い見方をしていることを意味する。"
+      },
+      {
+        "en": "University education is not merely the transfer of knowledge.",
+        "slash": "University education / is not merely / the transfer of knowledge.",
+        "ja": "大学教育は単なる知識の伝達ではない。"
+      },
+      {
+        "en": "We live in an age of informational abundance; we are flooded with readily available data but lacking the ability to judge, communication skills, and an understanding of others.",
+        "slash": "We live in an age / of informational abundance; / we are flooded / with readily available data / but lacking the ability to judge, / communication skills, / and an understanding of others.",
+        "ja": "私たちは情報が豊かな時代に生きており、すぐに利用できるデータに溢れているが、判断力やコミュニケーション能力、他者への理解が不足している。"
+      }
+    ],
+    [
+      {
+        "en": "As a *cognitive scientist, I have studied (2) the consequences of excessive information.",
+        "slash": "As a *cognitive scientist, / I have studied / (2) the consequences / of excessive information.",
+        "ja": "認知科学者として、私は過剰な情報がもたらす結果について研究してきた。"
+      },
+      {
+        "en": "We are in a state of constant information overload.",
+        "slash": "We are in a state / of constant information overload.",
+        "ja": "私たちは常に情報過多の状態にある。"
+      },
+      {
+        "en": "Research shows that the cognitive burden of lots of information coming at us at the same time can negatively affect our brains and, ultimately, our performance — especially when we are not experts in the topics that we now encounter daily.",
+        "slash": "Research shows / that the cognitive burden / of lots of information / coming at us at the same time / can negatively affect our brains / and, ultimately, our performance / — especially / when we are not experts / in the topics / that we now encounter daily.",
+        "ja": "同時に大量の情報が押し寄せることによる認知的負荷は、脳に悪影響を及ぼし、最終的にはパフォーマンスにも悪影響を及ぼす可能性があることが研究で示されている。特に、私たちが現在日常的に直面しているトピックの専門家ではない場合はそうである。"
+      }
+    ],
+    [
+      {
+        "en": "Despite the reforms that our institutions of university education must begin in order to ensure that we are teaching our students how to think and not what to think, a four-year *residential-college experience ( 3 ) one of the most powerful environments for cultivating human qualities.",
+        "slash": "Despite the reforms / that our institutions of university education must begin / in order to ensure / that we are teaching our students / how to think / and not what to think, / a four-year *residential-college experience / ( 3 ) one of the most powerful environments / for cultivating human qualities.",
+        "ja": "学生に「何を考えるか」ではなく「どう考えるか」を確実に教えるために、大学の教育機関が始めなければならない改革があるにもかかわらず、4年間の全寮制大学での経験は、人間としての資質を育むための最も強力な環境の一つである。"
+      }
+    ],
+    [
+      {
+        "en": "As *Dartmouth's president, I see this up close.",
+        "slash": "As *Dartmouth's president, / I see this / up close.",
+        "ja": "ダートマス大学の学長として、私はこれを間近で見ている。"
+      },
+      {
+        "en": "Our small, tight-knit academic community promotes *interdisciplinary collaboration.",
+        "slash": "Our small, tight-knit academic community / promotes / *interdisciplinary collaboration.",
+        "ja": "私たちの小規模で緊密な学術コミュニティは、分野横断型のコラボレーションを促進している。"
+      },
+      {
+        "en": "For more than 20 years, our faculty from different academic fields have co-taught classes and built deep trust with one another and their students.",
+        "slash": "For more than 20 years, / our faculty / from different academic fields / have co-taught classes / and built deep trust / with one another / and their students.",
+        "ja": "20年以上にわたり、さまざまな学問分野の教員が共同で授業を行い、互いに、そして学生たちと深い信頼関係を築いてきた。"
+      },
+      {
+        "en": "It was this trust that allowed them to hold difficult but educational conversations about cultural issues such as religiously driven international conflicts.",
+        "slash": "It was this trust / that allowed them / to hold difficult but educational conversations / about cultural issues / such as religiously driven international conflicts.",
+        "ja": "宗教的な動機による国際紛争のような文化的問題について、困難ではあるが教育的な対話を行うことを可能にしたのは、この信頼関係であった。"
+      },
+      {
+        "en": "(4) This type of dialogue is virtually impossible to produce in online environments, where it is far too easy to dehumanize those with whom we disagree.",
+        "slash": "(4) This type of dialogue / is virtually impossible / to produce / in online environments, / where it is far too easy / to dehumanize / those with whom we disagree.",
+        "ja": "この種の対話は、意見の合わない相手を非人間的に扱うことがあまりにも容易なオンライン環境で生み出すことは事実上不可能である。"
+      }
+    ],
+    [
+      {
+        "en": "We need to create and seek out places that are distinctly human for developing, testing, and debating the ideas that shape our world.",
+        "slash": "We need to create and seek out / places / that are distinctly human / for developing, testing, and debating / the ideas / that shape our world.",
+        "ja": "私たちは、世界を形作るアイデアを構築し、検証し、議論するための、明確に人間らしい場所を作り出し、探し求める必要がある。"
+      },
+      {
+        "en": "Faculty leading small classes characterized by face-to-face learning and an intergenerational exchange of views are needed now more than ever.",
+        "slash": "Faculty / leading small classes / characterized by face-to-face learning / and an intergenerational exchange of views / are needed / now more than ever.",
+        "ja": "対面学習や世代間の意見交換を特徴とする少人数クラスを指導する教員が、今これまで以上に求められている。"
+      },
+      {
+        "en": "The best among them show our students how to hold contradictory thoughts simultaneously, how to argue the merits of viewpoints different from our own, and how to make sense of a complicated world in a meaningful way — something AI has yet to master.",
+        "slash": "The best among them / show our students / how to hold contradictory thoughts / simultaneously, / how to argue the merits / of viewpoints different from our own, / and how to make sense / of a complicated world / in a meaningful way / — something AI has yet to master.",
+        "ja": "その中で最も優れた教員は、相反する考えを同時に抱く方法、自分とは異なる視点の利点を主張する方法、そして複雑な世界を意味のある方法で理解する方法を学生に示している。これはAIがまだ習得していないことである。"
+      }
+    ],
+    [
+      {
+        "en": "(5) The goal of a university is to teach, and allow the opportunity to practice, the important social skills — including thinking critically, understanding emotions, and sharing leadership — that are required to successfully and happily move into adulthood.",
+        "slash": "(5) The goal of a university / is to teach, / and allow the opportunity to practice, / the important social skills / — including thinking critically, understanding emotions, / and sharing leadership — / that are required / to successfully and happily move / into adulthood.",
+        "ja": "大学の目標は、批判的思考、感情の理解、リーダーシップの共有など、成功し幸福に大人になるために必要な重要な社会的スキルを教え、実践する機会を提供することである。"
+      },
+      {
+        "en": "But those skills need practice.",
+        "slash": "But those skills / need practice.",
+        "ja": "しかし、そうしたスキルには実践が必要である。"
+      },
+      {
+        "en": "And right now, students are getting fewer and fewer opportunities to develop them.",
+        "slash": "And right now, / students are getting / fewer and fewer opportunities / to develop them.",
+        "ja": "そして現在、学生がそれらのスキルを伸ばす機会はますます減っている。"
+      }
+    ],
+    [
+      {
+        "en": "Without the skill and will to listen across social and cultural differences, young people risk becoming more isolated, more easily controlled, and less prepared to lead in a democracy.",
+        "slash": "Without the skill and will / to listen / across social and cultural differences, / young people risk / becoming more isolated, / more easily controlled, / and less prepared to lead / in a democracy.",
+        "ja": "社会的、文化的な違いを越えて耳を傾けるスキルと意志がなければ、若者は孤立を深め、より簡単にコントロールされ、民主主義社会でリーダーシップを発揮する準備ができなくなる危険性がある。"
+      },
+      {
+        "en": "If they don't learn how to engage in these practices here, in college, (6) they may not ever.",
+        "slash": "If they don't learn / how to engage in these practices / here, in college, / (6) they may not ever.",
+        "ja": "もし彼らがここ大学でこうした実践に参加する方法を学ばなければ、二度と学ぶことはないかもしれない。"
+      }
+    ]
+  ]
+}
+
+```
