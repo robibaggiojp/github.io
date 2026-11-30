@@ -1,0 +1,1116 @@
+
+
+<!DOCTYPE html>
+<html lang="ja" data-theme="lavender">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- iPad / iPhone ホーム画面追加用の設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Study ToDo">
+  <title>Study ToDo ✨ 毎日の勉強リスト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       テーマカラー定義（5種類）
+       ========================================= */
+    :root, [data-theme="lavender"] {
+      --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --inner-bg: #ffffff;
+      --inner-soft: #f8fafc;
+      --text-main: #334155;
+      --text-sub: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: #eef2ff;
+      --streak-bg: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --streak-text: #c2410c;
+      --progress-gradient: linear-gradient(90deg, #6366f1, #ec4899);
+    }
+
+    [data-theme="mint"] {
+      --bg-gradient: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --inner-bg: #ffffff;
+      --inner-soft: #f0fdf4;
+      --text-main: #1e3a2f;
+      --text-sub: #52796f;
+      --border-color: #d1fae5;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: #ecfdf5;
+      --streak-bg: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --streak-text: #c2410c;
+      --progress-gradient: linear-gradient(90deg, #10b981, #3b82f6);
+    }
+
+    [data-theme="peach"] {
+      --bg-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --inner-bg: #ffffff;
+      --inner-soft: #fff7ed;
+      --text-main: #4a2c2a;
+      --text-sub: #8c625e;
+      --border-color: #fed7aa;
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --accent-soft: #fff1f2;
+      --streak-bg: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --streak-text: #be123c;
+      --progress-gradient: linear-gradient(90deg, #f43f5e, #fb923c);
+    }
+
+    [data-theme="latte"] {
+      --bg-gradient: linear-gradient(135deg, #f5efe6 0%, #e8dfca 100%);
+      --card-bg: rgba(255, 253, 249, 0.92);
+      --inner-bg: #ffffff;
+      --inner-soft: #faf7f2;
+      --text-main: #4a3f35;
+      --text-sub: #8b7e74;
+      --border-color: #e6dfd5;
+      --accent: #a67c52;
+      --accent-hover: #8c6239;
+      --accent-soft: #f6efe8;
+      --streak-bg: linear-gradient(135deg, #fef3c7, #fde68a);
+      --streak-text: #92400e;
+      --progress-gradient: linear-gradient(90deg, #a67c52, #d4a373);
+    }
+
+    [data-theme="midnight"] {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --card-bg: rgba(30, 41, 59, 0.88);
+      --inner-bg: #1e293b;
+      --inner-soft: #0f172a;
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --border-color: #334155;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: rgba(129, 140, 248, 0.18);
+      --streak-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(234, 88, 12, 0.15));
+      --streak-text: #fdba74;
+      --progress-gradient: linear-gradient(90deg, #818cf8, #f472b6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 14px 50px;
+      color: var(--text-main);
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.3s ease;
+    }
+
+    /* トップバー（日付＆テーマ切替） */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .date-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--inner-bg);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .theme-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-btn:hover { transform: scale(1.15); }
+    .theme-btn.active {
+      border-color: var(--text-main);
+      transform: scale(1.15);
+    }
+    .t-lavender { background: linear-gradient(135deg, #c084fc, #60a5fa); }
+    .t-mint     { background: linear-gradient(135deg, #4ade80, #10b981); }
+    .t-peach    { background: linear-gradient(135deg, #fda4af, #fb923c); }
+    .t-latte    { background: linear-gradient(135deg, #d6ccc2, #a67c52); }
+    .t-midnight { background: linear-gradient(135deg, #334155, #0f172a); }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cheer-msg {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* 共通の内部カード */
+    .card-box {
+      background: var(--inner-bg);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    /* =========================================
+       連続日数（ストリーク）カード
+       ========================================= */
+    .streak-card {
+      background: var(--streak-bg);
+      border-color: rgba(251, 146, 60, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .streak-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .streak-fire {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .streak-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--streak-text);
+      opacity: 0.85;
+    }
+
+    .streak-count {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--streak-text);
+    }
+
+    .streak-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      color: #c2410c;
+    }
+
+    [data-theme="midnight"] .streak-badge {
+      background: rgba(15, 23, 42, 0.6);
+      color: #fdba74;
+    }
+
+    .streak-badge.done {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    @keyframes bump {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .bump { animation: bump 0.4s ease; }
+
+    /* =========================================
+       目標日カウントダウン
+       ========================================= */
+    .countdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .countdown-display {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .cd-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .cd-days {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 2px;
+    }
+
+    .cd-edit-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .countdown-form {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .countdown-form.open { display: flex; }
+
+    .cd-inputs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cd-inputs input {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--inner-soft);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .cd-save-btn {
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       今日の進捗バー
+       ========================================= */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-percent {
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--inner-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-gradient);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .complete-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* =========================================
+       ToDo入力＆リスト
+       ========================================= */
+    .input-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    select, input[type="text"] {
+      padding: 12px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--inner-bg);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select { font-weight: 700; cursor: pointer; }
+    input[type="text"] { flex: 1; }
+    select:focus, input[type="text"]:focus { border-color: var(--accent); }
+
+    .add-btn {
+      padding: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .add-btn:hover { background: var(--accent-hover); }
+    .add-btn:active { transform: scale(0.98); }
+
+    .auto-reset-notice {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 10px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      background: var(--inner-soft);
+      border-radius: 14px;
+      border: 2px dashed var(--border-color);
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s ease;
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .todo-item.completed { opacity: 0.65; }
+
+    .checkbox-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .checkbox-wrapper input {
+      position: absolute;
+      opacity: 0;
+      height: 0;
+      width: 0;
+    }
+
+    .checkmark {
+      height: 26px;
+      width: 26px;
+      background-color: var(--inner-soft);
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .checkbox-wrapper input:checked ~ .checkmark {
+      background-color: #10b981;
+      border-color: #10b981;
+      transform: scale(1.05);
+    }
+
+    .checkmark:after {
+      content: "";
+      display: none;
+      width: 6px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    .checkbox-wrapper input:checked ~ .checkmark:after { display: block; }
+
+    .subject-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .sub-math { background: #dbeafe; color: #1d4ed8; }
+    .sub-eng  { background: #fce7f3; color: #be185d; }
+    .sub-jpn  { background: #ffedd5; color: #c2410c; }
+    .sub-sci  { background: #dcfce7; color: #15803d; }
+    .sub-soc  { background: #fef3c7; color: #b45309; }
+    .sub-oth  { background: #f3e8ff; color: #7e22ce; }
+
+    .todo-text {
+      flex: 1;
+      font-size: 1rem;
+      word-break: break-word;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .delete-btn:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* 下部アクション（使い回しボタンなど） */
+    .footer-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .uncheck-all-btn {
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .uncheck-all-btn:active { transform: scale(0.97); }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .input-row { flex-direction: column; }
+      .app-container { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- 日付 & カラー変更 -->
+    <div class="top-bar">
+      <div class="date-badge" id="today-date"></div>
+      <div class="theme-picker" title="色合いを変更">
+        <button class="theme-btn t-lavender" data-theme="lavender" aria-label="ラベンダー"></button>
+        <button class="theme-btn t-mint" data-theme="mint" aria-label="ミント"></button>
+        <button class="theme-btn t-peach" data-theme="peach" aria-label="ピーチ"></button>
+        <button class="theme-btn t-latte" data-theme="latte" aria-label="ラテ"></button>
+        <button class="theme-btn t-midnight" data-theme="midnight" aria-label="ダーク"></button>
+      </div>
+    </div>
+
+    <header>
+      <h1>Study ToDo ✏️</h1>
+      <p class="cheer-msg" id="cheer-msg"></p>
+    </header>
+
+    <!-- 🔥 連続日数（ストリーク） -->
+    <div class="card-box streak-card" id="streak-card">
+      <div class="streak-left">
+        <div class="streak-fire">🔥</div>
+        <div>
+          <div class="streak-title">連続勉強記録</div>
+          <div class="streak-count"><span id="streak-num">0</span> 日連続</div>
+        </div>
+      </div>
+      <div class="streak-badge" id="streak-badge">今日あと1つチェック！</div>
+    </div>
+
+    <!-- 🎯 目標日カウントダウン -->
+    <div class="card-box">
+      <div class="countdown-header">
+        <div class="countdown-display" id="cd-display">
+          <span class="cd-label">🎯 テストや目標日を設定しよう</span>
+        </div>
+        <button class="cd-edit-btn" id="cd-toggle-btn">設定</button>
+      </div>
+      <form class="countdown-form" id="cd-form">
+        <div class="cd-inputs">
+          <input type="text" id="cd-title-input" placeholder="例：期末テスト" maxlength="20">
+          <input type="date" id="cd-date-input">
+        </div>
+        <button type="submit" class="cd-save-btn">カウントダウンを保存</button>
+      </form>
+    </div>
+
+    <!-- 📊 今日の進捗 -->
+    <div class="card-box">
+      <div class="progress-header">
+        <span id="progress-count">0 / 0 完了</span>
+        <span class="progress-percent" id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="complete-banner" id="complete-banner">
+        🎉 今日の目標コンプリート！お疲れさま！
+      </div>
+    </div>
+
+    <!-- ✏️ ToDo入力フォーム -->
+    <form class="input-form" id="todo-form">
+      <div class="input-row">
+        <select id="subject-select" aria-label="教科">
+          <option value="eng">英語</option>
+          <option value="math">数学</option>
+          <option value="jpn">国語</option>
+          <option value="sci">理科</option>
+          <option value="soc">社会</option>
+          <option value="oth">その他</option>
+        </select>
+        <input type="text" id="todo-input" placeholder="例：英単語を1ページ覚える" required>
+      </div>
+      <button type="submit" class="add-btn">＋ リストに追加する</button>
+    </form>
+
+    <div class="auto-reset-notice" id="auto-reset-notice">
+      ☀️ おはよう！新しい日のためにチェックをリセットしたよ
+    </div>
+
+    <!-- 📋 ToDoリスト -->
+    <ul class="todo-list" id="todo-list"></ul>
+
+    <!-- 使い回し・整理ボタン -->
+    <div class="footer-actions" id="footer-actions" style="display: none;">
+      <button class="uncheck-all-btn" id="uncheck-all-btn">🔄 チェックを全部外す</button>
+      <button class="clear-btn" id="clear-completed-btn">チェック済みを削除</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       日付ユーティリティ（日本時間でズレないように取得）
+       ========================================= */
+    function getLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const now = new Date();
+    const todayStr = getLocalDateStr(now);
+    const yesterdayObj = new Date(now);
+    yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+    const yesterdayStr = getLocalDateStr(yesterdayObj);
+
+    const days = ['日', '月', '火', '水', '木', '金', '土'];
+    document.getElementById('today-date').textContent =
+      `${now.getMonth() + 1}月${now.getDate()}日 (${days[now.getDay()]})`;
+
+    const CHEER_MESSAGES = [
+      "今日もコツコツ、一歩ずつ前進しよう！✨",
+      "毎日1つでもチェックできたら大成功💪",
+      "やった分だけチェックが増えるのを楽しもう！",
+      "昨日の自分よりちょっとレベルアップ🚀",
+      "自分のペースでサクッと終わらせよう☕"
+    ];
+    document.getElementById('cheer-msg').textContent =
+      CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
+
+    /* =========================================
+       テーマ管理
+       ========================================= */
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    function applyTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('study_theme_v1', themeName);
+      themeBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === themeName);
+      });
+    }
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+    applyTheme(localStorage.getItem('study_theme_v1') || 'lavender');
+
+    /* =========================================
+       連続日数（ストリーク）管理
+       ========================================= */
+    const streakCard = document.getElementById('streak-card');
+    const streakNum = document.getElementById('streak-num');
+    const streakBadge = document.getElementById('streak-badge');
+
+    let streakData = JSON.parse(localStorage.getItem('study_streak_v1')) || {
+      count: 0,
+      lastActiveDate: null
+    };
+
+    // 今日でも昨日でもない場合は連続が途切れているため0にリセット
+    if (streakData.lastActiveDate !== todayStr && streakData.lastActiveDate !== yesterdayStr) {
+      streakData.count = 0;
+      localStorage.setItem('study_streak_v1', JSON.stringify(streakData));
+    }
+
+    function renderStreak(animate = false) {
+      streakNum.textContent = streakData.count;
+      if (streakData.lastActiveDate === todayStr) {
+        streakBadge.textContent = '✨ 今日も達成！';
+        streakBadge.classList.add('done');
+      } else if (streakData.count > 0) {
+        streakBadge.textContent = `あと1つで${streakData.count + 1}日目！`;
+        streakBadge.classList.remove('done');
+      } else {
+        streakBadge.textContent = '1つチェックでスタート！';
+        streakBadge.classList.remove('done');
+      }
+
+      if (animate) {
+        streakCard.classList.remove('bump');
+        void streakCard.offsetWidth; // アニメーション再再生用
+        streakCard.classList.add('bump');
+      }
+    }
+
+    function recordDailyActivity() {
+      if (streakData.lastActiveDate === todayStr) return; // 今日はすでに達成済み
+
+      if (streakData.lastActiveDate === yesterdayStr) {
+        streakData.count += 1;
+      } else {
+        streakData.count = 1;
+      }
+      streakData.lastActiveDate = todayStr;
+      localStorage.setItem('study_streak_v1', JSON.stringify(streakData));
+      renderStreak(true);
+    }
+
+    renderStreak();
+
+    /* =========================================
+       目標日カウントダウン
+       ========================================= */
+    const cdDisplay = document.getElementById('cd-display');
+    const cdToggleBtn = document.getElementById('cd-toggle-btn');
+    const cdForm = document.getElementById('cd-form');
+    const cdTitleInput = document.getElementById('cd-title-input');
+    const cdDateInput = document.getElementById('cd-date-input');
+
+    let countdownData = JSON.parse(localStorage.getItem('study_countdown_v1')) || null;
+
+    function renderCountdown() {
+      cdDisplay.innerHTML = '';
+      if (!countdownData || !countdownData.date) {
+        const span = document.createElement('span');
+        span.className = 'cd-label';
+        span.textContent = '🎯 テストや目標の日を設定してみよう';
+        cdDisplay.appendChild(span);
+        return;
+      }
+
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const targetDate = new Date(countdownData.date + 'T00:00:00');
+      const diffDays = Math.round((targetDate - todayStart) / (1000 * 60 * 60 * 24));
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'cd-label';
+      const titleText = countdownData.title || '目標の日';
+
+      if (diffDays > 0) {
+        titleSpan.textContent = `🎯 ${titleText} まで あと `;
+        const numSpan = document.createElement('span');
+        numSpan.className = 'cd-days';
+        numSpan.textContent = diffDays;
+        const unitSpan = document.createElement('span');
+        unitSpan.className = 'cd-label';
+        unitSpan.textContent = '日！';
+        cdDisplay.append(titleSpan, numSpan, unitSpan);
+      } else if (diffDays === 0) {
+        titleSpan.textContent = `🔥 今日が「${titleText}」本番！応援してるよ！`;
+        cdDisplay.appendChild(titleSpan);
+      } else {
+        titleSpan.textContent = `✨ 「${titleText}」お疲れさま！次の目標を設定しよう`;
+        cdDisplay.appendChild(titleSpan);
+      }
+    }
+
+    cdToggleBtn.addEventListener('click', () => {
+      cdForm.classList.toggle('open');
+      if (countdownData) {
+        cdTitleInput.value = countdownData.title || '';
+        cdDateInput.value = countdownData.date || '';
+      }
+    });
+
+    cdForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!cdDateInput.value) return;
+      countdownData = {
+        title: cdTitleInput.value.trim() || '目標の日',
+        date: cdDateInput.value
+      };
+      localStorage.setItem('study_countdown_v1', JSON.stringify(countdownData));
+      cdForm.classList.remove('open');
+      renderCountdown();
+    });
+
+    renderCountdown();
+
+    /* =========================================
+       ToDoリスト（毎日使い回し対応）
+       ========================================= */
+    const todoForm = document.getElementById('todo-form');
+    const subjectSelect = document.getElementById('subject-select');
+    const todoInput = document.getElementById('todo-input');
+    const todoList = document.getElementById('todo-list');
+    const progressCount = document.getElementById('progress-count');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressFill = document.getElementById('progress-fill');
+    const completeBanner = document.getElementById('complete-banner');
+    const footerActions = document.getElementById('footer-actions');
+    const uncheckAllBtn = document.getElementById('uncheck-all-btn');
+    const clearCompletedBtn = document.getElementById('clear-completed-btn');
+    const autoResetNotice = document.getElementById('auto-reset-notice');
+
+    const SUBJECTS = {
+      eng: { label: '英語', class: 'sub-eng' },
+      math: { label: '数学', class: 'sub-math' },
+      jpn: { label: '国語', class: 'sub-jpn' },
+      sci: { label: '理科', class: 'sub-sci' },
+      soc: { label: '社会', class: 'sub-soc' },
+      oth: { label: 'その他', class: 'sub-oth' }
+    };
+
+    let todos = JSON.parse(localStorage.getItem('study_todos_v1')) || [];
+    let wasAllCompleted = false;
+
+    function saveTodos() {
+      localStorage.setItem('study_todos_v1', JSON.stringify(todos));
+    }
+
+    // 日付が変わっていたらチェックだけ自動で全部外す（リスト内容は使い回す）
+    const lastOpenedDate = localStorage.getItem('study_last_opened_v1');
+    if (lastOpenedDate && lastOpenedDate !== todayStr) {
+      const hadCompleted = todos.some(t => t.completed);
+      if (hadCompleted) {
+        todos = todos.map(t => ({ ...t, completed: false }));
+        saveTodos();
+        autoResetNotice.style.display = 'block';
+      }
+    }
+    localStorage.setItem('study_last_opened_v1', todayStr);
+
+    function renderTodos() {
+      todoList.innerHTML = '';
+
+      if (todos.length === 0) {
+        todoList.innerHTML = `<li class="empty-state">まだ予定がありません。<br>毎日やる勉強リストを登録してみよう！✍️</li>`;
+      } else {
+        todos.forEach((todo) => {
+          const li = document.createElement('li');
+          li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+
+          const label = document.createElement('label');
+          label.className = 'checkbox-wrapper';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = todo.completed;
+          checkbox.addEventListener('change', () => toggleTodo(todo.id));
+          const checkmark = document.createElement('span');
+          checkmark.className = 'checkmark';
+          label.append(checkbox, checkmark);
+
+          const subInfo = SUBJECTS[todo.subject] || SUBJECTS.oth;
+          const badge = document.createElement('span');
+          badge.className = `subject-badge ${subInfo.class}`;
+          badge.textContent = subInfo.label;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'todo-text';
+          textSpan.textContent = todo.text;
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'delete-btn';
+          delBtn.textContent = '×';
+          delBtn.title = '削除';
+          delBtn.addEventListener('click', () => deleteTodo(todo.id));
+
+          li.append(label, badge, textSpan, delBtn);
+          todoList.appendChild(li);
+        });
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = todos.length;
+      const completed = todos.filter(t => t.completed).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      progressCount.textContent = `${completed} / ${total} 完了`;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+      footerActions.style.display = completed > 0 ? 'flex' : 'none';
+
+      if (total > 0 && completed === total) {
+        completeBanner.style.display = 'block';
+        if (!wasAllCompleted) {
+          launchConfetti();
+          wasAllCompleted = true;
+        }
+      } else {
+        completeBanner.style.display = 'none';
+        wasAllCompleted = false;
+      }
+    }
+
+    todoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) return;
+
+      todos.push({
+        id: Date.now(),
+        subject: subjectSelect.value,
+        text: text,
+        completed: false
+      });
+      todoInput.value = '';
+      saveTodos();
+      renderTodos();
+    });
+
+    function toggleTodo(id) {
+      let checkedNow = false;
+      todos = todos.map(t => {
+        if (t.id === id) {
+          checkedNow = !t.completed;
+          return { ...t, completed: checkedNow };
+        }
+        return t;
+      });
+      if (checkedNow) {
+        recordDailyActivity();
+      }
+      saveTodos();
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      saveTodos();
+      renderTodos();
+    }
+
+    // 🔄 チェックだけ全部外す（リスト使い回し）
+    uncheckAllBtn.addEventListener('click', () => {
+      todos = todos.map(t => ({ ...t, completed: false }));
+      saveTodos();
+      renderTodos();
+    });
+
+    // チェック済みをリストから削除
+    clearCompletedBtn.addEventListener('click', () => {
+      todos = todos.filter(t => !t.completed);
+      saveTodos();
+      renderTodos();
+    });
+
+    /* =========================================
+       紙吹雪エフェクト
+       ========================================= */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#3b82f6'];
+      const particles = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: Math.random() * 8 + 6,
+        h: Math.random() * 5 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 4 + 3,
+        vx: (Math.random() - 0.5) * 4,
+        angle: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 10
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 160) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    renderTodos();
+  </script>
+</body>
+</html>
+
