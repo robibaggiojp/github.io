@@ -3,7 +3,15 @@
     "id": "001",
     "title": "駿台模試高１　大問1",
     "jaTitle": "My Father's Superstitions",
-    "level": "Intermediate",
+    "level": "Advanced",
     "words": 531
+  }
+
+  {
+    "id": "001",
+    "title": "駿台模試高１　大問2",
+    "jaTitle": "The Value of University Education in the AI Era",
+    "level": "Intermediate",
+    "words": 468
   }
 ]
