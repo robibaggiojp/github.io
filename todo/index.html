@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ja" data-theme="lavender">
 <head>
@@ -8,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Study ToDo">
-  <title>Study ToDo ✨ 勉強サポートアプリ</title>
+  <title>Study ToDo ✨ 毎日の勉強リスト</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
@@ -27,6 +28,8 @@
       --accent: #6366f1;
       --accent-hover: #4f46e5;
       --accent-soft: #eef2ff;
+      --streak-bg: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --streak-text: #c2410c;
       --progress-gradient: linear-gradient(90deg, #6366f1, #ec4899);
     }
 
@@ -41,6 +44,8 @@
       --accent: #10b981;
       --accent-hover: #059669;
       --accent-soft: #ecfdf5;
+      --streak-bg: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --streak-text: #c2410c;
       --progress-gradient: linear-gradient(90deg, #10b981, #3b82f6);
     }
 
@@ -55,6 +60,8 @@
       --accent: #f43f5e;
       --accent-hover: #e11d48;
       --accent-soft: #fff1f2;
+      --streak-bg: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --streak-text: #be123c;
       --progress-gradient: linear-gradient(90deg, #f43f5e, #fb923c);
     }
 
@@ -69,6 +76,8 @@
       --accent: #a67c52;
       --accent-hover: #8c6239;
       --accent-soft: #f6efe8;
+      --streak-bg: linear-gradient(135deg, #fef3c7, #fde68a);
+      --streak-text: #92400e;
       --progress-gradient: linear-gradient(90deg, #a67c52, #d4a373);
     }
 
@@ -83,6 +92,8 @@
       --accent: #818cf8;
       --accent-hover: #6366f1;
       --accent-soft: rgba(129, 140, 248, 0.18);
+      --streak-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(234, 88, 12, 0.15));
+      --streak-text: #fdba74;
       --progress-gradient: linear-gradient(90deg, #818cf8, #f472b6);
     }
 
@@ -129,9 +140,7 @@
       transition: background 0.3s ease;
     }
 
-    /* =========================================
-       トップバー（日付＆テーマ切替）
-       ========================================= */
+    /* トップバー（日付＆テーマ切替） */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -200,12 +209,75 @@
     .card-box {
       background: var(--inner-bg);
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
       border: 1px solid var(--border-color);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
       transition: background 0.3s, border-color 0.3s;
     }
+
+    /* =========================================
+       連続日数（ストリーク）カード
+       ========================================= */
+    .streak-card {
+      background: var(--streak-bg);
+      border-color: rgba(251, 146, 60, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .streak-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .streak-fire {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .streak-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--streak-text);
+      opacity: 0.85;
+    }
+
+    .streak-count {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--streak-text);
+    }
+
+    .streak-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      color: #c2410c;
+    }
+
+    [data-theme="midnight"] .streak-badge {
+      background: rgba(15, 23, 42, 0.6);
+      color: #fdba74;
+    }
+
+    .streak-badge.done {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    @keyframes bump {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .bump { animation: bump 0.4s ease; }
 
     /* =========================================
        目標日カウントダウン
@@ -221,7 +293,7 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px;
     }
 
     .cd-label {
@@ -230,7 +302,7 @@
     }
 
     .cd-days {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--accent);
       margin: 0 2px;
@@ -258,9 +330,7 @@
       gap: 8px;
     }
 
-    .countdown-form.open {
-      display: flex;
-    }
+    .countdown-form.open { display: flex; }
 
     .cd-inputs {
       display: flex;
@@ -291,155 +361,6 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    /* =========================================
-       ポモドーロ＆カウントダウンタイマー
-       ========================================= */
-    .timer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
-    .timer-tabs {
-      display: flex;
-      background: var(--inner-soft);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-      flex: 1;
-    }
-
-    .timer-tab {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      padding: 7px 6px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .timer-tab.active {
-      background: var(--inner-bg);
-      color: var(--accent);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-
-    .sound-btn {
-      background: var(--inner-soft);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .custom-min-row {
-      display: none;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.88rem;
-    }
-
-    .custom-min-row.show {
-      display: flex;
-    }
-
-    .custom-min-row input {
-      width: 72px;
-      padding: 6px 10px;
-      text-align: center;
-      border: 1.5px solid var(--border-color);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      background: var(--inner-soft);
-      color: var(--text-main);
-    }
-
-    .timer-body {
-      text-align: center;
-    }
-
-    .timer-display {
-      font-size: 3rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      margin: 6px 0 10px;
-    }
-
-    .timer-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: var(--inner-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .timer-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.5s linear;
-    }
-
-    .timer-controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .t-btn {
-      padding: 10px 22px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-
-    .t-btn:active { transform: scale(0.97); }
-
-    .t-btn-start {
-      background: var(--accent);
-      color: #ffffff;
-      min-width: 130px;
-    }
-
-    .t-btn-reset {
-      background: var(--inner-soft);
-      color: var(--text-sub);
-      border: 1px solid var(--border-color);
-    }
-
-    .timer-status-msg {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      min-height: 1.2em;
     }
 
     /* =========================================
@@ -501,7 +422,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin: 18px 0;
     }
 
     .input-row {
@@ -514,25 +435,16 @@
       border: 2px solid var(--border-color);
       border-radius: 12px;
       font-family: inherit;
-      font-size: 16px; /* iPadの自動ズーム防止のため16px */
+      font-size: 16px;
       background: var(--inner-bg);
       color: var(--text-main);
       outline: none;
       transition: border-color 0.2s;
     }
 
-    select {
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    input[type="text"] {
-      flex: 1;
-    }
-
-    select:focus, input[type="text"]:focus {
-      border-color: var(--accent);
-    }
+    select { font-weight: 700; cursor: pointer; }
+    input[type="text"] { flex: 1; }
+    select:focus, input[type="text"]:focus { border-color: var(--accent); }
 
     .add-btn {
       padding: 12px;
@@ -549,6 +461,18 @@
 
     .add-btn:hover { background: var(--accent-hover); }
     .add-btn:active { transform: scale(0.98); }
+
+    .auto-reset-notice {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
 
     .todo-list {
       list-style: none;
@@ -573,7 +497,7 @@
       gap: 12px;
       background: var(--inner-bg);
       border: 1px solid var(--border-color);
-      padding: 13px 14px;
+      padding: 14px;
       border-radius: 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
       transition: all 0.25s ease;
@@ -585,9 +509,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .todo-item.completed {
-      opacity: 0.65;
-    }
+    .todo-item.completed { opacity: 0.65; }
 
     .checkbox-wrapper {
       position: relative;
@@ -604,8 +526,8 @@
     }
 
     .checkmark {
-      height: 24px;
-      width: 24px;
+      height: 26px;
+      width: 26px;
       background-color: var(--inner-soft);
       border: 2px solid var(--border-color);
       border-radius: 8px;
@@ -625,16 +547,14 @@
       content: "";
       display: none;
       width: 6px;
-      height: 11px;
+      height: 12px;
       border: solid white;
       border-width: 0 2.5px 2.5px 0;
       transform: rotate(45deg);
       margin-bottom: 2px;
     }
 
-    .checkbox-wrapper input:checked ~ .checkmark:after {
-      display: block;
-    }
+    .checkbox-wrapper input:checked ~ .checkmark:after { display: block; }
 
     .subject-badge {
       font-size: 0.75rem;
@@ -652,7 +572,7 @@
 
     .todo-text {
       flex: 1;
-      font-size: 0.98rem;
+      font-size: 1rem;
       word-break: break-word;
     }
 
@@ -676,27 +596,45 @@
       background: rgba(239, 68, 68, 0.12);
     }
 
+    /* 下部アクション（使い回しボタンなど） */
     .footer-actions {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
+
+    .uncheck-all-btn {
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .uncheck-all-btn:active { transform: scale(0.97); }
 
     .clear-btn {
       background: transparent;
       border: 1px solid var(--border-color);
       color: var(--text-sub);
-      padding: 7px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
     @media (max-width: 480px) {
       .input-row { flex-direction: column; }
       .app-container { padding: 18px 14px; }
-      .timer-display { font-size: 2.5rem; }
     }
   </style>
 </head>
@@ -705,7 +643,7 @@
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-container">
-    <!-- 日付 & カラー変更ボタン -->
+    <!-- 日付 & カラー変更 -->
     <div class="top-bar">
       <div class="date-badge" id="today-date"></div>
       <div class="theme-picker" title="色合いを変更">
@@ -722,7 +660,19 @@
       <p class="cheer-msg" id="cheer-msg"></p>
     </header>
 
-    <!-- 目標日カウントダウン -->
+    <!-- 🔥 連続日数（ストリーク） -->
+    <div class="card-box streak-card" id="streak-card">
+      <div class="streak-left">
+        <div class="streak-fire">🔥</div>
+        <div>
+          <div class="streak-title">連続勉強記録</div>
+          <div class="streak-count"><span id="streak-num">0</span> 日連続</div>
+        </div>
+      </div>
+      <div class="streak-badge" id="streak-badge">今日あと1つチェック！</div>
+    </div>
+
+    <!-- 🎯 目標日カウントダウン -->
     <div class="card-box">
       <div class="countdown-header">
         <div class="countdown-display" id="cd-display">
@@ -739,38 +689,7 @@
       </form>
     </div>
 
-    <!-- ポモドーロ＆自由カウントダウンタイマー -->
-    <div class="card-box">
-      <div class="timer-top">
-        <div class="timer-tabs">
-          <button class="timer-tab active" data-mode="focus" data-min="25">🔥 集中 25分</button>
-          <button class="timer-tab" data-mode="break" data-min="5">☕ 休憩 5分</button>
-          <button class="timer-tab" data-mode="custom" data-min="15">⏱️ 自由設定</button>
-        </div>
-        <button class="sound-btn" id="sound-toggle-btn" title="終了音 ON/OFF">🔔</button>
-      </div>
-
-      <div class="custom-min-row" id="custom-min-row">
-        <span>カウントダウン：</span>
-        <input type="number" id="custom-min-input" min="1" max="180" value="15">
-        <span>分</span>
-        <button type="button" class="cd-save-btn" id="apply-custom-btn" style="padding: 6px 12px; font-size: 0.8rem;">セット</button>
-      </div>
-
-      <div class="timer-body">
-        <div class="timer-display" id="timer-display">25:00</div>
-        <div class="timer-bar-bg">
-          <div class="timer-bar-fill" id="timer-bar-fill"></div>
-        </div>
-        <div class="timer-controls">
-          <button class="t-btn t-btn-start" id="timer-start-btn">▶ スタート</button>
-          <button class="t-btn t-btn-reset" id="timer-reset-btn">↺ リセット</button>
-        </div>
-        <div class="timer-status-msg" id="timer-status-msg"></div>
-      </div>
-    </div>
-
-    <!-- 今日の進捗 -->
+    <!-- 📊 今日の進捗 -->
     <div class="card-box">
       <div class="progress-header">
         <span id="progress-count">0 / 0 完了</span>
@@ -784,7 +703,7 @@
       </div>
     </div>
 
-    <!-- ToDo入力フォーム -->
+    <!-- ✏️ ToDo入力フォーム -->
     <form class="input-form" id="todo-form">
       <div class="input-row">
         <select id="subject-select" aria-label="教科">
@@ -795,38 +714,59 @@
           <option value="soc">社会</option>
           <option value="oth">その他</option>
         </select>
-        <input type="text" id="todo-input" placeholder="例：数学ワーク P.12〜15" required>
+        <input type="text" id="todo-input" placeholder="例：英単語を1ページ覚える" required>
       </div>
       <button type="submit" class="add-btn">＋ リストに追加する</button>
     </form>
 
-    <!-- ToDoリスト -->
+    <div class="auto-reset-notice" id="auto-reset-notice">
+      ☀️ おはよう！新しい日のためにチェックをリセットしたよ
+    </div>
+
+    <!-- 📋 ToDoリスト -->
     <ul class="todo-list" id="todo-list"></ul>
 
+    <!-- 使い回し・整理ボタン -->
     <div class="footer-actions" id="footer-actions" style="display: none;">
-      <button class="clear-btn" id="clear-completed-btn">チェック済みを片付ける</button>
+      <button class="uncheck-all-btn" id="uncheck-all-btn">🔄 チェックを全部外す</button>
+      <button class="clear-btn" id="clear-completed-btn">チェック済みを削除</button>
     </div>
   </div>
 
   <script>
     /* =========================================
-       1. 日付・応援メッセージ・テーマ管理
+       日付ユーティリティ（日本時間でズレないように取得）
        ========================================= */
+    function getLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     const now = new Date();
+    const todayStr = getLocalDateStr(now);
+    const yesterdayObj = new Date(now);
+    yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+    const yesterdayStr = getLocalDateStr(yesterdayObj);
+
     const days = ['日', '月', '火', '水', '木', '金', '土'];
     document.getElementById('today-date').textContent =
       `${now.getMonth() + 1}月${now.getDate()}日 (${days[now.getDay()]})`;
 
     const CHEER_MESSAGES = [
       "今日もコツコツ、一歩ずつ前進しよう！✨",
-      "まずはタイマーをセットして5分だけやってみよう💪",
+      "毎日1つでもチェックできたら大成功💪",
       "やった分だけチェックが増えるのを楽しもう！",
       "昨日の自分よりちょっとレベルアップ🚀",
-      "休憩も大事にしながら、集中してサクッと終わらせよう☕"
+      "自分のペースでサクッと終わらせよう☕"
     ];
     document.getElementById('cheer-msg').textContent =
       CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
 
+    /* =========================================
+       テーマ管理
+       ========================================= */
     const themeBtns = document.querySelectorAll('.theme-btn');
     function applyTheme(themeName) {
       document.documentElement.setAttribute('data-theme', themeName);
@@ -841,7 +781,60 @@
     applyTheme(localStorage.getItem('study_theme_v1') || 'lavender');
 
     /* =========================================
-       2. 目標日カウントダウン
+       連続日数（ストリーク）管理
+       ========================================= */
+    const streakCard = document.getElementById('streak-card');
+    const streakNum = document.getElementById('streak-num');
+    const streakBadge = document.getElementById('streak-badge');
+
+    let streakData = JSON.parse(localStorage.getItem('study_streak_v1')) || {
+      count: 0,
+      lastActiveDate: null
+    };
+
+    // 今日でも昨日でもない場合は連続が途切れているため0にリセット
+    if (streakData.lastActiveDate !== todayStr && streakData.lastActiveDate !== yesterdayStr) {
+      streakData.count = 0;
+      localStorage.setItem('study_streak_v1', JSON.stringify(streakData));
+    }
+
+    function renderStreak(animate = false) {
+      streakNum.textContent = streakData.count;
+      if (streakData.lastActiveDate === todayStr) {
+        streakBadge.textContent = '✨ 今日も達成！';
+        streakBadge.classList.add('done');
+      } else if (streakData.count > 0) {
+        streakBadge.textContent = `あと1つで${streakData.count + 1}日目！`;
+        streakBadge.classList.remove('done');
+      } else {
+        streakBadge.textContent = '1つチェックでスタート！';
+        streakBadge.classList.remove('done');
+      }
+
+      if (animate) {
+        streakCard.classList.remove('bump');
+        void streakCard.offsetWidth; // アニメーション再再生用
+        streakCard.classList.add('bump');
+      }
+    }
+
+    function recordDailyActivity() {
+      if (streakData.lastActiveDate === todayStr) return; // 今日はすでに達成済み
+
+      if (streakData.lastActiveDate === yesterdayStr) {
+        streakData.count += 1;
+      } else {
+        streakData.count = 1;
+      }
+      streakData.lastActiveDate = todayStr;
+      localStorage.setItem('study_streak_v1', JSON.stringify(streakData));
+      renderStreak(true);
+    }
+
+    renderStreak();
+
+    /* =========================================
+       目標日カウントダウン
        ========================================= */
     const cdDisplay = document.getElementById('cd-display');
     const cdToggleBtn = document.getElementById('cd-toggle-btn');
@@ -911,157 +904,7 @@
     renderCountdown();
 
     /* =========================================
-       3. ポモドーロ＆カウントダウンタイマー
-       ========================================= */
-    const timerTabs = document.querySelectorAll('.timer-tab');
-    const customMinRow = document.getElementById('custom-min-row');
-    const customMinInput = document.getElementById('custom-min-input');
-    const applyCustomBtn = document.getElementById('apply-custom-btn');
-    const timerDisplay = document.getElementById('timer-display');
-    const timerBarFill = document.getElementById('timer-bar-fill');
-    const timerStartBtn = document.getElementById('timer-start-btn');
-    const timerResetBtn = document.getElementById('timer-reset-btn');
-    const timerStatusMsg = document.getElementById('timer-status-msg');
-    const soundToggleBtn = document.getElementById('sound-toggle-btn');
-
-    let currentMode = 'focus';
-    let totalSeconds = 25 * 60;
-    let remainingSeconds = totalSeconds;
-    let timerInterval = null;
-    let endTime = null;
-    let isRunning = false;
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    // Web Audio API で優しいチャイム音を鳴らす（iPad Safari対応）
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playChime() {
-      if (!soundEnabled || !audioCtx) return;
-      const notes = [523.25, 659.25, 783.99]; // ド・ミ・ソの優しい和音
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.18);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + idx * 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.18 + 0.8);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + idx * 0.18);
-        osc.stop(audioCtx.currentTime + idx * 0.18 + 0.85);
-      });
-    }
-
-    soundToggleBtn.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      soundToggleBtn.textContent = soundEnabled ? '🔔' : '🔕';
-    });
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updateTimerUI() {
-      timerDisplay.textContent = formatTime(remainingSeconds);
-      const ratio = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
-      timerBarFill.style.width = `${ratio}%`;
-    }
-
-    function stopTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      isRunning = false;
-      timerStartBtn.textContent = '▶ スタート';
-    }
-
-    function setTimerMinutes(mins) {
-      stopTimer();
-      totalSeconds = Math.max(1, mins) * 60;
-      remainingSeconds = totalSeconds;
-      timerStatusMsg.textContent = '';
-      updateTimerUI();
-    }
-
-    timerTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        timerTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentMode = tab.dataset.mode;
-
-        if (currentMode === 'custom') {
-          customMinRow.classList.add('show');
-          setTimerMinutes(parseInt(customMinInput.value, 10) || 15);
-        } else {
-          customMinRow.classList.remove('show');
-          setTimerMinutes(parseInt(tab.dataset.min, 10));
-        }
-      });
-    });
-
-    applyCustomBtn.addEventListener('click', () => {
-      const val = Math.min(180, Math.max(1, parseInt(customMinInput.value, 10) || 15));
-      customMinInput.value = val;
-      setTimerMinutes(val);
-    });
-
-    timerStartBtn.addEventListener('click', () => {
-      initAudio(); // iPad用にタップ時にAudioContextを有効化
-
-      if (isRunning) {
-        // 一時停止
-        stopTimer();
-        timerStatusMsg.textContent = '⏸ 一時停止中';
-      } else {
-        // スタート
-        if (remainingSeconds <= 0) {
-          remainingSeconds = totalSeconds;
-        }
-        isRunning = true;
-        timerStartBtn.textContent = '⏸ 一時停止';
-        timerStatusMsg.textContent = currentMode === 'break' ? '☕ ゆっくり休もう！' : '🔥 集中タイム中...！';
-        endTime = Date.now() + remainingSeconds * 1000;
-
-        timerInterval = setInterval(() => {
-          const diff = Math.ceil((endTime - Date.now()) / 1000);
-          if (diff <= 0) {
-            remainingSeconds = 0;
-            updateTimerUI();
-            stopTimer();
-            playChime();
-            timerStatusMsg.textContent = currentMode === 'break'
-              ? '⏰ 休憩おわり！次の勉強をはじめよう'
-              : '🎉 タイマー終了！おつかれさま！';
-            if (currentMode !== 'break') launchConfetti();
-          } else {
-            remainingSeconds = diff;
-            updateTimerUI();
-          }
-        }, 250);
-      }
-    });
-
-    timerResetBtn.addEventListener('click', () => {
-      stopTimer();
-      remainingSeconds = totalSeconds;
-      timerStatusMsg.textContent = '';
-      updateTimerUI();
-    });
-
-    updateTimerUI();
-
-    /* =========================================
-       4. ToDoリスト＆進捗管理
+       ToDoリスト（毎日使い回し対応）
        ========================================= */
     const todoForm = document.getElementById('todo-form');
     const subjectSelect = document.getElementById('subject-select');
@@ -1072,7 +915,9 @@
     const progressFill = document.getElementById('progress-fill');
     const completeBanner = document.getElementById('complete-banner');
     const footerActions = document.getElementById('footer-actions');
+    const uncheckAllBtn = document.getElementById('uncheck-all-btn');
     const clearCompletedBtn = document.getElementById('clear-completed-btn');
+    const autoResetNotice = document.getElementById('auto-reset-notice');
 
     const SUBJECTS = {
       eng: { label: '英語', class: 'sub-eng' },
@@ -1090,11 +935,23 @@
       localStorage.setItem('study_todos_v1', JSON.stringify(todos));
     }
 
+    // 日付が変わっていたらチェックだけ自動で全部外す（リスト内容は使い回す）
+    const lastOpenedDate = localStorage.getItem('study_last_opened_v1');
+    if (lastOpenedDate && lastOpenedDate !== todayStr) {
+      const hadCompleted = todos.some(t => t.completed);
+      if (hadCompleted) {
+        todos = todos.map(t => ({ ...t, completed: false }));
+        saveTodos();
+        autoResetNotice.style.display = 'block';
+      }
+    }
+    localStorage.setItem('study_last_opened_v1', todayStr);
+
     function renderTodos() {
       todoList.innerHTML = '';
 
       if (todos.length === 0) {
-        todoList.innerHTML = `<li class="empty-state">まだ予定がありません。<br>今日やる勉強を入力してみよう！✍️</li>`;
+        todoList.innerHTML = `<li class="empty-state">まだ予定がありません。<br>毎日やる勉強リストを登録してみよう！✍️</li>`;
       } else {
         todos.forEach((todo) => {
           const li = document.createElement('li');
@@ -1171,7 +1028,17 @@
     });
 
     function toggleTodo(id) {
-      todos = todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+      let checkedNow = false;
+      todos = todos.map(t => {
+        if (t.id === id) {
+          checkedNow = !t.completed;
+          return { ...t, completed: checkedNow };
+        }
+        return t;
+      });
+      if (checkedNow) {
+        recordDailyActivity();
+      }
       saveTodos();
       renderTodos();
     }
@@ -1182,6 +1049,14 @@
       renderTodos();
     }
 
+    // 🔄 チェックだけ全部外す（リスト使い回し）
+    uncheckAllBtn.addEventListener('click', () => {
+      todos = todos.map(t => ({ ...t, completed: false }));
+      saveTodos();
+      renderTodos();
+    });
+
+    // チェック済みをリストから削除
     clearCompletedBtn.addEventListener('click', () => {
       todos = todos.filter(t => !t.completed);
       saveTodos();
@@ -1189,7 +1064,7 @@
     });
 
     /* =========================================
-       5. 紙吹雪エフェクト
+       紙吹雪エフェクト
        ========================================= */
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
@@ -1238,5 +1113,4 @@
   </script>
 </body>
 </html>
-
 
