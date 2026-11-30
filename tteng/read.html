@@ -56,15 +56,18 @@
         readerEl.textContent = "不正な記事IDです。";
         return;
       }
-      try {
+     try {
         const res = await fetch(`data/${storyId}.json`);
-        if (!res.ok) throw new Error("Not found");
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}: data/${storyId}.json が見つかりません`);
+        }
         storyData = await res.json();
         document.title = storyData.title;
         titleEl.textContent = storyData.title;
         render();
       } catch (e) {
-        readerEl.textContent = "記事データが見つかりませんでした。";
+        readerEl.textContent = `エラー内容: ${e.message}`;
+        console.error(e);
       }
     }
 
