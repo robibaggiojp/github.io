@@ -1,1 +1,5064 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Word Order Master - Complete Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a; --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-cyan: #22d3ee; --success-green: #10b981;
+            --error-red: #f43f5e; --text-main: #f8fafc; --text-dim: #94a3b8;
+        }
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Urbanist', 'Noto Sans JP', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .app-shell { width: 100%; max-width: 800px; z-index: 10; }
+        .card { background: var(--card-bg); backdrop-filter: blur(12px); border-radius: 24px; padding: 40px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 15px; flex-wrap: wrap; }
+        select { background: #1e293b; color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; outline: none; cursor: pointer; max-width: 100%; }
+        select:hover { border-color: var(--accent-cyan); }
+        .progress-container { flex-grow: 1; height: 6px; background: #1e293b; border-radius: 3px; position: relative; min-width: 150px; }
+        .progress-bar { height: 100%; background: var(--accent-cyan); border-radius: 3px; width: 0%; box-shadow: 0 0 10px var(--accent-cyan); }
+        .q-counter { font-size: 0.9rem; font-weight: 700; color: var(--text-dim); min-width: 45px; text-align: right; }
+        .japanese-hint { font-size: 1.4rem; font-weight: 700; margin-bottom: 30px; line-height: 1.5; text-align: center; }
+        .answer-container { min-height: 120px; background: rgba(15, 23, 42, 0.5); border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; border: 2px dashed rgba(148, 163, 184, 0.2); margin-bottom: 40px; }
+        .static-text { color: var(--text-main); font-size: 1.2rem; font-weight: 700; padding: 8px 4px; }
+        .word-chip { background: #1e293b; color: var(--text-main); padding: 10px 20px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.1); user-select: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); }
+        .word-chip:hover { transform: translateY(-2px); border-color: var(--accent-cyan); }
+        .word-chip.placed { background: var(--accent-cyan); color: #000; font-weight: 700; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .pool-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .word-chip.hidden { opacity: 0.15; pointer-events: none; transform: scale(0.9); }
+        .controls { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .btn-check { background: var(--accent-cyan); color: #000; border: none; padding: 16px 60px; border-radius: 50px; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 0 20px rgba(34, 211, 238, 0.4); }
+        .btn-check:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(34, 211, 238, 0.6); }
+        .feedback-msg { font-size: 1.3rem; font-weight: 700; height: 1.5em; }
+        .card.correct { border: 2px solid var(--success-green); box-shadow: 0 0 40px rgba(16, 185, 129, 0.2); }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <header>
+        <select id="chapter-select"></select>
+        <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="q-counter" id="q-counter">0/0</div>
+    </header>
+
+    <div class="card" id="main-card">
+        <div class="japanese-hint" id="ja-text">---</div>
+        <div class="answer-container" id="answer-slots"></div>
+        <div class="pool-container" id="word-pool"></div>
+        <div class="controls">
+            <div class="feedback-msg" id="feedback"></div>
+            <button class="btn-check" id="check-btn">答え合わせ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- 17章すべての問題データ (約240問) が自動的に読み込まれます ---
+    const allQuestions = [
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "ルーシーはドアのそばにある傘を彼女に貸しました。",
+        "en": "Lucy lent her the umbrella beside the door.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "the",
+            "the",
+            "beside",
+            "umbrella",
+            "door",
+            "lent",
+            "Lucy",
+            "her"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "何か冷たい飲み物を持って来てあげましょうか。",
+        "en": "Shall I bring you something cold to drink?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "I",
+            "you",
+            "bring",
+            "cold",
+            "to",
+            "drink",
+            "shall",
+            "something"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "メアリーは彼女のお父さんにコンサートのチケットを渡しました。",
+        "en": "Mary handed her father a ticket for the concert.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Mary",
+            "the concert",
+            "handed",
+            "for",
+            "her",
+            "father",
+            "a ticket"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "その老人はいつも公園をきれいにしている。（※1語不要）",
+        "en": "The old man always keeps the park clean.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "clean",
+            "man",
+            "always",
+            "keeps",
+            "the old",
+            "is",
+            "the park"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "彼が試験に合格したので両親はとても喜んだ。",
+        "en": "His success in the examination made his parents very happy.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "happy",
+            "made",
+            "his success in the examination",
+            "very",
+            "his parents"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "それは叔父から私への誕生日プレゼントでした。",
+        "en": "My uncle gave it to me for my birthday present.",
+        "prefix": "My uncle",
+        "suffix": "birthday present.",
+        "words": [
+            "to",
+            "it",
+            "gave",
+            "for",
+            "my",
+            "me"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "私はその本がとても難しいとわかった。",
+        "en": "I found the book very difficult.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "the book",
+            "found",
+            "difficult",
+            "I",
+            "very"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "この本を読んだおかげで、イングランドの生活がいくらかわかった。",
+        "en": "This book gave me some idea of life in England.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "some idea of life in England",
+            "this",
+            "gave",
+            "book",
+            "me"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "この動物を英語で何と呼びますか。",
+        "en": "What do you call this animal in English?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "animal",
+            "English",
+            "what",
+            "this",
+            "you",
+            "do",
+            "call",
+            "in"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "ドアを開けたままにしておきなさい。",
+        "en": "Keep the door open.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "door",
+            "open",
+            "the",
+            "keep"
+        ]
+    },
+    {
+        "chapter": 1,
+        "category": "文型",
+        "ja": "いつも手を清潔にしておきなさい。",
+        "en": "Always keep your hands clean.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "always",
+            "hands",
+            "keep",
+            "clean",
+            "your"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "この本は多くの学生に読まれています。",
+        "en": "This book is read by many students.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "this",
+            "students",
+            "read",
+            "is",
+            "book",
+            "many",
+            "by"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "カナダでは英語とフランス語の両方が話されています。",
+        "en": "Both English and French are spoken in Canada.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Canada",
+            "and French",
+            "spoken",
+            "in",
+            "both",
+            "are",
+            "English"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "この机は叔父が私にくれたものです。",
+        "en": "This desk was given to me by my uncle.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "uncle",
+            "given",
+            "by",
+            "to",
+            "desk",
+            "me",
+            "was",
+            "this",
+            "my"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "砂糖はあの店で売られていますか。",
+        "en": "Is sugar sold at that store?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "sugar",
+            "that",
+            "is",
+            "store",
+            "sold",
+            "at"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "彼はメアリーの誕生パーティーに招待されるでしょう。",
+        "en": "He will be invited to Mary's birthday party.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "party",
+            "Mary's",
+            "he",
+            "invited",
+            "be",
+            "to",
+            "will",
+            "birthday"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "この学校はいつ建てられましたか。",
+        "en": "When was this school built?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "school",
+            "built",
+            "when",
+            "was",
+            "this"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "ジョンは絵を描くことに興味を持っています。",
+        "en": "John is interested in painting pictures.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "interested",
+            "John",
+            "painting",
+            "is",
+            "in",
+            "pictures"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "リンダはその贈り物が気に入りました。",
+        "en": "Linda was pleased with the present.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "pleased",
+            "present",
+            "the",
+            "was",
+            "Linda",
+            "with"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "彼女はボールペンを昨日電車の中で盗まれました。（※1語不要）",
+        "en": "Her ball-point pen was stolen on the train yesterday.",
+        "prefix": "Her ball-point pen",
+        "suffix": "yesterday.",
+        "words": [
+            "by",
+            "train",
+            "stolen",
+            "the",
+            "on",
+            "was"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "彼は叔父の世話になっている。",
+        "en": "He is taken care of by his uncle.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "uncle",
+            "taken",
+            "his",
+            "care",
+            "is",
+            "he",
+            "by",
+            "of"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "手紙は赤インクで書いてはいけません。",
+        "en": "Letters must not be written in red ink.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "ink",
+            "written",
+            "letters",
+            "not",
+            "red",
+            "must",
+            "in",
+            "be"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "この古い家は誰が建てましたか。",
+        "en": "By whom was this old house built?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "this",
+            "by",
+            "house",
+            "whom",
+            "built",
+            "was",
+            "old"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "その山の頂上は雪で覆われていました。",
+        "en": "The top of the mountain was covered with snow.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "snow",
+            "covered",
+            "mountain",
+            "the",
+            "with",
+            "of",
+            "top",
+            "was",
+            "the"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "レストランでその婦人は誰に話しかけられたのですか。",
+        "en": "Who was the lady spoken to by at the restaurant?",
+        "prefix": "",
+        "suffix": "at the restaurant?",
+        "words": [
+            "spoken",
+            "lady",
+            "was",
+            "by",
+            "the",
+            "to",
+            "who"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "昨晩、私の両親はアメリカ人の友人に夕食へ招かれました。",
+        "en": "My parents were invited to dinner by their American friend yesterday evening.",
+        "prefix": "",
+        "suffix": "yesterday evening.",
+        "words": [
+            "friend",
+            "invited",
+            "parents",
+            "to",
+            "my",
+            "dinner",
+            "American",
+            "their",
+            "were",
+            "by"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "彼の両親は試験の結果に満足しませんでした。",
+        "en": "His parents weren't satisfied with the result of his examination.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "satisfied",
+            "the result of",
+            "parents",
+            "his",
+            "his",
+            "examination",
+            "weren't",
+            "with"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "母はその新しい家が気に入りました。",
+        "en": "My mother was pleased with the new house.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "with",
+            "mother",
+            "new",
+            "my",
+            "pleased",
+            "house",
+            "the",
+            "was"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "あなたはなぜ笑われたのですか。",
+        "en": "Why were you laughed at?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "why",
+            "at",
+            "were",
+            "laughed",
+            "you"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "彼はいつどこで生まれたのですか。",
+        "en": "When and where was he born?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "and where",
+            "born",
+            "he",
+            "when",
+            "was"
+        ]
+    },
+    {
+        "chapter": 2,
+        "category": "受動態",
+        "ja": "日本人は外国語の修得が苦手だそうだ。",
+        "en": "It is said that Japanese are poor at mastering foreign languages.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Japanese",
+            "mastering",
+            "said",
+            "languages",
+            "poor",
+            "that",
+            "at",
+            "are",
+            "is",
+            "foreign",
+            "it"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたは今までに英語で手紙を書いたことがありますか。",
+        "en": "Have you ever written a letter in English?",
+        "prefix": "Have",
+        "suffix": "English?",
+        "words": [
+            "letter",
+            "ever",
+            "in",
+            "written",
+            "a",
+            "you"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私たちは知り合って10年になります。",
+        "en": "We have known each other for ten years.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "other",
+            "we",
+            "each",
+            "ten",
+            "known",
+            "for",
+            "years",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あんなに美しい日の入りは見たことがありません。",
+        "en": "I have never seen such a beautiful sunset.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a",
+            "beautiful",
+            "have",
+            "I",
+            "never",
+            "seen",
+            "such",
+            "sunset"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "久しぶりですね。",
+        "en": "I haven't seen you for a long time.",
+        "prefix": "I",
+        "suffix": ".",
+        "words": [
+            "time",
+            "a long",
+            "you",
+            "seen",
+            "for",
+            "haven't"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私の父はヨーロッパに3回行ったことがあります。",
+        "en": "My father has been to Europe three times.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "has",
+            "times",
+            "to",
+            "my",
+            "three",
+            "father",
+            "Europe",
+            "been"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたはどのくらいこのホテルに滞在しているのですか。",
+        "en": "How long have you stayed in this hotel?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "hotel",
+            "you",
+            "long",
+            "stayed",
+            "how",
+            "this",
+            "in",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたのお父さんは何回ニューヨークに行ったことがありますか。",
+        "en": "How many times has your father visited New York?",
+        "prefix": "",
+        "suffix": "New York?",
+        "words": [
+            "times",
+            "has",
+            "how",
+            "father",
+            "many",
+            "visited",
+            "your"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私はこんな美しいメロディーを今までに聞いたことがありません。",
+        "en": "I have never heard such a beautiful melody as this.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "such",
+            "this",
+            "melody",
+            "a",
+            "heard",
+            "I",
+            "as",
+            "beautiful",
+            "never",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "1週間ずっと晴れています。（※1語余分）",
+        "en": "We have had fine weather for a week.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "had",
+            "it",
+            "fine weather",
+            "a",
+            "have",
+            "week",
+            "for",
+            "we"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "彼女は3年間本当によく息子の面倒を見てくれました。",
+        "en": "She has taken good care of my son for three years.",
+        "prefix": "She",
+        "suffix": "for three years.",
+        "words": [
+            "of",
+            "taken",
+            "has",
+            "my",
+            "good care",
+            "son"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたは今までに何回アメリカに行ったことがありますか。",
+        "en": "How many times have you ever been to the United States?",
+        "prefix": "",
+        "suffix": "States?",
+        "words": [
+            "the",
+            "times",
+            "you",
+            "many",
+            "United",
+            "been",
+            "how",
+            "have",
+            "to",
+            "ever"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたは今週何回学校に遅刻をしましたか。（※1語余分）",
+        "en": "How often have you been late for school this week?",
+        "prefix": "",
+        "suffix": "this week?",
+        "words": [
+            "many",
+            "how",
+            "late",
+            "been",
+            "have",
+            "school",
+            "you",
+            "often",
+            "for"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私たちは子どもの頃からの友達です。",
+        "en": "We have been friends since we were children.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "children",
+            "friends",
+            "have",
+            "since",
+            "we",
+            "we",
+            "were",
+            "been"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "彼はこの前の土曜日からずっと病気で寝ています。",
+        "en": "He has been ill in bed since last Saturday.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Saturday",
+            "been",
+            "in",
+            "last",
+            "bed",
+            "has",
+            "ill",
+            "he",
+            "since"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私は友達を出迎えに空港へ行って来ました。",
+        "en": "I have been to the airport to meet my friend.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I",
+            "to",
+            "to",
+            "my friend",
+            "have",
+            "airport",
+            "the",
+            "meet",
+            "been"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私たちがここに引っ越して来てから3年が経ちます。",
+        "en": "It is three years since we moved here.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "since",
+            "here",
+            "years",
+            "moved",
+            "it",
+            "we",
+            "three",
+            "is"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私の叔母が亡くなってから5年が経ちます。（※1語余分）",
+        "en": "My aunt has been dead for five years.",
+        "prefix": "",
+        "suffix": "years.",
+        "words": [
+            "been",
+            "my",
+            "has",
+            "died",
+            "aunt",
+            "for",
+            "dead",
+            "five"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたはいつから医者になりたいと思い始めたのですか。",
+        "en": "How long have you wanted to be a doctor?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "a",
+            "long",
+            "wanted",
+            "how",
+            "have",
+            "be",
+            "doctor",
+            "to"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "彼が高校を卒業してから、私は1度も彼のうわさを聞いたことがない。",
+        "en": "I have never heard of him since he graduated from high school.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "graduated from",
+            "have",
+            "him",
+            "high school",
+            "never",
+            "heard of",
+            "he",
+            "I",
+            "since"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたは今までに英語で話したことがありますか。",
+        "en": "Have you ever spoken in English?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "English",
+            "ever",
+            "spoken",
+            "in",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたはどのくらい東京に住んでいるのですか。",
+        "en": "How long have you lived in Tokyo?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "Tokyo",
+            "you",
+            "long",
+            "have",
+            "in",
+            "lived",
+            "how"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "日本に来て3年になりますが、京都を訪れたことはありません。",
+        "en": "It is three years since I came to Japan",
+        "prefix": "but I have never visited Kyoto.",
+        "suffix": "",
+        "words": [
+            "."
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "僕はこれまでに3度京都へ行ったことがあります。",
+        "en": "I have been to Kyoto three times.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Kyoto",
+            "times",
+            "I",
+            "to",
+            "three",
+            "been",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "君はいつから彼と友達ですか。",
+        "en": "How long have you been friends with him?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "with",
+            "how",
+            "friends",
+            "have",
+            "long",
+            "been",
+            "him"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私は外国に1度も行ったことがありません。",
+        "en": "I have never been abroad.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I",
+            "been",
+            "never",
+            "abroad",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私の弟はちょうど学校へ向けて家を出たところです。",
+        "en": "My brother has just left home for school.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "left",
+            "brother",
+            "just",
+            "for",
+            "my",
+            "school",
+            "home",
+            "has"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたはホワイトさんをお知りになってからどのくらいになりますか。",
+        "en": "How long have you known Mr. White?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "have",
+            "Mr. White",
+            "you",
+            "how",
+            "known",
+            "long"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "君は彼と知り合ってどのくらいになりますか。",
+        "en": "How long have you and he known each other?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "and he",
+            "have",
+            "how",
+            "other",
+            "known",
+            "long",
+            "each",
+            "you"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "あなたは何回山登りをしたことがありますか。",
+        "en": "How many times have you climbed a mountain?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "mountain",
+            "many",
+            "climbed",
+            "you",
+            "times",
+            "how",
+            "have",
+            "a"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "彼は1週間前から病気で寝ているそうです。",
+        "en": "I hear that he has been sick in bed for a week.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "hear",
+            "been",
+            "I",
+            "he",
+            "that",
+            "bed",
+            "for",
+            "in",
+            "has",
+            "sick",
+            "a week"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私は叔父を見送りに京都駅へ行って来たところです。",
+        "en": "I have been to Kyoto Station to see my uncle off.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "off",
+            "my",
+            "I",
+            "Kyoto Station",
+            "have",
+            "uncle",
+            "see",
+            "been",
+            "to",
+            "to"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "どこへ行っていたのですか。",
+        "en": "Where have you been?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "been",
+            "where",
+            "have"
+        ]
+    },
+    {
+        "chapter": 3,
+        "category": "現在完了",
+        "ja": "私は高校生になってからずっと忙しい。",
+        "en": "I have been busy since I became a high school student.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I",
+            "school",
+            "busy",
+            "have",
+            "high",
+            "a",
+            "became",
+            "been",
+            "I",
+            "since",
+            "student"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "たいへん忙しいので、母は私たちと一緒に行けません。",
+        "en": "My mother is so busy that she can't go with us.",
+        "prefix": "My mother",
+        "suffix": ".",
+        "words": [
+            "go",
+            "busy",
+            "can't",
+            "is",
+            "with us",
+            "that",
+            "so",
+            "she"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "ずっと走って行けば、終電に間に合います。（※1語余分）",
+        "en": "If you keep running all the way you will be in time for the last train.",
+        "prefix": "",
+        "suffix": "the last train.",
+        "words": [
+            "will",
+            "all the way",
+            "time",
+            "if",
+            "keep running",
+            "for",
+            "you",
+            "in",
+            "be",
+            "and"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "今朝私が起きると、雪が激しく降っていました。",
+        "en": "It was snowing heavily when I got up this morning.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "snowing",
+            "morning",
+            "I",
+            "heavily",
+            "was",
+            "up",
+            "it",
+            "this",
+            "got",
+            "when"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "あなたか私のどちらかが間違っています。",
+        "en": "Either you or I am wrong.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "or",
+            "wrong",
+            "I",
+            "you",
+            "either",
+            "am"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "あまりにもびっくりしたので、彼は何も言えなかった。",
+        "en": "He was so surprised that he couldn't say anything.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "anything",
+            "couldn't",
+            "surprised",
+            "that",
+            "he",
+            "he",
+            "so",
+            "say",
+            "was"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "彼は医者であるばかりでなく音楽家でもあります。",
+        "en": "He is not only a doctor but also a musician.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a",
+            "a",
+            "but",
+            "he",
+            "only",
+            "musician",
+            "doctor",
+            "also",
+            "is",
+            "not"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "先週の水曜日、私はたいへん忙しくて彼に会えませんでした。",
+        "en": "I was so busy that I couldn't see him last Wednesday.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "couldn't",
+            "so",
+            "see",
+            "Wednesday",
+            "him",
+            "I",
+            "last",
+            "busy",
+            "that",
+            "was",
+            "I"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "もし今出発すれば、私たちはその列車に間に合うでしょう。",
+        "en": "If we leave now we will catch the train.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "we",
+            "train",
+            "now",
+            "if",
+            "leave",
+            "the",
+            "we",
+            "catch",
+            "will"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "駅に着いたらすぐに私に電話をください。",
+        "en": "Please call me as soon as you arrive at the station.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "arrive",
+            "call",
+            "soon",
+            "the",
+            "as",
+            "as",
+            "me",
+            "station",
+            "please",
+            "you",
+            "at"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "母が亡くなってから10年になります。",
+        "en": "Ten years have passed since my mother died.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "years",
+            "mother",
+            "have",
+            "ten",
+            "since",
+            "passed",
+            "my",
+            "died"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "私は始発列車に乗り遅れないように早く起きました。",
+        "en": "I got up early because I didn't want to miss the first train.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "miss",
+            "first",
+            "I",
+            "want",
+            "because",
+            "up",
+            "the",
+            "didn't",
+            "to",
+            "got",
+            "I",
+            "early",
+            "train"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "彼だけでなく彼の両親もテニスが上手だ。",
+        "en": "His parents as well as he are good at playing tennis.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "tennis",
+            "he",
+            "at",
+            "are",
+            "parents",
+            "well",
+            "good",
+            "his",
+            "playing",
+            "as",
+            "as"
+        ]
+    },
+    {
+        "chapter": 4,
+        "category": "接続詞",
+        "ja": "少し熱があったが、彼女は学校へ行きました。",
+        "en": "She went to school though she had a slight fever.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "she",
+            "she",
+            "a slight fever",
+            "school",
+            "had",
+            "went",
+            "to",
+            "though"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "あなたはなぜそんなに早く学校へ出かけなければならないのですか。",
+        "en": "Why do you have to leave for school so early?",
+        "prefix": "Why",
+        "suffix": "school so early?",
+        "words": [
+            "do",
+            "leave",
+            "to",
+            "have",
+            "you",
+            "for"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "インターネットに接続されたコンピュータがあれば、図書館に行く必要はありません。",
+        "en": "If you have a computer with the Internet",
+        "prefix": "you don't have to go to a library.",
+        "suffix": "If you have a computer with the Internet,",
+        "words": [
+            "."
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "明日早起きしなければならないでしょう。（※1語余分）",
+        "en": "We will have to get up early tomorrow.",
+        "prefix": "We",
+        "suffix": ".",
+        "words": [
+            "to",
+            "will",
+            "early",
+            "have",
+            "up",
+            "must",
+            "tomorrow",
+            "get"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "彼女は顔色が悪いので、病気に違いない。",
+        "en": "She must be sick because she looks pale.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "because",
+            "she",
+            "sick",
+            "must",
+            "looks",
+            "she",
+            "be",
+            "pale"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "できるだけ急いでそこへ行った方がよい。",
+        "en": "You had better go there as quickly as you can.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "can",
+            "as",
+            "better",
+            "you",
+            "quickly",
+            "there",
+            "go",
+            "as",
+            "you",
+            "had"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "君は夜遅く散歩をしない方がよい。",
+        "en": "You had better not take a walk late at night.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "had",
+            "take",
+            "a",
+            "walk",
+            "late",
+            "you",
+            "better",
+            "not",
+            "night",
+            "at"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "誰もその問いには答えられないでしょう。",
+        "en": "No one will be able to answer that question.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "no",
+            "that",
+            "to",
+            "be",
+            "question",
+            "will",
+            "answer",
+            "one",
+            "able"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "僕は寿司を食べたい。",
+        "en": "I would like to eat sushi.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "like",
+            "sushi",
+            "I",
+            "would",
+            "eat",
+            "to"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "失礼ですが、どちら様でしょうか。",
+        "en": "Excuse me",
+        "prefix": "but may I have your name",
+        "suffix": "please?",
+        "words": [
+            "Excuse me",
+            "but"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "毎日英語を話せば、数年で上手に話せるようになるでしょう。",
+        "en": "If you speak English every day you will be able to speak it well in a few years.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "if",
+            "well",
+            "to",
+            "speak English",
+            "you",
+            "you",
+            "speak it",
+            "able",
+            "in a few years",
+            "will",
+            "every day",
+            "be"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "明日は君と一緒に買い物に行けないでしょう。",
+        "en": "I won't be able to go shopping with you tomorrow.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "be",
+            "tomorrow",
+            "with",
+            "shopping",
+            "I",
+            "you",
+            "able",
+            "won't",
+            "go",
+            "to"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "あなたは空腹であるかもしれませんが、ゆっくり食べる方がよいですよ。",
+        "en": "You may be hungry but you had better eat slowly.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "but",
+            "slowly",
+            "hungry",
+            "better",
+            "be",
+            "you",
+            "eat",
+            "had",
+            "may",
+            "you"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "彼女のお母さんはアメリカ人に違いない。",
+        "en": "Her mother must be an American.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "mother",
+            "American",
+            "must",
+            "her",
+            "an",
+            "be"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "あなたは電車の中で携帯電話を使うべきではありません。",
+        "en": "You should not use your cell phone in a train.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a",
+            "should",
+            "train",
+            "you",
+            "cell phone",
+            "use",
+            "your",
+            "not",
+            "in"
+        ]
+    },
+    {
+        "chapter": 5,
+        "category": "助動詞",
+        "ja": "明日雨なら、そこに行かなくてもいいですよ。",
+        "en": "If it rains tomorrow you need not go there.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "rains",
+            "you",
+            "not",
+            "tomorrow",
+            "if",
+            "there",
+            "need",
+            "go",
+            "it"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "果物の中ではオレンジが1番好きです。",
+        "en": "I like oranges better than any other fruit.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "oranges",
+            "fruit",
+            "other",
+            "I",
+            "better",
+            "like",
+            "than",
+            "any"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "マイクはクラスで1番背が高かった。",
+        "en": "No other student in his class was so tall as Mike.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "other",
+            "class",
+            "Mike",
+            "his",
+            "was",
+            "no",
+            "tall",
+            "so",
+            "student",
+            "in",
+            "as"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "私はできるだけ一生懸命に勉強した。",
+        "en": "I worked as hard as I could.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I",
+            "I",
+            "hard",
+            "as",
+            "as",
+            "worked",
+            "could"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "海の旅ほど楽しいものはありません。",
+        "en": "Nothing is so pleasant as traveling by sea.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "so",
+            "traveling by sea",
+            "is",
+            "as",
+            "pleasant",
+            "nothing"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "彼の蔵書は彼女の蔵書の3倍です。",
+        "en": "He has three times as many books as she has.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "three",
+            "many",
+            "as",
+            "has",
+            "books",
+            "has",
+            "he",
+            "times",
+            "as",
+            "she"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "その新しい体育館は古い体育館の2倍広くなります。",
+        "en": "The new gym will be twice as large as the old one.",
+        "prefix": "The",
+        "suffix": ".",
+        "words": [
+            "gym",
+            "as",
+            "will",
+            "the",
+            "one",
+            "large",
+            "be",
+            "old",
+            "new",
+            "as",
+            "twice"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "この問題は君が想像していたより難しいかもしれない。（※1語余分）",
+        "en": "This problem may be more difficult than you imagined.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "more",
+            "this",
+            "than",
+            "may",
+            "is",
+            "problem",
+            "you",
+            "be",
+            "difficult",
+            "imagined"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "正直であることより大切なことはありません。",
+        "en": "There is nothing more important than to be honest.",
+        "prefix": "There",
+        "suffix": ".",
+        "words": [
+            "than",
+            "nothing",
+            "important",
+            "is",
+            "to be honest",
+            "more"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "このバラは庭にあるすべての花の中で1番美しい。",
+        "en": "This rose is the most beautiful of all the flowers in the garden.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "of",
+            "in",
+            "beautiful",
+            "rose",
+            "the",
+            "the",
+            "the",
+            "all",
+            "this",
+            "is",
+            "garden",
+            "most",
+            "flowers"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "私の兄はあなたより5つ年上です。",
+        "en": "My brother is five years older than you.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "than",
+            "brother",
+            "you",
+            "older",
+            "years",
+            "my",
+            "five",
+            "is"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "先生の話では、ドイツ語はフランス語より学びやすいそうです。",
+        "en": "Our teacher says that German is easier to learn than French.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "is",
+            "French",
+            "German",
+            "our teacher says that",
+            "than",
+            "easier to learn"
+        ]
+    },
+    {
+        "chapter": 6,
+        "category": "比較",
+        "ja": "彼は見かけほど年を取っていません。",
+        "en": "He is not as old as he looks.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "he",
+            "he",
+            "as",
+            "as",
+            "is",
+            "looks",
+            "old",
+            "not"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "彼は彼女を見送りに東京駅へ行きました。",
+        "en": "He went to Tokyo Station to see her off.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "went",
+            "he",
+            "off",
+            "see",
+            "Tokyo Station",
+            "to",
+            "to",
+            "her"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "何か温かい飲み物をください。（※1語余分）",
+        "en": "Please give me something hot to drink.",
+        "prefix": "Please give",
+        "suffix": ".",
+        "words": [
+            "to",
+            "that",
+            "something",
+            "me",
+            "drink",
+            "hot"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "トムには一緒に遊ぶ友人がほとんどいませんでした。",
+        "en": "Tom had few friends to play with.",
+        "prefix": "Tom",
+        "suffix": ".",
+        "words": [
+            "friends",
+            "play",
+            "few",
+            "to",
+            "with",
+            "had"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "トーストを焦がさないように気をつけなさい。",
+        "en": "Be careful not to burn the toast.",
+        "prefix": "Be",
+        "suffix": ".",
+        "words": [
+            "not",
+            "the",
+            "toast",
+            "burn",
+            "to",
+            "careful"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "この宿題をするのは、あなたには簡単だろう。",
+        "en": "This homework will be easy for you to do.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "easy",
+            "you",
+            "homework",
+            "will",
+            "to",
+            "for",
+            "do",
+            "this",
+            "be"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "私は彼が亡くなったという知らせを聞いて悲しく思いました。（※1語余分）",
+        "en": "I felt sad to hear the news of his death.",
+        "prefix": "I",
+        "suffix": "of his death.",
+        "words": [
+            "felt",
+            "because",
+            "the",
+            "sad",
+            "to",
+            "hear",
+            "news"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "彼女は音楽を学びにオーストリアへ行く決心をしました。",
+        "en": "She decided to go to Austria to learn music.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Austria",
+            "learn",
+            "she",
+            "music",
+            "go",
+            "decided",
+            "to",
+            "to",
+            "to"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "ここには見るべき面白いものは何もありません。",
+        "en": "Here is nothing interesting to see.",
+        "prefix": "Here is",
+        "suffix": ".",
+        "words": [
+            "see",
+            "interesting",
+            "to",
+            "nothing"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "その貧しい家族には住む家がありません。",
+        "en": "The poor family has no house to live in.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "live",
+            "poor",
+            "no",
+            "family",
+            "the",
+            "in",
+            "to",
+            "has",
+            "house"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "その少年たちは成長して立派な青年になりました。",
+        "en": "The boys grew up to be fine young men.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "fine young men",
+            "up",
+            "boys",
+            "be",
+            "grew",
+            "to",
+            "the"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "私の夢は貧しい人々を助けるためにボランティアとして働くことです。",
+        "en": "My dream is to work as a volunteer to help poor people.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "people",
+            "my",
+            "work",
+            "help",
+            "to",
+            "to",
+            "is",
+            "poor",
+            "dream",
+            "as a volunteer"
+        ]
+    },
+    {
+        "chapter": 7,
+        "category": "不定詞①",
+        "ja": "外国に住むのが外国語を習う最善の方法だ。",
+        "en": "To live abroad is the best way to learn a foreign language.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "is",
+            "learn",
+            "live abroad",
+            "way",
+            "foreign language",
+            "best",
+            "a",
+            "the",
+            "to",
+            "to"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "早起きは健康によい。",
+        "en": "It is good for our health to get up early.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "good",
+            "up",
+            "to",
+            "our health",
+            "early",
+            "for",
+            "get",
+            "it",
+            "is"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "彼女がそんな短時間で帰って来るのは不可能でしょう。",
+        "en": "It is impossible for her to come back in such a short time.",
+        "prefix": "It is impossible",
+        "suffix": ".",
+        "words": [
+            "come",
+            "her",
+            "for",
+            "a",
+            "time",
+            "back",
+            "in",
+            "short",
+            "such",
+            "to"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "母は私が偉大な音楽家になることを望んでいます。",
+        "en": "My mother wants me to be a great musician.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "great",
+            "my mother",
+            "to",
+            "me",
+            "wants",
+            "a",
+            "musician",
+            "be"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "ジョンは医者に水曜日の診察を頼みました。（※1語余分）",
+        "en": "John asked the doctor to see him on Wednesday.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "doctor",
+            "him",
+            "for",
+            "Wednesday",
+            "see",
+            "John",
+            "on",
+            "the",
+            "to",
+            "asked"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "私の弟はどこに行ってよいのかわかりませんでした。（※1語余分）",
+        "en": "My brother didn't know where to go.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "to",
+            "he",
+            "didn't",
+            "brother",
+            "know",
+            "go",
+            "my",
+            "where"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "その机はとても重いので持ち上げられません。",
+        "en": "The desk is too heavy for me to lift.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "lift",
+            "desk",
+            "heavy",
+            "the",
+            "for",
+            "to",
+            "is",
+            "me",
+            "too"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "トムは親切にも私の宿題を手伝ってくれた。",
+        "en": "Tom was kind enough to help me with my homework.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "was",
+            "to",
+            "enough",
+            "me",
+            "my",
+            "Tom",
+            "homework",
+            "help",
+            "with",
+            "kind"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "このコンピュータはポケットに入れて運べるくらい小さい。",
+        "en": "This computer is small enough to carry in the pocket.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "is",
+            "enough",
+            "this",
+            "pocket",
+            "small",
+            "computer",
+            "to",
+            "in",
+            "carry",
+            "the"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "私は彼にその機械の使い方を教えてくれるように頼みました。",
+        "en": "I asked him to teach me how to use the machine.",
+        "prefix": "I",
+        "suffix": ".",
+        "words": [
+            "him",
+            "how",
+            "machine",
+            "use",
+            "asked",
+            "teach",
+            "the",
+            "me",
+            "to",
+            "to"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "彼に2度とそんな間違いをしないように言っておきなさい。",
+        "en": "Tell him not to make such a mistake again.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "him",
+            "make",
+            "tell",
+            "such",
+            "not",
+            "mistake",
+            "again",
+            "to",
+            "a"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "彼女はとても小さいので、その石は持ち上げられません。（※1語余分）",
+        "en": "She is not big enough to lift the stone.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "cannot",
+            "is",
+            "the stone",
+            "enough",
+            "she",
+            "to",
+            "big",
+            "not",
+            "lift"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "この家は彼らが住むには小さすぎる。",
+        "en": "This house is too small for them to live in.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "is",
+            "too",
+            "for",
+            "this",
+            "in",
+            "them",
+            "live",
+            "to",
+            "small",
+            "house"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "今日の午後あなたに赤ん坊を見ていてもらいたい。",
+        "en": "I would like you to look after my baby this afternoon.",
+        "prefix": "",
+        "suffix": "this afternoon.",
+        "words": [
+            "my",
+            "look",
+            "baby",
+            "to",
+            "after",
+            "would",
+            "like",
+            "you",
+            "I"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "あなたがたにとって、本をたくさん読むことはとても重要です。",
+        "en": "It is very important for you to read many books.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "very",
+            "you",
+            "books",
+            "to",
+            "is",
+            "for",
+            "it",
+            "many",
+            "important",
+            "read"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "このコーヒーはとても熱くて私には飲めません。",
+        "en": "This coffee is too hot for me to drink.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "me",
+            "is",
+            "drink",
+            "coffee",
+            "hot",
+            "to",
+            "this",
+            "too",
+            "for"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "今日はすることが多くて、君と魚釣りに行けません。",
+        "en": "I have too many things to do to go fishing with you today.",
+        "prefix": "",
+        "suffix": "today.",
+        "words": [
+            "go",
+            "too",
+            "things",
+            "do",
+            "you",
+            "I",
+            "fishing",
+            "many",
+            "have",
+            "to",
+            "to",
+            "with"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "彼女は母親の手伝いができる年齢です。",
+        "en": "She is old enough to help her mother.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "old",
+            "her",
+            "to",
+            "she",
+            "mother",
+            "is",
+            "help",
+            "enough"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "僕はこの本が買えるだけのお金を持っています。",
+        "en": "I have enough money to buy this book.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "book",
+            "money",
+            "I",
+            "this",
+            "enough",
+            "have",
+            "buy",
+            "to"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "私はこのナイフの使い方がわかりません。",
+        "en": "I don't know how to use this knife.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "how",
+            "know",
+            "use",
+            "I",
+            "knife",
+            "this",
+            "to",
+            "don't"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "母は私に部屋を掃除するように言いました。",
+        "en": "Mother told me to clean my room.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Mother",
+            "me",
+            "room",
+            "clean",
+            "told",
+            "to",
+            "my"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "多くの母親が息子にもっと勉強して欲しいと思っています。",
+        "en": "Many mothers want their sons to study more.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "study",
+            "want",
+            "to",
+            "their",
+            "many",
+            "more",
+            "sons",
+            "mothers"
+        ]
+    },
+    {
+        "chapter": 8,
+        "category": "不定詞②",
+        "ja": "とうとう私たちは数学の先生に答えを教えてくださるように頼みました。",
+        "en": "At last we asked our math teacher to tell us the answer.",
+        "prefix": "At last",
+        "suffix": ".",
+        "words": [
+            "math teacher",
+            "answer",
+            "we",
+            "our",
+            "us",
+            "asked",
+            "tell",
+            "to",
+            "the"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "よい英語を書くにはたくさんの練習が必要です。",
+        "en": "Writing good English needs a lot of practice.",
+        "prefix": "Writing",
+        "suffix": ".",
+        "words": [
+            "practice",
+            "a",
+            "English",
+            "lot",
+            "needs",
+            "of",
+            "good"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "英語を話すときには間違うことを恐れてはならない。",
+        "en": "Don't be afraid of making mistakes in speaking English.",
+        "prefix": "Don't be",
+        "suffix": "English.",
+        "words": [
+            "making",
+            "in",
+            "of",
+            "mistakes",
+            "speaking",
+            "afraid"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "私は文通している友達に手紙を書くことに興味があるのです。",
+        "en": "I am interested in writing letters to my pen pals.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "interested",
+            "letters",
+            "pen pals",
+            "I",
+            "my",
+            "am",
+            "to",
+            "writing",
+            "in"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "あなたとテニスをするのを楽しみにしています。",
+        "en": "I'm looking forward to playing tennis with you.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I'm",
+            "to",
+            "you",
+            "forward",
+            "tennis",
+            "looking",
+            "with",
+            "playing"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "パーティーに招いてくれてありがとう。",
+        "en": "Thank you for inviting me to the party.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "inviting",
+            "you",
+            "the",
+            "for",
+            "party",
+            "me",
+            "thank",
+            "to"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "ちょっと辞書を貸してくださいませんか。（※1語余分）",
+        "en": "Would you mind lending me the dictionary for a while?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "please",
+            "lending",
+            "would",
+            "me",
+            "mind",
+            "the dictionary",
+            "for a while"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "私はあなたに2、3時間でその本を読み終えてほしいと思います。",
+        "en": "I want you to finish reading the book in a few hours.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "in",
+            "reading",
+            "book",
+            "you",
+            "want",
+            "to",
+            "finish",
+            "a few",
+            "I",
+            "the",
+            "hours"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "テレビを見るのをやめなさい。",
+        "en": "Stop watching TV.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "TV",
+            "watching",
+            "stop"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "その本を2日で読み終えたそうですね。",
+        "en": "I hear that you finished reading the book in two days.",
+        "prefix": "I",
+        "suffix": ".",
+        "words": [
+            "the",
+            "that",
+            "two",
+            "reading",
+            "in",
+            "you",
+            "hear",
+            "days",
+            "finished",
+            "book"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "君は辞書を使わないでその文の意味がわかりますか。",
+        "en": "Do you understand the meaning of the sentence without using a dictionary?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "a dictionary",
+            "the meaning of the sentence",
+            "do",
+            "without",
+            "understand",
+            "using"
+        ]
+    },
+    {
+        "chapter": 9,
+        "category": "動名詞",
+        "ja": "僕は手紙を書くのが苦手なので、電話で彼にお礼を言うつもりだ。",
+        "en": "I will thank him on the telephone because I am poor at writing letters.",
+        "prefix": "I will",
+        "suffix": ".",
+        "words": [
+            "on",
+            "at",
+            "because",
+            "writing",
+            "am",
+            "thank",
+            "poor",
+            "the telephone",
+            "him",
+            "letters",
+            "I"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "日本で作られた車は世界中で使われています。",
+        "en": "Cars made in Japan are used all over the world.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "are",
+            "in",
+            "made",
+            "cars",
+            "Japan",
+            "used",
+            "the world",
+            "all over"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "これは私たちの先生が選んだ本です。（※1語余分）",
+        "en": "This is the book chosen by our teacher.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "choosing",
+            "chosen",
+            "teacher",
+            "is",
+            "book",
+            "by",
+            "this",
+            "our",
+            "the"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "ベッドで眠っている赤ちゃんは生まれて6か月です。",
+        "en": "The baby sleeping in the bed is six months old.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "old",
+            "sleeping",
+            "six",
+            "the bed",
+            "is",
+            "in",
+            "the baby",
+            "months"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "叔母からいただいたかばんが気に入っています。",
+        "en": "I like the bag given to me by my aunt.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "to",
+            "aunt",
+            "I",
+            "the",
+            "like",
+            "by",
+            "me",
+            "given",
+            "bag",
+            "my"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "君はポケットに手を入れて歩いている男の子を知っていますか。",
+        "en": "Do you know the boy walking with his hands in his pockets?",
+        "prefix": "",
+        "suffix": "with his hands in his pockets?",
+        "words": [
+            "know",
+            "do",
+            "the boy",
+            "you",
+            "walking"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "パーティーに招待された人々は皆、楽しんで歌を歌いました。",
+        "en": "All the people invited to the party enjoyed singing songs.",
+        "prefix": "All the",
+        "suffix": "songs.",
+        "words": [
+            "invited",
+            "singing",
+            "the party",
+            "to",
+            "people",
+            "enjoyed"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "迷子になった子どもは両親のもとに連れ戻された。",
+        "en": "The lost child was returned to her parents.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "child",
+            "her",
+            "lost",
+            "parents",
+            "the",
+            "to",
+            "returned",
+            "was"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "彼は店内にいる間エンジンをかけっ放しにしていた。",
+        "en": "He left the engine running while he was in the store.",
+        "prefix": "He",
+        "suffix": "was in the store.",
+        "words": [
+            "while",
+            "running",
+            "he",
+            "the engine",
+            "left"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "私は彼女がラケットを手にして歩いているのに気がついた。",
+        "en": "I found her walking with a racket in her hand.",
+        "prefix": "",
+        "suffix": "in her hand.",
+        "words": [
+            "racket",
+            "found",
+            "with",
+            "I",
+            "her",
+            "walking",
+            "a"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "向こうで車を洗っている人は君のお父さんですか。",
+        "en": "Is the man washing a car over there your father?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "washing",
+            "there",
+            "man",
+            "father",
+            "car",
+            "over",
+            "is",
+            "your",
+            "a",
+            "the"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "私は父が新聞を読んでいるのを見つけました。",
+        "en": "I found my father reading a newspaper.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "newspaper",
+            "father",
+            "found",
+            "reading",
+            "a",
+            "my",
+            "I"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "彼はドイツ製のカメラを持っています。",
+        "en": "He has a camera made in Germany.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "has",
+            "made",
+            "a",
+            "in",
+            "camera",
+            "Germany",
+            "he"
+        ]
+    },
+    {
+        "chapter": 10,
+        "category": "分詞",
+        "ja": "彼は友達を2時間待たせたままにしました。",
+        "en": "He kept his friend waiting for two hours.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "for",
+            "his",
+            "two",
+            "waiting",
+            "kept",
+            "he",
+            "hours",
+            "friend"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "あなたは昨日ここに来た女の子を知っていますか。",
+        "en": "Do you know the girl who came here yesterday?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "do",
+            "the",
+            "know",
+            "came",
+            "yesterday",
+            "you",
+            "here",
+            "girl",
+            "who"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "彼には画家になった息子がいます。",
+        "en": "He has a son who became an artist.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a",
+            "has",
+            "an artist",
+            "became",
+            "he",
+            "son",
+            "who"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "新聞を読んでいる男の人は私の父です。",
+        "en": "The man who is reading the newspaper is my father.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "my",
+            "the",
+            "is",
+            "is",
+            "newspaper",
+            "the",
+            "reading",
+            "man",
+            "father",
+            "who"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "私はとても上手に泳ぐ犬を飼っています。",
+        "en": "I have a dog which swims very well.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "very",
+            "have",
+            "swims",
+            "a",
+            "I",
+            "dog",
+            "well",
+            "which"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "これらは私の母によって書かれた手紙です。",
+        "en": "These are the letters which were written by my mother.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "the",
+            "mother",
+            "were",
+            "letters",
+            "my",
+            "these",
+            "by",
+            "are",
+            "written",
+            "which"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "あの丘の上に建っている白い建物は教会です。",
+        "en": "The white building which stands on that hill is a church.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "on",
+            "the",
+            "a church",
+            "stands",
+            "building",
+            "that hill",
+            "is",
+            "white",
+            "which"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "彼は私たちに駅への道を教えてくれた親切な少年です。",
+        "en": "He is the kind boy who told us the way to the station.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "the",
+            "the",
+            "the",
+            "boy",
+            "station",
+            "way",
+            "who",
+            "us",
+            "he",
+            "told",
+            "is",
+            "kind",
+            "to"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "あなたは向こうでテニスをしている女の人をご存じですか。",
+        "en": "Do you know the woman who is playing tennis over there?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "over",
+            "know",
+            "playing",
+            "is",
+            "you",
+            "who",
+            "the woman",
+            "tennis",
+            "there",
+            "do"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "これが今若い人たちに人気のあるCDです。",
+        "en": "This is the CD which is popular among young people now.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "now",
+            "this",
+            "people",
+            "the CD",
+            "which",
+            "young",
+            "popular",
+            "is",
+            "is",
+            "among"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "今朝、私はフランス語で書かれた手紙を受け取りました。",
+        "en": "This morning I got a letter which was written in French.",
+        "prefix": "This morning",
+        "suffix": ".",
+        "words": [
+            "which",
+            "got",
+            "French",
+            "I",
+            "written",
+            "in",
+            "a letter",
+            "was"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "これが私が日本で買ったカメラです。",
+        "en": "This is the camera which I bought in Japan.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "bought",
+            "Japan",
+            "I",
+            "the camera",
+            "in",
+            "is",
+            "which",
+            "this"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "私は父が昨日私にくれた本を読んでいるところです。",
+        "en": "I am reading the book which my father gave me yesterday.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "my father",
+            "reading",
+            "I",
+            "me",
+            "gave",
+            "yesterday",
+            "which",
+            "am",
+            "the book"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "私が昨日捕まえた魚はあまり大きくありませんでした。",
+        "en": "The fish which I caught yesterday was not very big.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I",
+            "yesterday",
+            "caught",
+            "the fish",
+            "was",
+            "very big",
+            "not",
+            "which"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "私がそこで会った男の人は私にとても親切にしてくれました。",
+        "en": "The man whom I met there was very kind to me.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "I",
+            "there",
+            "met",
+            "the man",
+            "was",
+            "me",
+            "to",
+            "very kind",
+            "whom"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "向こうに見える建物が私たちの学校ですよ。",
+        "en": "The building which we can see over there is our school.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "over",
+            "can",
+            "our school",
+            "the building",
+            "we",
+            "which",
+            "there",
+            "is",
+            "see"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "この市を流れている川はとても美しい。",
+        "en": "The rivers that run through this city are very beautiful.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "this",
+            "that",
+            "through",
+            "the",
+            "beautiful",
+            "city",
+            "very",
+            "run",
+            "rivers",
+            "are"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "向こうで健と話している男の子はマイクです。",
+        "en": "The boy who is talking with Ken over there is Mike.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "Ken",
+            "the",
+            "with",
+            "is",
+            "there",
+            "who",
+            "Mike",
+            "boy",
+            "over",
+            "is",
+            "talking"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "大阪出身のその背の高い少年は私の友達の1人です。",
+        "en": "The tall boy who comes from Osaka is a friend of mine.",
+        "prefix": "The tall boy",
+        "suffix": ".",
+        "words": [
+            "of",
+            "Osaka",
+            "is",
+            "mine",
+            "from",
+            "friend",
+            "who",
+            "a",
+            "comes"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "ビルが見た人々は日本の農家の人々でした。",
+        "en": "The people whom Bill saw were Japanese farmers.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "whom",
+            "farmers",
+            "were",
+            "Japanese",
+            "Bill",
+            "people",
+            "saw",
+            "the"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "私たちが昼食に食べたステーキはおいしかった。",
+        "en": "The steak that we ate for lunch was good.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "that",
+            "the steak",
+            "ate",
+            "we",
+            "good",
+            "for",
+            "was",
+            "lunch"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "これがあなたがなくした指輪ですか。",
+        "en": "Is this the ring which you lost?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "ring",
+            "lost",
+            "you",
+            "is",
+            "which",
+            "this",
+            "the"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "その青い目をした猫はいつも寂しそうだ。",
+        "en": "The cat which has blue eyes always looks lonely.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "always",
+            "blue",
+            "cat",
+            "eyes",
+            "has",
+            "lonely",
+            "looks",
+            "the",
+            "which"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "彼女は私が行こうとしている島へ1回も行ったことがありません。",
+        "en": "She has never been to the island that I'm going to visit.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "to",
+            "I'm",
+            "been",
+            "visit",
+            "has",
+            "the island",
+            "that",
+            "to",
+            "going",
+            "never",
+            "she"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "アフガニスタンに住む子どもたちを助けるのに私たちは何ができるだろうか。",
+        "en": "What can we do to help children who live in Afghanistan?",
+        "prefix": "What",
+        "suffix": "in Afghanistan?",
+        "words": [
+            "can",
+            "children",
+            "do",
+            "help",
+            "live",
+            "to",
+            "we",
+            "who"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "京都は長い間私が訪れたいと思っていた場所です。",
+        "en": "Kyoto is the place which I have wanted to visit for a long time.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "long",
+            "is",
+            "wanted",
+            "visit",
+            "I",
+            "time",
+            "place",
+            "which",
+            "Kyoto",
+            "the",
+            "a",
+            "for",
+            "to",
+            "have"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "昨日会った女の人は私にたいへん親切でした。",
+        "en": "The woman whom I met yesterday was very kind to me.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "yesterday",
+            "met",
+            "woman",
+            "was",
+            "me",
+            "very",
+            "kind",
+            "the",
+            "to",
+            "I",
+            "whom"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "昨日買った本を貸してあげましょうか。",
+        "en": "Shall I lend you the book which I bought yesterday?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "the",
+            "which",
+            "book",
+            "I",
+            "I",
+            "you",
+            "yesterday",
+            "bought",
+            "lend",
+            "shall"
+        ]
+    },
+    {
+        "chapter": 11,
+        "category": "関係代名詞①",
+        "ja": "私は先日彼から借りた本を読み終わっていません。",
+        "en": "I haven't finished reading the book which I borrowed from him the other day.",
+        "prefix": "",
+        "suffix": "the other day.",
+        "words": [
+            "I",
+            "I",
+            "him",
+            "which",
+            "book",
+            "borrowed",
+            "reading",
+            "finished",
+            "from",
+            "the",
+            "haven't"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "私たちが図書館で会った男の人はとても親切でした。",
+        "en": "The man we met in the library was very kind.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "in",
+            "kind",
+            "met",
+            "the man",
+            "the library",
+            "very",
+            "was",
+            "we"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "私の母が作ってくれたドレスはこれよりかわいい。",
+        "en": "The dress my mother made is prettier than this.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "made",
+            "my mother",
+            "this",
+            "than",
+            "is",
+            "prettier",
+            "the dress"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "リチャードは叔父の経営するドラッグストアで働いていた。",
+        "en": "Richard worked at the drugstore his uncle ran.",
+        "prefix": "Richard",
+        "suffix": ".",
+        "words": [
+            "uncle",
+            "drugstore",
+            "his",
+            "at",
+            "ran",
+            "worked",
+            "the"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "君に伝えておきたいことがあるのですが。",
+        "en": "There is something I would like to tell you.",
+        "prefix": "There",
+        "suffix": ".",
+        "words": [
+            "is",
+            "I",
+            "like",
+            "something",
+            "you",
+            "tell",
+            "would",
+            "to"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "私には父親が警察官をしている友達がいます。",
+        "en": "I have a friend whose father is a police officer.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a",
+            "a",
+            "have",
+            "is",
+            "police officer",
+            "friend",
+            "I",
+            "father",
+            "whose"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "あなたはその髪の長い女の人を知っていますか。",
+        "en": "Do you know the woman whose hair is long?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "know",
+            "is",
+            "the",
+            "do",
+            "long",
+            "you",
+            "woman",
+            "hair",
+            "whose"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "あの赤い屋根の家は私の叔母の家です。",
+        "en": "The house whose roof is red is my aunt's.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "my",
+            "red",
+            "the",
+            "is",
+            "is",
+            "house",
+            "aunt's",
+            "roof",
+            "whose"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "叔父が私にくれた時計はどこにありますか。",
+        "en": "Where is the watch my uncle gave me?",
+        "prefix": "",
+        "suffix": "me?",
+        "words": [
+            "is",
+            "gave",
+            "my",
+            "watch",
+            "where",
+            "the",
+            "uncle"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "両親を亡くした子どもたちには優しくしてあげなさい。",
+        "en": "Be kind to the children whose parents are dead.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "kind",
+            "to",
+            "be",
+            "children",
+            "dead",
+            "the",
+            "parents",
+            "are",
+            "whose"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "彼は君が探している人だ。",
+        "en": "He is the man whom you are looking for.",
+        "prefix": "",
+        "suffix": "for.",
+        "words": [
+            "whom",
+            "looking",
+            "are",
+            "is",
+            "you",
+            "man",
+            "he",
+            "the"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "線路の向こうに屋根が見えるのが、私たちの教会です。",
+        "en": "The building whose roof you can see beyond the railroad is our church.",
+        "prefix": "",
+        "suffix": "is our church.",
+        "words": [
+            "the building",
+            "beyond the railroad",
+            "roof",
+            "see",
+            "can",
+            "you",
+            "whose"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "その湖へ行く道は彼しか知らないのですか。（※1語余分）",
+        "en": "Is he the only person that knows the way to the lake?",
+        "prefix": "Is he",
+        "suffix": "?",
+        "words": [
+            "the way",
+            "the lake",
+            "the only person",
+            "goes",
+            "that",
+            "knows",
+            "to"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "君はただ最善を尽くせばそれでよい。",
+        "en": "All you have to do is to do your best.",
+        "prefix": "All",
+        "suffix": "is to do your best.",
+        "words": [
+            "you",
+            "to",
+            "have",
+            "do"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "このクラスには、父親が先生をしている生徒が4人います。",
+        "en": "There are four students in this class whose fathers are teachers.",
+        "prefix": "There are four students in this class",
+        "suffix": ".",
+        "words": [
+            "teachers",
+            "are",
+            "fathers",
+            "whose"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "先日あなたが私にお送りくださった本は今度の日曜日に読みます。",
+        "en": "Next Sunday I will read the book you sent me the other day.",
+        "prefix": "Next Sunday I will",
+        "suffix": ".",
+        "words": [
+            "sent",
+            "read",
+            "the other day",
+            "the book",
+            "me",
+            "you"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "私は先日撮った写真2枚をあなたに送るつもりです。",
+        "en": "I will send you the two pictures I took the other day.",
+        "prefix": "",
+        "suffix": "the other day.",
+        "words": [
+            "the two pictures",
+            "took",
+            "send",
+            "I",
+            "I",
+            "you",
+            "will"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "これが私が彼について知っているすべてです。",
+        "en": "This is all I know about him.",
+        "prefix": "This is",
+        "suffix": ".",
+        "words": [
+            "know",
+            "him",
+            "I",
+            "all",
+            "about"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "このスーパーマーケットでは毎日の生活に必要なものは何でも買えます。",
+        "en": "At this supermarket we can buy anything we need in our daily life.",
+        "prefix": "At this supermarket we can",
+        "suffix": ".",
+        "words": [
+            "our daily life",
+            "anything",
+            "we",
+            "buy",
+            "need",
+            "in"
+        ]
+    },
+    {
+        "chapter": 12,
+        "category": "関係代名詞②",
+        "ja": "今朝私が君に会ったとき話していた女の人は誰ですか。",
+        "en": "Who is the woman you were talking with when I met you this morning?",
+        "prefix": "Who is the woman",
+        "suffix": "?",
+        "words": [
+            "I",
+            "you",
+            "you",
+            "this morning",
+            "talking",
+            "were",
+            "met",
+            "with",
+            "when"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "私の辞書がどこにあるのかわかりません。",
+        "en": "I don't know where my dictionary is.",
+        "prefix": "I don't know",
+        "suffix": ".",
+        "words": [
+            "my",
+            "is",
+            "where",
+            "dictionary"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "グリーンさんがいつ日本に来たか知っていますか。",
+        "en": "Do you know when Mr. Green came to Japan?",
+        "prefix": "Do you know",
+        "suffix": "?",
+        "words": [
+            "Japan",
+            "Mr. Green",
+            "to",
+            "when",
+            "came"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "私は箱の中に何が入っているか知りません。",
+        "en": "I don't know what is in the box.",
+        "prefix": "I don't know",
+        "suffix": ".",
+        "words": [
+            "box",
+            "is",
+            "the",
+            "in",
+            "what"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "マイクがどんなスポーツが好きか知っていますか。",
+        "en": "Do you know what sport Mike likes?",
+        "prefix": "Do you know",
+        "suffix": "?",
+        "words": [
+            "Mike",
+            "likes",
+            "sport",
+            "what"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "彼女がいつから病気で寝ているのか教えてください。",
+        "en": "Please tell me how long she has been sick in bed.",
+        "prefix": "Please tell me",
+        "suffix": ".",
+        "words": [
+            "bed",
+            "she",
+            "in",
+            "has",
+            "long",
+            "sick",
+            "been",
+            "how"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "私は彼が次の誕生日に何歳になるか知りません。",
+        "en": "I don't know how old he will be on his next birthday.",
+        "prefix": "I don't know",
+        "suffix": ".",
+        "words": [
+            "next",
+            "old",
+            "birthday",
+            "he",
+            "his",
+            "be",
+            "on",
+            "will",
+            "how"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "この学校に何人の生徒がいるか知っていますか。",
+        "en": "Do you know how many students there are in this school?",
+        "prefix": "Do you know",
+        "suffix": "?",
+        "words": [
+            "there",
+            "school",
+            "many",
+            "are",
+            "in",
+            "how",
+            "this",
+            "students"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "次に何が起こるのだろうか。",
+        "en": "I wonder what will happen next.",
+        "prefix": "I wonder",
+        "suffix": ".",
+        "words": [
+            "happen",
+            "what",
+            "next",
+            "will"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "君は彼がどこでその辞書を買ったのか知っていますか。",
+        "en": "Do you know where he bought the dictionary?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "bought",
+            "he",
+            "the",
+            "where",
+            "know",
+            "do",
+            "dictionary"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "あなたは世界にどれくらいの数の言語があるか知っていますか。",
+        "en": "Do you know how many languages there are in the world?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "many",
+            "do",
+            "in",
+            "languages",
+            "know",
+            "how",
+            "there",
+            "world",
+            "you",
+            "the",
+            "are"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "私にどのバスに乗ればよいか教えてください。",
+        "en": "Please tell me which bus I should take.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "should",
+            "bus",
+            "tell",
+            "take",
+            "I",
+            "please",
+            "which",
+            "me"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "マイクはいつ運転を覚えたのかしら。",
+        "en": "I wonder when Mike learned how to drive.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "wonder",
+            "learned",
+            "Mike",
+            "when",
+            "how",
+            "drive",
+            "I",
+            "to"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "あなたはあの少女が誰か知っていますか。",
+        "en": "Do you know who that girl is?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "do",
+            "girl",
+            "you",
+            "that",
+            "who",
+            "is",
+            "know"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "私はジムがいつ帰って来るのかよくわかりません。",
+        "en": "I am not sure when Jim will return.",
+        "prefix": "I am not sure",
+        "suffix": ".",
+        "words": [
+            "Jim",
+            "when",
+            "return",
+            "will"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "ジョンがいつ日本を出発するのかわかりません。",
+        "en": "I don't know when John will leave Japan.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "know",
+            "John",
+            "leave",
+            "I",
+            "will",
+            "when",
+            "Japan",
+            "don't"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "あなたは太郎が明日ここに来るかどうか知っていますか。",
+        "en": "Do you know if Taro will come here tomorrow?",
+        "prefix": "Do",
+        "suffix": "tomorrow?",
+        "words": [
+            "you",
+            "know",
+            "here",
+            "will come",
+            "if",
+            "Taro"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "今何時かわからない。",
+        "en": "I have no idea what time it is now.",
+        "prefix": "I have no idea",
+        "suffix": ".",
+        "words": [
+            "it",
+            "is",
+            "what",
+            "now",
+            "time"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "あなたは地球から太陽までどれくらいあるか知っていますか。",
+        "en": "Do you know how far it is from the earth to the sun?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "do",
+            "the earth",
+            "from",
+            "far",
+            "how",
+            "is",
+            "it",
+            "know",
+            "the sun",
+            "to",
+            "you"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "彼は新しい学校でどうしているのかしら。（※1語余分）",
+        "en": "I wonder how he is doing in his new school.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "school",
+            "doing",
+            "in",
+            "he",
+            "his",
+            "how",
+            "I",
+            "of",
+            "new",
+            "wonder",
+            "is"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "彼女は何歳だと思いますか。",
+        "en": "How old do you think she is?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "is",
+            "how",
+            "she",
+            "think",
+            "do",
+            "old"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "誰がこの絵を描いたと思いますか。",
+        "en": "Who do you think painted this picture?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "this",
+            "you",
+            "picture",
+            "who",
+            "think",
+            "painted",
+            "do"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "君は彼がいつヨーロッパから帰国するつもりでいるか知っていますか。",
+        "en": "Do you know when he will return from Europe?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "will",
+            "do",
+            "he",
+            "you",
+            "Europe",
+            "return",
+            "know",
+            "when",
+            "from"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "それが誰のペンか誰も知らなかった。",
+        "en": "No one knew whose pen it was.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "no",
+            "whose",
+            "was",
+            "knew",
+            "one",
+            "pen",
+            "it"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "私は生徒たちが1日に何時間勉強するのか知りたい。",
+        "en": "I want to know how many hours my students study a day.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a day",
+            "my students",
+            "how many hours",
+            "know",
+            "want",
+            "study",
+            "to",
+            "I"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "あなたはなぜ笑われたのか知っていますか。",
+        "en": "Do you know why you were laughed at?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "why",
+            "do",
+            "laughed",
+            "know",
+            "were",
+            "you",
+            "you",
+            "at"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "彼女はなぜそのような古い話に興味があるのかしら。",
+        "en": "I wonder why she is interested in such an old story.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "she",
+            "I",
+            "story",
+            "why",
+            "such",
+            "interested",
+            "old",
+            "in",
+            "an",
+            "is",
+            "wonder"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "この学校には生徒が何人いると思いますか。",
+        "en": "How many students do you think there are in this school?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "think",
+            "are",
+            "this",
+            "how many",
+            "in",
+            "there",
+            "you",
+            "school",
+            "students",
+            "do"
+        ]
+    },
+    {
+        "chapter": 13,
+        "category": "間接疑問文",
+        "ja": "最近ではほとんどの学校に図書館がありますが、どうしてだと思いますか。",
+        "en": "Why do you think there is a library in almost every school these days?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "do",
+            "a library",
+            "these days",
+            "think",
+            "there",
+            "almost every school",
+            "you",
+            "why",
+            "in",
+            "is"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "その店は駅の前にあるのですね。",
+        "en": "The store is in front of the station",
+        "prefix": "isn't it?",
+        "suffix": "",
+        "words": [
+            "?"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "彼女はお母さんによく似ていますね。",
+        "en": "She looks very much like her mother",
+        "prefix": "doesn't she?",
+        "suffix": "",
+        "words": [
+            "?"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "そんなにうるさくしないでって君に頼んだでしょ。",
+        "en": "Didn't I ask you not to make so much noise?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "to make",
+            "you",
+            "so much noise",
+            "didn't",
+            "not",
+            "ask",
+            "I"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "あなたはなぜ彼が遅刻したか知らないのですね。",
+        "en": "You don't know why he was late",
+        "prefix": "do you?",
+        "suffix": "",
+        "words": [
+            "you?"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "図書館の前の店でコーヒーを飲みませんか。",
+        "en": "Why don't we have some coffee at the shop in front of the library?",
+        "prefix": "",
+        "suffix": "the library?",
+        "words": [
+            "why don't",
+            "of",
+            "the shop",
+            "we have",
+            "in",
+            "some coffee",
+            "at",
+            "front"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "その機械の動かし方はもう習いましたね。",
+        "en": "You have already learned how to run the machine",
+        "prefix": "haven't you?",
+        "suffix": "",
+        "words": [
+            "?"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "あなたのお母さんは野球には興味がないのですね。",
+        "en": "Your mother isn't interested in baseball",
+        "prefix": "is she?",
+        "suffix": "",
+        "words": [
+            "?"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "昨日、彼はあなたの家へ来なかったのですか。",
+        "en": "Didn't he come to your house yesterday?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "house",
+            "yesterday",
+            "come",
+            "he",
+            "to",
+            "didn't",
+            "your"
+        ]
+    },
+    {
+        "chapter": 14,
+        "category": "付加疑問文・否定疑問文",
+        "ja": "このコンピュータはeメールを送ることができないのですか。",
+        "en": "Can't this computer send an e-mail?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "e-mail",
+            "can't",
+            "an",
+            "computer",
+            "send",
+            "this"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "これらの鉛筆は1ダースにつき1",
+        "en": "000円です。",
+        "prefix": "These pencils are one thousand yen a dozen.",
+        "suffix": "",
+        "words": [
+            "."
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "地球は太陽の周囲をまわっている。",
+        "en": "The earth goes around the sun.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "goes",
+            "the",
+            "the",
+            "around",
+            "sun",
+            "earth"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "お年寄りに親切にしなさい。",
+        "en": "Be kind to the old.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "old",
+            "kind",
+            "the",
+            "to",
+            "be"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "日本人は勤勉だ。",
+        "en": "The Japanese are diligent.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "diligent",
+            "are",
+            "Japanese",
+            "the"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "私はそんなにわくわくする映画を見たことがない。",
+        "en": "I have never seen such an exciting movie.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "movie",
+            "I",
+            "such",
+            "never",
+            "exciting",
+            "seen",
+            "have",
+            "an"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "あなたにコーヒーを持って来てあげましょうか。",
+        "en": "Shall I bring you a cup of coffee?",
+        "prefix": "",
+        "suffix": "?",
+        "words": [
+            "you",
+            "coffee",
+            "shall",
+            "of",
+            "cup",
+            "I",
+            "a",
+            "bring"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "オリンピックは4年に1度開催されます。",
+        "en": "The Olympic Games are held every four years.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "are",
+            "every",
+            "four",
+            "the Olympic Games",
+            "held",
+            "years"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "私は彼の突然の訪問にとても驚きました。",
+        "en": "His sudden visit was a great surprise to me.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "me",
+            "great surprise",
+            "was",
+            "to",
+            "his",
+            "sudden visit",
+            "a"
+        ]
+    },
+    {
+        "chapter": 15,
+        "category": "名詞・冠詞",
+        "ja": "彼の部屋には何百冊もの本があります。",
+        "en": "There are hundreds of books in his room.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "hundreds of",
+            "are",
+            "his room",
+            "books",
+            "there",
+            "in"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "6時には暗くなります。",
+        "en": "It gets dark at six.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "six",
+            "dark",
+            "gets",
+            "at",
+            "it"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "雨が降りそうです。",
+        "en": "It looks like rain.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "rain",
+            "like",
+            "it",
+            "looks"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "ここから駅までバスで15分かかります。",
+        "en": "It takes fifteen minutes by bus from here to the station.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "station",
+            "minutes",
+            "bus",
+            "it",
+            "here",
+            "from",
+            "by",
+            "to",
+            "fifteen",
+            "takes",
+            "the"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "私はこの手紙を書くのに1時間かかりました。",
+        "en": "It took me an hour to write this letter.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "this",
+            "an",
+            "took",
+            "write",
+            "me",
+            "it",
+            "hour",
+            "letter",
+            "to"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "皆さんの中には、英語が得意な人もいれば、苦手な人もいるでしょう。",
+        "en": "Some of you may be good at English and others may be poor at it.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "be",
+            "be",
+            "may",
+            "may",
+            "at",
+            "at",
+            "English",
+            "others",
+            "some of you",
+            "it",
+            "poor",
+            "good",
+            "and"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "彼には2人の息子がいて、一方は教師で、他方は医者です。",
+        "en": "One of his two sons is a teacher and the other is a doctor.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "the",
+            "his",
+            "a",
+            "a",
+            "is",
+            "is",
+            "one of",
+            "two sons",
+            "doctor",
+            "teacher",
+            "other",
+            "and"
+        ]
+    },
+    {
+        "chapter": 16,
+        "category": "代名詞",
+        "ja": "他人の悪口を言ってはいけません。",
+        "en": "Don't speak ill of others.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "speak ill",
+            "others",
+            "of",
+            "don't"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "私は砂糖を少しと卵を少し欲しい。（※1語余分）",
+        "en": "I want a little sugar and a few eggs.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "a little",
+            "a few",
+            "I",
+            "eggs",
+            "want",
+            "sugar",
+            "and",
+            "sugars"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "塩分を取り過ぎると体によくないですよ。（※1語余分）",
+        "en": "Too much salt is not good for your health.",
+        "prefix": "",
+        "suffix": "your health.",
+        "words": [
+            "too much salt",
+            "good",
+            "for",
+            "take",
+            "not",
+            "is"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "彼はいつも学校に遅刻しているわけではありません。",
+        "en": "He is not always late for school.",
+        "prefix": "He",
+        "suffix": ".",
+        "words": [
+            "is not",
+            "for",
+            "school",
+            "late",
+            "always"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "あなたは週にどれくらいテニスをしますか。",
+        "en": "How often do you play tennis in a week?",
+        "prefix": "",
+        "suffix": "a week?",
+        "words": [
+            "you",
+            "in",
+            "how",
+            "play",
+            "tennis",
+            "do",
+            "often"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "花瓶には水がほとんど残っていなかった。",
+        "en": "There was little water left in the vase.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "vase",
+            "left",
+            "was",
+            "there",
+            "water",
+            "the",
+            "in",
+            "little"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "最初にテストを終える生徒が必ずしも最高点を取るとは限らない。",
+        "en": "The student who finishes the exam first doesn't always get the best marks.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "finishes the exam first",
+            "always",
+            "the student",
+            "get the best marks",
+            "who",
+            "doesn't"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "今年の6月は雨が少なかった。",
+        "en": "It rained little this June.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "this",
+            "it",
+            "June",
+            "little",
+            "rained"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "この冬は2か月以上も雨がほとんど降っていません。",
+        "en": "We have had little rain for more than two months this winter.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "have",
+            "this winter",
+            "two months",
+            "rain",
+            "we",
+            "little",
+            "more than",
+            "for",
+            "had"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "このクラスのほとんどの生徒は外国へ行ったことがありません。",
+        "en": "Few students in this class have been abroad.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "class",
+            "students",
+            "abroad",
+            "been",
+            "this",
+            "few",
+            "have",
+            "in"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "どの生徒もその試験に合格できませんでした。",
+        "en": "No students could pass the examination.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "the",
+            "no",
+            "could",
+            "examination",
+            "students",
+            "pass"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "私たちのクラスの女の子は皆、音楽が好きです。",
+        "en": "Every girl in our class likes music.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "music",
+            "girl",
+            "class",
+            "likes",
+            "our",
+            "every",
+            "in"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "金持ちがいつも幸福であるとは限りません。",
+        "en": "The rich are not always happy.",
+        "prefix": "",
+        "suffix": ".",
+        "words": [
+            "happy",
+            "rich",
+            "always",
+            "not",
+            "the",
+            "are"
+        ]
+    },
+    {
+        "chapter": 17,
+        "category": "数量・部分否定",
+        "ja": "あなたがこれらの種類の切手を手に入れるのは必ずしも容易というわけではない。",
+        "en": "It is not always easy for you to get these kinds of stamps.",
+        "prefix": "It is not",
+        "suffix": ".",
+        "words": [
+            "for",
+            "to",
+            "of",
+            "these kinds",
+            "you",
+            "stamps",
+            "easy",
+            "get",
+            "always"
+        ]
+    }
+];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let selectedWords = [];
+
+    const chapterSelect = document.getElementById('chapter-select');
+    const jaText = document.getElementById('ja-text');
+    const answerSlots = document.getElementById('answer-slots');
+    const wordPool = document.getElementById('word-pool');
+    const checkBtn = document.getElementById('check-btn');
+    const feedback = document.getElementById('feedback');
+    const mainCard = document.getElementById('main-card');
+    const progressBar = document.getElementById('progress-bar');
+    const qCounter = document.getElementById('q-counter');
+
+    function init() {
+        // ユニークな章の一覧を取得してセレクトボックスを生成
+        const chapters = [...new Set(allQuestions.map(q => q.chapter))].sort((a, b) => a - b);
+        
+        chapterSelect.innerHTML = "";
+        chapters.forEach(ch => {
+            const firstMatch = allQuestions.find(q => q.chapter === ch);
+            const opt = document.createElement('option');
+            opt.value = ch;
+            opt.textContent = `第${ch}章 : ${firstMatch.category}`;
+            chapterSelect.appendChild(opt);
+        });
+
+        chapterSelect.addEventListener('change', function() {
+            loadChapter(parseInt(this.value));
+        });
+
+        // 最初の章をロード
+        loadChapter(chapters[0]);
+    }
+
+    function loadChapter(chapterNum) {
+        activeQuestions = allQuestions.filter(q => q.chapter === chapterNum);
+        currentIndex = 0;
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = activeQuestions[currentIndex];
+        jaText.textContent = q.ja;
+        qCounter.textContent = `${currentIndex + 1} / ${activeQuestions.length}`;
+        progressBar.style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+        
+        selectedWords = [];
+        feedback.textContent = "";
+        mainCard.className = "card";
+        checkBtn.textContent = "答え合わせ";
+        
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        const q = activeQuestions[currentIndex];
+        
+        // 解答エリアの描画
+        answerSlots.innerHTML = "";
+        if (q.prefix) {
+            const pre = document.createElement('div'); pre.className = "static-text"; pre.textContent = q.prefix; answerSlots.appendChild(pre);
+        }
+        selectedWords.forEach((wordObj, i) => {
+            const chip = document.createElement('div'); chip.className = "word-chip placed"; chip.textContent = wordObj.text; chip.onclick = () => removeWord(i); answerSlots.appendChild(chip);
+        });
+        if (q.suffix) {
+            const suf = document.createElement('div'); suf.className = "static-text"; suf.textContent = q.suffix; answerSlots.appendChild(suf);
+        }
+
+        // 単語プールの描画
+        wordPool.innerHTML = "";
+        q.words.forEach((word, index) => {
+            const isUsed = selectedWords.some(sw => sw.originalIndex === index);
+            const chip = document.createElement('div'); chip.className = `word-chip ${isUsed ? 'hidden' : ''}`; chip.textContent = word;
+            chip.onclick = () => isUsed ? null : addWord(word, index);
+            wordPool.appendChild(chip);
+        });
+    }
+
+    function addWord(text, originalIndex) { selectedWords.push({ text, originalIndex }); updateDisplay(); }
+    function removeWord(index) { selectedWords.splice(index, 1); updateDisplay(); }
+
+    checkBtn.onclick = () => {
+        if (checkBtn.textContent === "次の問題へ") {
+            currentIndex++;
+            if (currentIndex >= activeQuestions.length) {
+                feedback.innerHTML = '<span style="color:#22d3ee"><i class="fas fa-trophy"></i> この章をクリアしました！</span>';
+                checkBtn.textContent = "もう一度解く"; currentIndex = 0;
+            } else { renderQuestion(); }
+            return;
+        }
+        if (checkBtn.textContent === "もう一度解く") { renderQuestion(); return; }
+
+        const q = activeQuestions[currentIndex];
+        const userSentence = [q.prefix, ...selectedWords.map(sw => sw.text), q.suffix].filter(Boolean).join(" ").replace(/\s+([\.\?\!])/g, "$1").trim();
+        const normalize = s => s.toLowerCase().replace(/[\.\?\!]/g, "").replace(/\s+/g, " ").trim();
+        
+        if (normalize(userSentence) === normalize(q.en)) {
+            feedback.innerHTML = '<span style="color:var(--success-green)"><i class="fas fa-check-circle"></i> Perfect!</span>';
+            mainCard.classList.add('correct');
+            checkBtn.textContent = "次の問題へ";
+        } else {
+            feedback.innerHTML = '<span style="color:var(--error-red)"><i class="fas fa-times-circle"></i> Try again...</span>';
+            mainCard.style.animation = "shake 0.4s"; setTimeout(() => mainCard.style.animation = "", 400);
+        }
+    };
+
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }`;
+    document.head.appendChild(style);
+
+    init();
+</script>
+</body>
+</html>
 
