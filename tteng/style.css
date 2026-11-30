@@ -1,0 +1,218 @@
+:root {
+  --bg: #f9f8f4;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --accent: #2b6cb0;
+  --slash: #d97706;
+  --ja-bg: #f0f6fc;
+  --border: #e2e0d8;
+}
+
+body {
+  margin: 0;
+  padding: 20px 16px 80px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* 一覧カード */
+.story-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.story-card {
+  display: block;
+  background: var(--card);
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.story-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.badge-done {
+  background: #def7ec;
+  color: #03543f;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.story-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.story-ja-title {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* リーダー画面 */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: rgba(249, 248, 244, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 12px 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.mode-group {
+  display: inline-flex;
+  background: #e9e7df;
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.mode-btn {
+  background: transparent;
+  color: var(--muted);
+}
+
+.mode-btn.active {
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.btn-outline {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.article-card {
+  background: var(--card);
+  padding: 28px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.paragraph { margin-bottom: 24px; }
+.paragraph:last-child { margin-bottom: 0; }
+
+.sentence-block { display: inline; }
+.sentence-block.has-ja { display: block; margin: 10px 0 14px; }
+
+.en-text {
+  cursor: pointer;
+  font-size: 1.12rem;
+  border-radius: 4px;
+  padding: 2px 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sentence-block.is-open .en-text {
+  background-color: #e6f0fa;
+}
+
+.slash {
+  color: var(--slash);
+  font-weight: bold;
+  margin: 0 3px;
+}
+
+/* 辞書登録された単語 */
+.vocab-word {
+  border-bottom: 1.5px dotted var(--accent);
+  color: #1a365d;
+}
+
+.vocab-word:hover {
+  background-color: #ebf8ff;
+}
+
+.ja-text {
+  display: none;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background-color: var(--ja-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.95rem;
+}
+
+.sentence-block.has-ja .ja-text {
+  display: block;
+}
+
+/* 単語ポップアップ */
+.vocab-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a202c;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  display: none;
+  align-items: center;
+  gap: 16px;
+  z-index: 100;
+  max-width: 90%;
+}
+
+.vocab-popup.show { display: flex; }
+
+.done-area {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 1rem;
+}
