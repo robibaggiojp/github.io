@@ -1,0 +1,282 @@
+```json
+{
+  "id": "001",
+  "title": "My Father's Superstitions",
+  "level": "Intermediate",
+  "vocab": {
+    "superstitious": "迷信深い",
+    "monosyllabic": "単音節の、そっけない",
+    "awkward": "気まずい",
+    "desperate": "必死の",
+    "destination": "目的地",
+    "sneeze": "くしゃみをする",
+    "allergy": "アレルギー",
+    "pinch": "ひとつまみ"
+  },
+  "paragraphs": [
+    [
+      {
+        "en": "My father was deeply *superstitious.",
+        "slash": "My father was / deeply *superstitious.",
+        "ja": "私の父はとても迷信深い人だった。"
+      },
+      {
+        "en": "He taught my sister and me every action mattered.",
+        "slash": "He taught / my sister and me / every action mattered.",
+        "ja": "父は姉（妹）と私に、すべての行動には意味があると教えた。"
+      },
+      {
+        "en": "If we placed our shoes the wrong way in the closet—my mother would get sick.",
+        "slash": "If we placed our shoes / the wrong way / in the closet / —my mother would get sick.",
+        "ja": "クローゼットに靴を間違った向きで置くと、母が病気になる。"
+      },
+      {
+        "en": "If we bought leather on a Saturday—my mother would get sick.",
+        "slash": "If we bought leather / on a Saturday / —my mother would get sick.",
+        "ja": "土曜日に革製品を買うと、母が病気になる。"
+      },
+      {
+        "en": "I asked, maybe once, “Why?” and my father, sounding annoyed, said, “Do you have to ask such questions?”",
+        "slash": "I asked, / maybe once, / “Why?” / and my father, / sounding annoyed, / said, / “Do you have to ask / such questions?”",
+        "ja": "一度だけだったか、私が「どうして？」と聞くと、父はイライラした様子で「そんな質問をしなければならないのか？」と言った。"
+      },
+      {
+        "en": "(1) So I believed, as did my sister, that when I bought my shoes, how I placed them in the closet or on the floor of the living room, where my father would often trip on them, mattered.",
+        "slash": "(1) So I believed, / as did my sister, / that when I bought my shoes, / how I placed them / in the closet / or on the floor of the living room, / where my father would often trip on them, / mattered.",
+        "ja": "だから私も、姉（妹）と同じように、いつ靴を買うかや、クローゼットや父がよくつまずいていたリビングの床にどう靴を置くかが重要なのだと信じていた。"
+      },
+      {
+        "en": "And if I followed these rules—my mother would be fine.",
+        "slash": "And if I followed these rules / —my mother would be fine.",
+        "ja": "そして、これらのルールを守っていれば、母は元気でいられるのだと。"
+      }
+    ],
+    [
+      {
+        "en": "Asking anyone where he or she was going was also bad luck.",
+        "slash": "Asking anyone / where he or she was going / was also bad luck.",
+        "ja": "誰かにどこへ行くのかと尋ねることも不吉とされていた。"
+      },
+      {
+        "en": "Leaving the apartment, my father would warn my sister and me not to talk to anyone.",
+        "slash": "Leaving the apartment, / my father would warn / my sister and me / not to talk to anyone.",
+        "ja": "アパートを出るとき、父は姉（妹）と私に誰とも話さないよう注意したものだ。"
+      },
+      {
+        "en": "When he met someone else in the elevator, he avoided looking at that person and discouraged all conversation with (2) monosyllabic answers.",
+        "slash": "When he met someone else / in the elevator, / he avoided looking at that person / and discouraged all conversation / with (2) monosyllabic answers.",
+        "ja": "エレベーターで他の人と乗り合わせると、その人を見るのを避け、そっけない一言だけの返事であらゆる会話を封じた。"
+      }
+    ],
+    [
+      {
+        "en": "“Going on a trip?”",
+        "slash": "“Going on a trip?”",
+        "ja": "「ご旅行ですか？」"
+      }
+    ],
+    [
+      {
+        "en": "“Yes,” he’d answer. Or sometimes, “Maybe.”",
+        "slash": "“Yes,” he’d answer. / Or sometimes, “Maybe.”",
+        "ja": "「ええ」と父は答えるのだった。あるいは時々、「たぶんね」と。"
+      }
+    ],
+    [
+      {
+        "en": "(3) In the awkward silence that followed, he would stare at the elevator display or, worse, turn to my mother, my sister, or me, and start talking, desperate to avoid further conversation about his trip.",
+        "slash": "(3) In the awkward silence / that followed, / he would stare at the elevator display / or, worse, / turn to my mother, my sister, or me, / and start talking, / desperate to avoid / further conversation about his trip.",
+        "ja": "その後に続く気まずい沈黙の中、父はエレベーターの表示板をじっと見つめるか、もっと悪いときには母や姉（妹）、あるいは私の方を向いて話し始め、旅行についてそれ以上会話が続くのを必死に避けようとした。"
+      },
+      {
+        "en": "For if someone asked where we were going, we’d never get to the destination.",
+        "slash": "For if someone asked / where we were going, / we’d never get / to the destination.",
+        "ja": "なぜなら、誰かにどこへ行くのかと尋ねられたら、決して目的地にたどり着けないからだ。"
+      }
+    ],
+    [
+      {
+        "en": "Leaving home wasn’t easy.",
+        "slash": "Leaving home / wasn’t easy.",
+        "ja": "家を出ることは簡単ではなかった。"
+      },
+      {
+        "en": "If I *sneezed as my father was leaving the apartment—and because I had allergies, this happened all the time—my father would look at me.",
+        "slash": "If I *sneezed / as my father was leaving the apartment / —and because I had allergies, / this happened all the time— / my father would look at me.",
+        "ja": "父がアパートを出ようとしているときに私がくしゃみをすると――私はアレルギー持ちだったので、そんなことはしょっちゅうだったのだが――父は私の方を見るのだった。"
+      }
+    ],
+    [
+      {
+        "en": "“ (4) Sneeze again,” he’d say.",
+        "slash": "“ (4) Sneeze again,” / he’d say.",
+        "ja": "「もう一度くしゃみをしなさい」と父は言った。"
+      }
+    ],
+    [
+      {
+        "en": "“I can’t,” I’d say.",
+        "slash": "“I can’t,” / I’d say.",
+        "ja": "「できないよ」と私は言った。"
+      }
+    ],
+    [
+      {
+        "en": "“Oh boy,” he’d sigh.",
+        "slash": "“Oh boy,” / he’d sigh.",
+        "ja": "「やれやれ」と父はため息をついた。"
+      }
+    ],
+    [
+      {
+        "en": "He believed that a second sneeze would cancel out the bad effect caused by the first.",
+        "slash": "He believed / that a second sneeze / would cancel out the bad effect / caused by the first.",
+        "ja": "父は、2回目のくしゃみが1回目のくしゃみによる悪い影響を打ち消すと信じていたのだ。"
+      }
+    ],
+    [
+      {
+        "en": "But when it became clear that I couldn’t control my sneezes, my father made a new rule.",
+        "slash": "But when it became clear / that I couldn’t control my sneezes, / my father made a new rule.",
+        "ja": "しかし、私がくしゃみをコントロールできないことが明らかになると、父は新しいルールを作った。"
+      },
+      {
+        "en": "If I sneezed, he would point to the sugar.",
+        "slash": "If I sneezed, / he would point to the sugar.",
+        "ja": "私がくしゃみをすると、父は砂糖を指さすのだった。"
+      }
+    ],
+    [
+      {
+        "en": "“Take a *pinch,” he said.",
+        "slash": "“Take a *pinch,” / he said.",
+        "ja": "「ひとつまみ取りなさい」と父は言った。"
+      }
+    ],
+    [
+      {
+        "en": "I did not understand how a pinch of sugar could cancel out a sneeze.",
+        "slash": "I did not understand / how a pinch of sugar / could cancel out a sneeze.",
+        "ja": "ひとつまみの砂糖がどうやってくしゃみを打ち消すことができるのか、私には理解できなかった。"
+      }
+    ],
+    [
+      {
+        "en": "“Why don’t you listen to me?” he said.",
+        "slash": "“Why don’t you listen to me?” / he said.",
+        "ja": "「どうして言うことを聞かないんだ？」と父は言った。"
+      }
+    ],
+    [
+      {
+        "en": "I took a pinch of sugar.",
+        "slash": "I took / a pinch of sugar.",
+        "ja": "私は砂糖をひとつまみ取った。"
+      },
+      {
+        "en": "I didn’t ask where he was going.",
+        "slash": "I didn’t ask / where he was going.",
+        "ja": "父がどこへ行くのかも尋ねなかった。"
+      },
+      {
+        "en": "I kept my shoes neatly lined up in my closet.",
+        "slash": "I kept my shoes / neatly lined up / in my closet.",
+        "ja": "クローゼットの中に靴をきれいに並べておいた。"
+      },
+      {
+        "en": "I believed my actions would keep my parents ( 5 ) forever.",
+        "slash": "I believed / my actions would keep my parents ( 5 ) / forever.",
+        "ja": "自分の行動が両親をずっと（ 5 ）にしてくれると信じていた。"
+      }
+    ],
+    [
+      {
+        "en": "I listened.",
+        "slash": "I listened.",
+        "ja": "私は言いつけを守った。"
+      }
+    ],
+    [
+      {
+        "en": "I left home.",
+        "slash": "I left home.",
+        "ja": "私は実家を出た。"
+      },
+      {
+        "en": "I moved to another state, and I have my own house now.",
+        "slash": "I moved to another state, / and I have my own house now.",
+        "ja": "別の州に引っ越し、今では自分の家を持っている。"
+      },
+      {
+        "en": "When my husband leaves, I ask, “When will you be back?” or “Going to the gym?”",
+        "slash": "When my husband leaves, / I ask, / “When will you be back?” / or “Going to the gym?”",
+        "ja": "夫が出かけるとき、私は「何時に帰ってくる？」「ジムに行くの？」と尋ねる。"
+      },
+      {
+        "en": "We remove our shoes at the front door, and by the end of the week, they’ve piled up.",
+        "slash": "We remove our shoes / at the front door, / and by the end of the week, / they’ve piled up.",
+        "ja": "私たちは玄関で靴を脱ぎ、週末になる頃には靴が山積みになっている。"
+      }
+    ],
+    [
+      {
+        "en": "One day, I noticed one of my slippers face down on the floor as I looked through the shoes, late for work and ( 6 ).",
+        "slash": "One day, / I noticed one of my slippers / face down on the floor / as I looked through the shoes, / late for work and ( 6 ).",
+        "ja": "ある日、仕事に遅れそうで（ 6 ）しながら靴を探していると、スリッパの片方が床に裏返しになっているのに気づいた。"
+      },
+      {
+        "en": "I put my feet into my boots and ignored the slipper.",
+        "slash": "I put my feet into my boots / and ignored the slipper.",
+        "ja": "私はブーツに足を通し、そのスリッパをそのまま無視した。"
+      }
+    ],
+    [
+      {
+        "en": "Then my parents were gone.",
+        "slash": "Then / my parents were gone.",
+        "ja": "やがて両親は他界した。"
+      },
+      {
+        "en": "I could buy leather any day of the week.",
+        "slash": "I could buy leather / any day of the week.",
+        "ja": "何曜日でも革製品を買えるようになった。"
+      },
+      {
+        "en": "I could sneeze when my husband left the house.",
+        "slash": "I could sneeze / when my husband left the house.",
+        "ja": "夫が家を出るときにくしゃみをすることもできた。"
+      },
+      {
+        "en": "My husband’s mother was still fine.",
+        "slash": "My husband’s mother / was still fine.",
+        "ja": "夫の母親はそれでも元気だった。"
+      },
+      {
+        "en": "She would never say a sneeze would prevent her from leaving the house.",
+        "slash": "She would never say / a sneeze would prevent her / from leaving the house.",
+        "ja": "くしゃみのせいで家を出られないなどとは、彼女は決して言わないだろう。"
+      },
+      {
+        "en": "What would happen to her if I left that slipper upside down?",
+        "slash": "What would happen to her / if I left that slipper / upside down?",
+        "ja": "あのスリッパを裏返しのままにしておいたら、彼女に何か起きるだろうか？"
+      }
+    ],
+    [
+      {
+        "en": "I stared at the rubber sole of my slipper.",
+        "slash": "I stared at / the rubber sole of my slipper.",
+        "ja": "私はスリッパのゴム底をじっと見つめた。"
+      }
+    ],
+    [
+      {
+        "en": "And then I turned it ( 7 ).",
+        "slash": "And then / I turned it ( 7 ).",
+        "ja": "そして、私はそれを（ 7 ）にひっくり返した。"
+      }
+    ]
+  ]
+}
+
+```
