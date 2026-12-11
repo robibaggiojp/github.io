@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中学公民マスター！全5部コンプリート完全版</title>
+  <style>
+    :root {
+      --primary: #e8590c;
+      --primary-light: #fff4e6;
+      --primary-dark: #b84205;
+      --blue: #1971c2;
+      --blue-light: #e7f5ff;
+      --green: #2b8a3e;
+      --green-light: #ebfbee;
+      --purple: #7048e8;
+      --purple-light: #f3f0ff;
+      --teal: #0c8599;
+      --teal-light: #e3fafc;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --muted: #666666;
+      --border: #dee2e6;
+      --danger: #e03131;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 70px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #d9480f, #fd7e14);
+      color: white;
+      padding: 15px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(217, 72, 15, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 { font-size: 1.26rem; letter-spacing: 0.04em; }
+    header p { font-size: 0.77rem; opacity: 0.95; margin-top: 3px; }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 14px; }
+
+    /* 進捗バー */
+    .progress-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .progress-info { font-size: 0.85rem; font-weight: bold; color: var(--primary-dark); }
+    .progress-bar-wrap { flex: 1; min-width: 130px; background: #e9ecef; height: 11px; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #fd7e14, var(--green)); width: 0%; transition: width 0.35s; }
+
+    /* 部セレクター（6つ：3列×2段） */
+    .part-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .part-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: center;
+    }
+    .part-btn.active[data-part="all"] { background: #343a40; color: white; border-color: #343a40; }
+    .part-btn.active[data-part="1"] { background: var(--primary); color: white; border-color: var(--primary); }
+    .part-btn.active[data-part="2"] { background: var(--blue); color: white; border-color: var(--blue); }
+    .part-btn.active[data-part="3"] { background: var(--green); color: white; border-color: var(--green); }
+    .part-btn.active[data-part="4"] { background: var(--purple); color: white; border-color: var(--purple); }
+    .part-btn.active[data-part="5"] { background: var(--teal); color: white; border-color: var(--teal); }
+
+    /* 章フィルター */
+    .chapter-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .filter-btn {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    /* 4モードタブ */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .tab-btn span.icon { font-size: 1.28rem; }
+    .tab-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(232, 89, 12, 0.14);
+    }
+
+    .mode-section { display: none; }
+    .mode-section.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn-small {
+      padding: 7px 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--primary);
+      color: white;
+    }
+    .btn-small.outline { background: white; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+    .btn-small.blue { background: var(--blue); }
+
+    /* 赤シート */
+    .blank {
+      display: inline-block;
+      background-color: var(--primary);
+      color: transparent;
+      border-radius: 5px;
+      padding: 0 7px;
+      margin: 0 2px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s;
+      border: 1.5px solid var(--primary);
+      line-height: 1.45;
+    }
+    .blank.revealed { background-color: var(--primary-light); color: var(--danger); }
+
+    .controls-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+
+    /* カード枠 */
+    .theme-card, .visual-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 6px solid var(--primary);
+    }
+    .part-1 { border-left-color: var(--primary); }
+    .part-2 { border-left-color: var(--blue); }
+    .part-3 { border-left-color: var(--green); }
+    .part-4 { border-left-color: var(--purple); }
+    .part-5 { border-left-color: var(--teal); }
+
+    .theme-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .part-2 .theme-badge { background: var(--blue-light); color: var(--blue); }
+    .part-3 .theme-badge { background: var(--green-light); color: var(--green); }
+    .part-4 .theme-badge { background: var(--purple-light); color: var(--purple); }
+    .part-5 .theme-badge { background: var(--teal-light); color: var(--teal); }
+
+    .theme-card h2, .visual-card h2 { font-size: 1.07rem; margin-bottom: 10px; color: #222; }
+    .theme-card ul { padding-left: 20px; }
+    .theme-card li { margin-bottom: 8px; font-size: 0.92rem; }
+
+    .point-box {
+      background: var(--blue-light);
+      border: 1.5px dashed var(--blue);
+      border-radius: 10px;
+      padding: 9px 13px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #184e77;
+    }
+
+    /* ========== 図解・表スタイル ========== */
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 470px; }
+    table.study-table th, table.study-table td { border: 1.5px solid #dee2e6; padding: 8px 10px; text-align: left; vertical-align: top; }
+    table.study-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: bold; text-align: center; }
+    table.study-table.blue th { background: var(--blue-light); color: var(--blue); }
+    table.study-table.green th { background: var(--green-light); color: var(--green); }
+    table.study-table.purple th { background: var(--purple-light); color: var(--purple); }
+    table.study-table.teal th { background: var(--teal-light); color: var(--teal); }
+    table.study-table tr:nth-child(even) td { background: #fcfcfd; }
+
+    .pyramid-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 12px 0; }
+    .pyr-step { text-align: center; padding: 9px 12px; border-radius: 10px; font-weight: bold; color: white; }
+    .pyr-1 { width: 46%; min-width: 195px; background: #e03131; }
+    .pyr-2 { width: 64%; min-width: 240px; background: #f76707; }
+    .pyr-3 { width: 82%; min-width: 280px; background: #1971c2; }
+    .pyr-4 { width: 98%; min-width: 310px; background: #2b8a3e; }
+    .pyr-sub { font-size: 0.76rem; font-weight: normal; display: block; margin-top: 2px; }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 10px; }
+    .grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 10px; }
+    .pillar-box { border-radius: 12px; padding: 12px 10px; text-align: center; border: 2px solid; }
+    .pillar-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
+    .pillar-box p { font-size: 0.81rem; }
+    .p-orange { background: var(--primary-light); border-color: var(--primary); }
+    .p-blue { background: var(--blue-light); border-color: var(--blue); }
+    .p-green { background: var(--green-light); border-color: var(--green); }
+    .p-purple { background: var(--purple-light); border-color: var(--purple); }
+    .p-teal { background: var(--teal-light); border-color: var(--teal); }
+
+    .flow-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 10px 0; }
+    .flow-box { width: 100%; max-width: 590px; background: #fff; border: 2px solid var(--blue); border-radius: 11px; padding: 10px 13px; text-align: center; font-size: 0.87rem; }
+    .flow-box.highlight { background: var(--primary-light); border-color: var(--primary); }
+    .flow-box.purple-hl { background: var(--purple-light); border-color: var(--purple); }
+    .flow-arrow { font-size: 1.15rem; color: var(--primary); font-weight: bold; }
+
+    .svg-box { width: 100%; overflow-x: auto; text-align: center; background: #fdfdfd; border: 1.5px solid #e9ecef; border-radius: 12px; padding: 10px; margin: 8px 0; }
+
+    @media (max-width: 640px) {
+      .pillars-grid, .grid-2col { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .part-selector { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ========== フラッシュカード ========== */
+    .card-area { text-align: center; }
+    .card-status { font-size: 0.85rem; color: var(--muted); margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+    .flashcard {
+      background: var(--card); border-radius: 20px; min-height: 235px; padding: 28px 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column;
+      justify-content: center; align-items: center; cursor: pointer; border: 2px solid var(--border);
+      position: relative; margin-bottom: 14px;
+    }
+    .flashcard.flipped { background: var(--primary-light); border-color: var(--primary); }
+    .card-label { position: absolute; top: 14px; left: 16px; font-size: 0.74rem; font-weight: bold; color: white; background: var(--primary); padding: 3px 10px; border-radius: 999px; }
+    .card-mastered-tag { position: absolute; top: 14px; right: 16px; font-size: 0.79rem; font-weight: bold; color: var(--green); display: none; }
+    .card-mastered-tag.show { display: block; }
+    .card-text { font-size: 1.08rem; font-weight: bold; margin-top: 14px; }
+    .card-answer { font-size: 1.38rem; font-weight: bold; color: var(--danger); margin-top: 12px; }
+    .card-sub { font-size: 0.84rem; color: var(--muted); margin-top: 10px; }
+    .tap-hint { position: absolute; bottom: 10px; font-size: 0.77rem; color: var(--muted); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .btn-action { padding: 13px; border: none; border-radius: 12px; font-size: 0.94rem; font-weight: bold; cursor: pointer; }
+    .btn-ng { background: #ffe3e3; color: var(--danger); border: 2px solid #ffa8a8; }
+    .btn-ok { background: #d3f9d8; color: var(--green); border: 2px solid #8ce99a; }
+    .card-nav { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+    /* ========== 4択テスト ========== */
+    .quiz-box { background: var(--card); border-radius: 18px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .quiz-meta { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: bold; color: var(--primary-dark); margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
+    .quiz-question { font-size: 1.04rem; font-weight: bold; margin-bottom: 15px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 9px; }
+    .quiz-opt-btn {
+      text-align: left; padding: 12px 15px; border-radius: 12px;
+      border: 2px solid var(--border); background: white; font-size: 0.92rem; font-weight: bold;
+      color: var(--text); cursor: pointer;
+    }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-opt-btn.correct { background: #d3f9d8; border-color: var(--green); color: #1b5e20; }
+    .quiz-opt-btn.wrong { background: #ffe3e3; border-color: var(--danger); color: #a61e1e; }
+    .quiz-feedback { margin-top: 14px; padding: 14px; border-radius: 12px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--green-light); border-left: 5px solid var(--green); }
+    .quiz-feedback.ng { background: #fff5f5; border-left: 5px solid var(--danger); }
+    .btn-next { width: 100%; margin-top: 12px; padding: 13px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+    .quiz-result { text-align: center; padding: 16px 8px; }
+    .result-score { font-size: 2.2rem; font-weight: bold; color: var(--primary); margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 中学公民マスター！全5部コンプリート完全版</h1>
+  <p>生活編 ／ 憲法編 ／ 政治編 ／ 経済編 ／ 国際編（全17章・全65テーマ）</p>
+</header>
+
+<div class="container">
+  <!-- 進捗 -->
+  <div class="progress-box">
+    <div class="progress-info">🏆 <span id="scopeName">全体</span>の暗記率：<span id="masteredCount">0</span> / <span id="totalCount">0</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+    <button class="btn-small outline" onclick="resetProgress()" style="font-size:0.73rem; padding:4px 10px;">リセット</button>
+  </div>
+
+  <!-- 部セレクター（6ボタン） -->
+  <div class="part-selector">
+    <button class="part-btn active" data-part="all" onclick="setPart('all', this)">🌈 すべて(1〜17章)</button>
+    <button class="part-btn" data-part="1" onclick="setPart('1', this)">🟠 第1部 生活編</button>
+    <button class="part-btn" data-part="2" onclick="setPart('2', this)">🔵 第2部 憲法編</button>
+    <button class="part-btn" data-part="3" onclick="setPart('3', this)">🟢 第3部 政治編</button>
+    <button class="part-btn" data-part="4" onclick="setPart('4', this)">🟣 第4部 経済編</button>
+    <button class="part-btn" data-part="5" onclick="setPart('5', this)">🩵 第5部 国際編</button>
+  </div>
+
+  <!-- 章フィルター -->
+  <div class="chapter-filter" id="chapterFilter"></div>
+
+  <!-- 4つの学習モード -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchMode('visual', this)"><span class="icon">🖼️</span>図・表まとめ</button>
+    <button class="tab-btn" onclick="switchMode('note', this)"><span class="icon">📖</span>赤シートノート</button>
+    <button class="tab-btn" onclick="switchMode('card', this)"><span class="icon">🃏</span>一問一答カード</button>
+    <button class="tab-btn" onclick="switchMode('quiz', this)"><span class="icon">🎯</span>4択テスト</button>
+  </div>
+
+  <!-- モード1: 図・表まとめ -->
+  <section id="mode-visual" class="mode-section active">
+    <div class="controls-bar">
+      <button class="btn-small" onclick="toggleBlanksIn('#mode-visual', false)">🟥 図表の文字を隠す</button>
+      <button class="btn-small outline" onclick="toggleBlanksIn('#mode-visual', true)">👀 すべて表示</button>
+      <span style="font-size:0.79rem; color:var(--muted);">※オレンジ枠をタップして暗記チェック！</span>
+    </div>
+    <div id="visualsContainer"></div>
+  </section>
+
+  <!-- モード2: 赤シートノート -->
+  <section id="mode-note" class="mode-section">
+    <div class="controls-bar">
+      <button class="btn-small" onclick="toggleBlanksIn('#mode-note', false)">🟥 すべて隠す</button>
+      <button class="btn-small outline" onclick="toggleBlanksIn('#mode-note', true)">👀 すべて表示</button>
+      <span style="font-size:0.79rem; color:var(--muted);">※オレンジ枠をタップすると答えが見えます！</span>
+    </div>
+    <div id="notesContainer"></div>
+  </section>
+
+  <!-- モード3: 一問一答カード -->
+  <section id="mode-card" class="mode-section">
+    <div class="card-area">
+      <div class="card-status">
+        <span id="cardIndexText">1 / 125</span>
+        <label style="font-size:0.83rem; cursor:pointer;">
+          <input type="checkbox" id="onlyUnmastered" onchange="rebuildCardDeck()"> 「まだ…」だけ出題
+        </label>
+      </div>
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="card-label" id="cardThemeLabel">第1章</div>
+        <div class="card-mastered-tag" id="cardMasteredTag">✅ 覚えた！</div>
+        <div id="cardFront"><div class="card-text" id="cardQuestionText"></div></div>
+        <div id="cardBack" style="display:none;">
+          <div class="card-answer" id="cardAnswerText"></div>
+          <div class="card-sub" id="cardHintText"></div>
+        </div>
+        <div class="tap-hint" id="tapHint">👆 タップして答えを見る</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-action btn-ng" onclick="markCard(false)">💦 まだ…（次へ）</button>
+        <button class="btn-action btn-ok" onclick="markCard(true)">✨ 覚えた！（次へ）</button>
+      </div>
+      <div class="card-nav">
+        <button class="btn-small outline" onclick="prevCard()">◀ 前のカード</button>
+        <button class="btn-small outline" onclick="shuffleCards()">🔀 シャッフル</button>
+        <button class="btn-small outline" onclick="nextCard()">次のカード ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- モード4: 4択テスト -->
+  <section id="mode-quiz" class="mode-section">
+    <div class="controls-bar">
+      <button class="btn-small" onclick="startQuiz(null, 10)">⚡ サクッと10問テスト</button>
+      <button class="btn-small outline" onclick="startQuiz(null, 999)">🔥 この範囲を全問挑戦</button>
+    </div>
+    <div class="quiz-box" id="quizArea"></div>
+  </section>
+</div>
+
+<script>
+  // ==================== 章マスタ（全17章） ====================
+  const chaptersMaster = [
+    { part: '1', ch: '1', name: '第1章 現代社会の特徴' },
+    { part: '1', ch: '2', name: '第2章 生活と文化' },
+    { part: '1', ch: '3', name: '第3章 物事の見方や考え方' },
+    { part: '2', ch: '4', name: '第4章 人権と日本国憲法' },
+    { part: '2', ch: '5', name: '第5章 人権と共生社会' },
+    { part: '2', ch: '6', name: '第6章 これからの人権保障' },
+    { part: '3', ch: '7', name: '第7章 現代の民主政治' },
+    { part: '3', ch: '8', name: '第8章 政治の仕組み' },
+    { part: '3', ch: '9', name: '第9章 地方自治' },
+    { part: '4', ch: '10', name: '第10章 消費生活と経済' },
+    { part: '4', ch: '11', name: '第11章 生産と労働' },
+    { part: '4', ch: '12', name: '第12章 市場経済と金融' },
+    { part: '4', ch: '13', name: '第13章 政府の役割と国民の福祉' },
+    { part: '4', ch: '14', name: '第14章 これからの経済と社会' },
+    { part: '5', ch: '15', name: '第15章 国際社会' },
+    { part: '5', ch: '16', name: '第16章 国際問題' },
+    { part: '5', ch: '17', name: '第17章 これからの地球社会' }
+  ];
+
+  // ==================== 1. 図・表まとめデータ ====================
+  const visualsData = [
+    // ---------- 第1部 生活編 ----------
+    {
+      part: '1', chapter: '1', badge: '第1部・第1章【図解・表】',
+      title: '現代社会の3大特徴 ＆ 高齢化率の3段階',
+      html: `
+        <div class="pillars-grid">
+          <div class="pillar-box p-orange"><h3>🌍 <span class="blank">グローバル化</span></h3><p>人・物・お金・情報が国境を越え一体化。<br>課題：食料自給率低下・温暖化</p></div>
+          <div class="pillar-box p-blue"><h3>💻 <span class="blank">情報化</span></h3><p>ICT・AI・IoTの発達。<br><span class="blank">情報リテラシー</span>（知識）と<span class="blank">情報モラル</span>（態度）</p></div>
+          <div class="pillar-box p-green"><h3>👶👴 <span class="blank">少子高齢化</span></h3><p><span class="blank">合計特殊出生率</span>低下＋平均寿命の延び。<br>現役世代の負担が増加</p></div>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="study-table">
+            <thead><tr><th>65歳以上の割合</th><th>社会の呼び方</th><th>日本</th></tr></thead>
+            <tbody>
+              <tr><td><strong>7%超</strong></td><td><span class="blank">高齢化社会</span></td><td>1970年〜</td></tr>
+              <tr><td><strong>14%超</strong></td><td><span class="blank">高齢社会</span></td><td>1994年〜</td></tr>
+              <tr><td><strong>21%超</strong></td><td><span class="blank">超高齢社会</span></td><td><strong>2007年〜</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+    {
+      part: '1', chapter: '2', badge: '第1部・第2章【図解・表】',
+      title: '文化の3領域 ＆ もったいない「3R」',
+      html: `
+        <div class="pillars-grid">
+          <div class="pillar-box p-blue"><h3>🔬 <span class="blank">科学</span></h3><p>生活を向上させる（負の面：原子力事故・ダイナマイト）</p></div>
+          <div class="pillar-box p-orange"><h3>⛩️ <span class="blank">宗教</span></h3><p>心に安らぎを与える（負の面：対立・紛争）</p></div>
+          <div class="pillar-box p-purple"><h3>🎨 <span class="blank">芸術</span></h3><p>心を豊かにさせる（絵画・音楽・映画など）</p></div>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="study-table green">
+            <thead><tr><th colspan="3">♻️ 3R（発信者：<span class="blank">ワンガリ・マータイ</span>）</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">リデュース</span></strong></td><td>ごみを<strong>減らす</strong></td><td>マイバッグ、使い捨て削減</td></tr>
+              <tr><td><strong><span class="blank">リユース</span></strong></td><td>まだ使えるものを<strong>再び使う</strong></td><td>フリマ、リターナブルびん</td></tr>
+              <tr><td><strong><span class="blank">リサイクル</span></strong></td><td>資源として<strong>再生利用する</strong></td><td>ペットボトル・古紙回収</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+    {
+      part: '1', chapter: '3', badge: '第1部・第3章【表】',
+      title: '効率と公正 ／ 決まりの採決と5つの評価項目',
+      html: `
+        <div class="grid-2col">
+          <div class="pillar-box p-orange" style="text-align:left;"><h3>⚡ <span class="blank">効率</span></h3><p>限られた資源の無駄を省き全体の満足を増やす考え方。</p></div>
+          <div class="pillar-box p-blue" style="text-align:left;"><h3>⚖️ <span class="blank">公正</span></h3><p>①<span class="blank">手続きの公正さ</span> ②<span class="blank">機会や結果の公正さ</span></p></div>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="study-table">
+            <thead><tr><th>採決方法</th><th>長所</th><th>短所</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">全会一致</span></strong></td><td>全員が納得する</td><td>時間がかかりやすい</td></tr>
+              <tr><td><strong><span class="blank">多数決</span></strong></td><td>時間がかからない</td><td>少数意見が反映されにくい（→<span class="blank">少数意見の尊重</span>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="point-box">💡 <strong>決まりの5つの評価項目</strong>：①目的と手段 ②内容の明確さ ③手続きの公正さ ④機会や結果の公正さ ⑤効率</div>
+      `
+    },
+
+    // ---------- 第2部 憲法編 ----------
+    {
+      part: '2', chapter: '4', badge: '第2部・第4章【図解】',
+      title: '法のピラミッド（憲法＝最高法規）＆ 3つの基本原理',
+      html: `
+        <div class="pyramid-wrap">
+          <div class="pyr-step pyr-1">👑 憲法（国の<span class="blank">最高法規</span>）<span class="pyr-sub">権力を制限（<span class="blank">立憲主義</span>・<span class="blank">法の支配</span>）</span></div>
+          <div class="pyr-step pyr-2">📜 法律<span class="pyr-sub"><span class="blank">国会</span>が制定</span></div>
+          <div class="pyr-step pyr-3">📋 命令・規則<span class="pyr-sub">内閣・省庁・最高裁判所など</span></div>
+          <div class="pyr-step pyr-4">🏘️ 条例<span class="pyr-sub"><span class="blank">地方公共団体</span>が制定</span></div>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-box p-orange"><h3>① <span class="blank">国民主権</span></h3><p>政治の決定権は国民</p></div>
+          <div class="pillar-box p-blue"><h3>② <span class="blank">平和主義</span></h3><p>第9条：戦争放棄・戦力不保持・交戦権否認</p></div>
+          <div class="pillar-box p-green"><h3>③ <span class="blank">基本的人権の尊重</span></h3><p>侵すことのできない永久の権利</p></div>
+        </div>
+      `
+    },
+    {
+      part: '2', chapter: '4', badge: '第2部・第4章【図解・表】',
+      title: '憲法改正の手続きフロー ＆ 天皇の「国事行為」',
+      html: `
+        <div class="flow-wrap">
+          <div class="flow-box highlight"><strong>STEP 1 国会の発議：</strong>衆参各<strong><span class="blank">総議員の3分の2以上</span></strong>の賛成（※出席議員ではない！）</div>
+          <div class="flow-arrow">⬇</div>
+          <div class="flow-box highlight"><strong>STEP 2 国民投票（満18歳〜）：</strong>有効投票の<strong><span class="blank">過半数</span></strong>の賛成</div>
+          <div class="flow-arrow">⬇</div>
+          <div class="flow-box"><strong>STEP 3 公布：</strong><span class="blank">天皇</span>が国民の名で公布（内閣の<span class="blank">助言と承認</span>）</div>
+        </div>
+        <div class="table-wrap">
+          <table class="study-table blue">
+            <thead><tr><th>天皇の主な国事行為（象徴天皇制・第1条）</th><th>ひっかけ注意！</th></tr></thead>
+            <tbody>
+              <tr><td>内閣総理大臣・最高裁判所長官の<span class="blank">任命</span></td><td>「指名」は国会や内閣！天皇は「任命」のみ</td></tr>
+              <tr><td>憲法改正・法律・条約の<span class="blank">公布</span>／国会の召集／衆議院の解散</td><td>法律を「制定」するのは国会！責任は内閣</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+    {
+      part: '2', chapter: '5', badge: '第2部・第5章【表】',
+      title: '自由権3分類 ／ 社会権・労働三権 ／ 参政権・請求権・三大義務',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table blue">
+            <thead><tr><th>自由権の分類</th><th>具体的な権利（条文）</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">精神の自由</span></strong></td><td>思想・良心(19)、<span class="blank">信教</span>(20)、集会・結社・<span class="blank">表現</span>(21・検閲禁止)、学問(23)</td></tr>
+              <tr><td><strong><span class="blank">身体の自由</span></strong></td><td>奴隷的拘束からの自由(18)、令状主義(33-35)、拷問・自白強要禁止(36-39)</td></tr>
+              <tr><td><strong><span class="blank">経済活動の自由</span></strong></td><td>居住・移転・<span class="blank">職業選択の自由</span>(22)、<span class="blank">財産権</span>(29) ※公共の福祉の制限が広い</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="study-table green">
+            <thead><tr><th>社会権（25〜28条）</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">生存権</span>（25条）</strong></td><td>「<span class="blank">健康で文化的な最低限度の生活</span>を営む権利」（生活保護法）</td></tr>
+              <tr><td><strong>教育・勤労・<span class="blank">労働基本権</span></strong></td><td>労働三権：①<span class="blank">団結権</span> ②<span class="blank">団体交渉権</span> ③<span class="blank">団体行動権</span>（争議権）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="point-box">💡 <strong>請求権</strong>：裁判を受ける権利・<span class="blank">国家賠償請求権</span>・<span class="blank">刑事補償請求権</span> ／ <strong>国民の三大義務</strong>：①<span class="blank">普通教育を受けさせる義務</span> ②<span class="blank">勤労の義務</span> ③<span class="blank">納税の義務</span> ／ <strong>子どもの4権利</strong>：生きる・育つ・守られる・参加する</div>
+      `
+    },
+    {
+      part: '2', chapter: '6', badge: '第2部・第6章【表】',
+      title: '4つの「新しい人権」＆ 国際的な人権保障',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table blue">
+            <thead><tr><th>新しい人権（根拠：第13条<span class="blank">幸福追求権</span>）</th><th>関係する制度・キーワード</th></tr></thead>
+            <tbody>
+              <tr><td><strong>🌿 <span class="blank">環境権</span></strong></td><td>日照権 ／ 環境基本法 ／ <span class="blank">環境アセスメント</span></td></tr>
+              <tr><td><strong>🧭 <span class="blank">自己決定権</span></strong></td><td><span class="blank">インフォームド・コンセント</span> ／ 臓器提供意思表示カード</td></tr>
+              <tr><td><strong>🔍 <span class="blank">知る権利</span></strong></td><td><span class="blank">情報公開制度</span> ／ 報道機関</td></tr>
+              <tr><td><strong>🔒 <span class="blank">プライバシーの権利</span></strong></td><td><span class="blank">肖像権</span> ／ <span class="blank">個人情報保護制度</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="point-box">💡 1948年<strong><span class="blank">世界人権宣言</span></strong> → 1966年<strong><span class="blank">国際人権規約</span></strong>。※死刑廃止条約は日本は<strong><span class="blank">未批准</span></strong>。民間組織＝<strong><span class="blank">NGO</span></strong>。</div>
+      `
+    },
+
+    // ---------- 第3部 政治編 ----------
+    {
+      part: '3', chapter: '7', badge: '第3部・第7章【表】',
+      title: '選挙の4原則・選挙制度・被選挙権の年齢',
+      html: `
+        <div class="grid-2col">
+          <div class="pillar-box p-green" style="text-align:left;"><h3>🗳️ 選挙の4原則</h3><p>①<span class="blank">普通選挙</span> ②<span class="blank">平等選挙</span> ③<span class="blank">直接選挙</span> ④<span class="blank">秘密選挙</span></p></div>
+          <div class="pillar-box p-orange" style="text-align:left;"><h3>📊 衆議院の選挙制度</h3><p><strong><span class="blank">小選挙区比例代表並立制</span></strong>（小選挙区は<span class="blank">死票</span>が多くなりやすい）</p></div>
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="study-table green">
+            <thead><tr><th>選挙の種類</th><th>選挙権</th><th>被選挙権</th></tr></thead>
+            <tbody>
+              <tr><td>衆議院議員 ／ 市(区)町村長 ／ 地方議会議員</td><td>満18歳以上</td><td><strong>満<span class="blank">25</span>歳以上</strong></td></tr>
+              <tr><td><strong>参議院議員 ／ 都道府県知事</strong></td><td>満18歳以上</td><td><strong>満<span class="blank">30</span>歳以上</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+    {
+      part: '3', chapter: '8', badge: '第3部・第8章【表・SVG図解】',
+      title: '衆議院 vs 参議院・衆議院の優越・三権分立・三審制',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table green">
+            <thead><tr><th>項目</th><th>衆議院（総選挙）</th><th>参議院（通常選挙）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>定数・任期</strong></td><td><span class="blank">465</span>人・<strong>4年（解散あり）</strong></td><td><span class="blank">248</span>人・<strong>6年（3年ごと半数改選）</strong></td></tr>
+              <tr><td><strong><span class="blank">衆議院の優越</span></strong></td><td colspan="2">①予算先議 ②予算・条約・首相指名 ③法律案（衆議院の<strong><span class="blank">出席議員の3分の2以上</span></strong>で再可決） ④<strong>内閣不信任決議</strong>（衆議院のみ→10日以内に解散か総辞職）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 640 290" width="100%" style="max-width:590px; height:auto;">
+            <defs>
+              <marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e8590c"/></marker>
+              <marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1971c2"/></marker>
+              <marker id="aG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2b8a3e"/></marker>
+            </defs>
+            <rect x="235" y="8" width="170" height="50" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2.5"/>
+            <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#1971c2">🏛️ 国会（立法権）</text>
+            <text x="320" y="48" text-anchor="middle" font-size="10.5" fill="#333">唯一の立法機関</text>
+            <circle cx="320" cy="150" r="38" fill="#fff4e6" stroke="#e8590c" stroke-width="2.5"/>
+            <text x="320" y="148" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b84205">👥 国民</text>
+            <text x="320" y="164" text-anchor="middle" font-size="10" fill="#b84205">選挙/世論/審査</text>
+            <rect x="20" y="220" width="175" height="54" rx="10" fill="#ebfbee" stroke="#2b8a3e" stroke-width="2.5"/>
+            <text x="107" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#2b8a3e">🏢 内閣（行政権）</text>
+            <text x="107" y="262" text-anchor="middle" font-size="10.5" fill="#333">議院内閣制</text>
+            <rect x="445" y="220" width="175" height="54" rx="10" fill="#f3f0ff" stroke="#7048e8" stroke-width="2.5"/>
+            <text x="532" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#7048e8">⚖️ 裁判所（司法権）</text>
+            <text x="532" y="262" text-anchor="middle" font-size="10.5" fill="#333">違憲審査（憲法の番人）</text>
+            <line x1="320" y1="112" x2="320" y2="64" stroke="#e8590c" stroke-width="2" marker-end="url(#aO)"/>
+            <line x1="286" y1="173" x2="202" y2="218" stroke="#e8590c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#aO)"/>
+            <line x1="354" y1="173" x2="438" y2="218" stroke="#e8590c" stroke-width="2" marker-end="url(#aO)"/>
+            <path d="M 232 36 Q 110 66 95 214" fill="none" stroke="#1971c2" stroke-width="2" marker-end="url(#aB)"/>
+            <text x="14" y="108" font-size="10.5" fill="#1971c2" font-weight="bold">首相指名・不信任決議</text>
+            <path d="M 122 216 Q 158 100 234 56" fill="none" stroke="#2b8a3e" stroke-width="2" marker-end="url(#aG)"/>
+            <text x="135" y="155" font-size="10.5" fill="#2b8a3e" font-weight="bold">衆議院解散・召集</text>
+            <path d="M 408 36 Q 530 66 545 214" fill="none" stroke="#1971c2" stroke-width="2" marker-end="url(#aB)"/>
+            <text x="495" y="108" font-size="10.5" fill="#1971c2" font-weight="bold">弾劾裁判所の設置</text>
+            <path d="M 518 216 Q 482 100 406 56" fill="none" stroke="#7048e8" stroke-width="2" marker-end="url(#aB)"/>
+            <text x="424" y="155" font-size="10.5" fill="#7048e8" font-weight="bold">法律の違憲審査</text>
+            <line x1="200" y1="238" x2="438" y2="238" stroke="#2b8a3e" stroke-width="2" marker-end="url(#aG)"/>
+            <text x="320" y="232" text-anchor="middle" font-size="10" fill="#2b8a3e" font-weight="bold">最高裁長官の指名・裁判官任命</text>
+            <line x1="440" y1="262" x2="203" y2="262" stroke="#7048e8" stroke-width="2" marker-end="url(#aB)"/>
+            <text x="320" y="278" text-anchor="middle" font-size="10" fill="#7048e8" font-weight="bold">命令・規則・処分の違憲・違法審査</text>
+          </svg>
+        </div>
+        <div class="point-box">💡 <strong>三審制</strong>：第一審 ➡ <span class="blank">控訴</span> ➡ 第二審 ➡ <span class="blank">上告</span> ➡ 最高裁判所 ／ <strong>民事</strong>（<span class="blank">原告</span> vs <span class="blank">被告</span>） vs <strong>刑事</strong>（<span class="blank">検察官</span> vs <span class="blank">被告人</span>）／ <strong><span class="blank">裁判員制度</span></strong>（満18歳〜・重大刑事事件の地裁第一審）</div>
+      `
+    },
+    {
+      part: '3', chapter: '9', badge: '第3部・第9章【表】',
+      title: '地方自治（二元代表制・直接請求権）＆ 地方財政',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table green">
+            <thead><tr><th>直接請求権（二元代表制＋住民参加）</th><th>必要な署名数</th><th>請求先</th></tr></thead>
+            <tbody>
+              <tr><td>条例の制定・改廃 ／ 監査請求</td><td>有権者の<strong><span class="blank">50分の1</span>以上</strong></td><td>首長 ／ 監査委員</td></tr>
+              <tr><td>議会の解散 ／ 解職請求（<span class="blank">リコール</span>）</td><td>有権者の<strong><span class="blank">3分の1</span>以上</strong></td><td>選挙管理委員会（副知事等は首長）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="study-table">
+            <thead><tr><th>地方財政の財源</th><th>特徴</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">地方税</span></strong>（自主財源・歳入の約4割）</td><td>地方公共団体が独自に集める税金</td></tr>
+              <tr><td><strong><span class="blank">地方交付税交付金</span></strong>（依存財源）</td><td>地域間の財政格差是正のため国が配分。<strong>使い道自由</strong>！</td></tr>
+              <tr><td><strong><span class="blank">国庫支出金</span></strong>（依存財源）</td><td>義務教育・道路など<strong>使い道が特定</strong>された費用を国が負担</td></tr>
+              <tr><td><strong><span class="blank">地方債</span></strong>（依存財源）</td><td>地方公共団体の<strong>借金</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+
+    // ---------- 第4部 経済編 ----------
+    {
+      part: '4', chapter: '10', badge: '第4部・第10章【図解・表】',
+      title: '消費者を守る法律・制度 ＆ 商品の流通・合理化',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table purple">
+            <thead><tr><th style="width:30%;">消費者保護の制度・法律</th><th>テストに出る内容</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">クーリング・オフ</span>制度</strong></td><td>訪問販売や電話勧誘で契約しても、<strong><span class="blank">8日以内</span></strong>なら無条件で取り消せる！</td></tr>
+              <tr><td><strong><span class="blank">製造物責任法（PL法）</span></strong></td><td>欠陥商品で消費者が被害を受けたときの企業の賠償責任を定めた法律</td></tr>
+              <tr><td><strong><span class="blank">消費者契約法</span></strong></td><td>うその説明や「買うまで帰さない」などの不当な契約を取り消せる法律</td></tr>
+              <tr><td><strong><span class="blank">消費者基本法</span>（2004年）</strong></td><td>消費者の6つの権利を明記。2009年には<strong><span class="blank">消費者庁</span></strong>も設置</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flow-wrap" style="margin-top:8px;">
+          <div class="flow-box purple-hl">
+            <strong>📦 流通：</strong>生産者 ➡ <strong><span class="blank">卸売業</span>（問屋・せり）</strong> ➡ <strong><span class="blank">小売業</span></strong> ➡ 消費者 ／ 費用削減＝<strong><span class="blank">流通の合理化</span></strong>（直接仕入れ・一括仕入れ・ネット販売）
+          </div>
+        </div>
+      `
+    },
+    {
+      part: '4', chapter: '11', badge: '第4部・第11章【表】',
+      title: '株式会社の仕組み ＆「労働三法（き・く・か）」の整理',
+      html: `
+        <div class="flow-wrap">
+          <div class="flow-box purple-hl">
+            <strong>🏢 <span class="blank">株式会社</span>：</strong>株式を発行 ➡ <strong><span class="blank">株主</span></strong>が資金出資 ➡ 利潤から<strong><span class="blank">配当</span></strong>・<strong><span class="blank">株主総会</span></strong>で議決（<strong><span class="blank">有限責任制</span></strong>） ／ 社会貢献＝<strong><span class="blank">CSR</span></strong>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="study-table purple">
+            <thead><tr><th colspan="2">👷 労働三法（覚え方：労働者の言うことを「き・く・か」！）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>き：<span class="blank">労働基準法</span></strong></td><td>最低基準（<strong>1日8時間・週40時間以内</strong>、週1日休日、男女同一賃金）</td></tr>
+              <tr><td><strong>く：<span class="blank">労働組合法</span></strong></td><td><strong>労働三権</strong>（団結権・団体交渉権・団体行動権）を保障</td></tr>
+              <tr><td><strong>か：<span class="blank">労働関係調整法</span></strong></td><td>労働者と使用者の争いを自主的・平和的に解決</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+    {
+      part: '4', chapter: '12', badge: '第4部・第12章【SVGグラフ図解】',
+      title: '需要曲線・供給曲線と「均衡価格」＆ 日銀の3役割',
+      html: `
+        <div class="svg-box">
+          <svg viewBox="0 0 540 245" width="100%" style="max-width:510px; height:auto;">
+            <line x1="60" y1="205" x2="480" y2="205" stroke="#333" stroke-width="2.2"/>
+            <line x1="60" y1="205" x2="60" y2="22" stroke="#333" stroke-width="2.2"/>
+            <text x="26" y="34" font-size="13" font-weight="bold" fill="#333">価格</text>
+            <text x="452" y="226" font-size="13" font-weight="bold" fill="#333">数量</text>
+            <line x1="100" y1="42" x2="420" y2="190" stroke="#1971c2" stroke-width="3.2"/>
+            <text x="360" y="186" font-size="12" font-weight="bold" fill="#1971c2">需要曲線（買いたい量）</text>
+            <line x1="100" y1="190" x2="420" y2="42" stroke="#e8590c" stroke-width="3.2"/>
+            <text x="328" y="38" font-size="12" font-weight="bold" fill="#e8590c">供給曲線（売りたい量）</text>
+            <line x1="60" y1="116" x2="260" y2="116" stroke="#7048e8" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <line x1="260" y1="116" x2="260" y2="205" stroke="#7048e8" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <circle cx="260" cy="116" r="7" fill="#7048e8"/>
+            <text x="8" y="120" font-size="11.5" font-weight="bold" fill="#7048e8">均衡価格</text>
+            <rect x="165" y="46" width="190" height="34" rx="8" fill="#fff4e6" stroke="#e8590c" stroke-width="1.2"/>
+            <text x="260" y="60" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#b84205">需要量 ＜ 供給量（売れ残り）</text>
+            <text x="260" y="74" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#e03131">⬇ 価格は下がる！</text>
+            <rect x="165" y="150" width="190" height="34" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.2"/>
+            <text x="260" y="164" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1971c2">需要量 ＞ 供給量（品不足）</text>
+            <text x="260" y="178" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#e03131">⬆ 価格は上がる！</text>
+          </svg>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-box p-orange"><h3>💴 日銀①</h3><p><strong><span class="blank">発券銀行</span></strong>（紙幣発行）</p></div>
+          <div class="pillar-box p-green"><h3>🏛️ 日銀②</h3><p><strong><span class="blank">政府の銀行</span></strong>（国庫管理）</p></div>
+          <div class="pillar-box p-blue"><h3>🏦 日銀③</h3><p><strong><span class="blank">銀行の銀行</span></strong>（銀行と取引）</p></div>
+        </div>
+        <div class="point-box">💡 <strong><span class="blank">直接金融</span></strong>（株式・債券） vs <strong><span class="blank">間接金融</span></strong>（銀行） ／ 1社＝<span class="blank">独占</span>・少数＝<span class="blank">寡占</span>・価格協定＝<span class="blank">カルテル</span>（監視＝<strong><span class="blank">公正取引委員会</span></strong>）</div>
+      `
+    },
+    {
+      part: '4', chapter: '13', badge: '第4部・第13章【超頻出比較表】',
+      title: '「財政政策（政府） vs 金融政策（日銀）」＆ 社会保障の4本柱',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead>
+              <tr><th>景気の状態</th><th>🏛️ 政府の<span class="blank">財政政策</span></th><th>🏦 日銀の<span class="blank">金融政策</span>（<span class="blank">公開市場操作</span>）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>📉 不景気（デフレ）</strong></td><td>・<span class="blank">公共投資</span>を<strong>増やす</strong> ＋ <strong><span class="blank">減税</span></strong></td><td>・国債を<strong><span class="blank">買う</span></strong>（買いオペ）➡ お金増・金利<strong>低下</strong></td></tr>
+              <tr><td><strong>📈 好景気（インフレ）</strong></td><td>・公共投資を<strong>減らす</strong> ＋ <strong><span class="blank">増税</span></strong></td><td>・国債を<strong><span class="blank">売る</span></strong>（売りオペ）➡ お金減・金利<strong>上昇</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2col" style="margin-top:8px;">
+          <div class="pillar-box p-blue" style="text-align:left;"><h3>① <span class="blank">社会保険</span> ／ ② <span class="blank">公的扶助</span></h3><p>①医療・年金・介護(40歳〜)・雇用・労災<br>②生活保護法による最低限度の生活保障</p></div>
+          <div class="pillar-box p-green" style="text-align:left;"><h3>③ <span class="blank">社会福祉</span> ／ ④ <span class="blank">公衆衛生</span></h3><p>③高齢者・障がい者・子ども支援<br>④保健所・感染症予防</p></div>
+        </div>
+        <div class="point-box">💡 <strong><span class="blank">直接税</span></strong>（所得税など・<strong><span class="blank">累進課税</span></strong>） vs <strong><span class="blank">間接税</span></strong>（消費税など・逆進性） ／ 北欧＝<strong><span class="blank">高福祉高負担</span></strong>、米国＝<strong><span class="blank">低福祉低負担</span></strong></div>
+      `
+    },
+    {
+      part: '4', chapter: '14', badge: '第4部・第14章【超頻出図解・表】',
+      title: '四大公害病まとめ ＆「円高・円安」完全攻略',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table purple">
+            <thead><tr><th>四大公害病</th><th>地域</th><th>原因</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">水俣病</span></strong> ／ <strong><span class="blank">新潟水俣病</span></strong></td><td>熊本・鹿児島 ／ 新潟</td><td>水質汚濁</td></tr>
+              <tr><td><strong><span class="blank">イタイイタイ病</span></strong> ／ <strong><span class="blank">四日市ぜんそく</span></strong></td><td>富山 ／ 三重</td><td>水質汚濁 ／ <strong>大気汚染</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2col" style="margin-top:8px;">
+          <div class="pillar-box p-blue" style="text-align:left;">
+            <h3>⬆️ <span class="blank">円高</span>（1ドル100円 ➡ <strong>90円</strong>）</h3>
+            <p>・<strong><span class="blank">輸入</span>企業：有利⭕</strong>（安く買える！）<br>・<strong><span class="blank">輸出</span>企業：不利❌</strong>（円換算の収入減）</p>
+          </div>
+          <div class="pillar-box p-orange" style="text-align:left;">
+            <h3>⬇️ <span class="blank">円安</span>（1ドル100円 ➡ <strong>110円</strong>）</h3>
+            <p>・<strong><span class="blank">輸出</span>企業：有利⭕</strong>（円換算の収入増！）<br>・<strong><span class="blank">輸入</span>企業：不利❌</strong>（輸入品が高くなる）</p>
+          </div>
+        </div>
+      `
+    },
+
+    // ---------- 第5部 国際編（新規追加・図表たっぷり！） ----------
+    {
+      part: '5', chapter: '15', badge: '第5部・第15章【SVG断面図解】',
+      title: '国家の3要素 ＆「領土・領海・領空・排他的経済水域・公海」',
+      html: `
+        <p style="font-size:0.85rem; margin-bottom:6px;">国家は<strong><span class="blank">国民</span>・<span class="blank">領域</span>・<span class="blank">主権</span></strong>の3要素で成り立つ！主権の及ぶ範囲＝領域（<strong>領土・領海・領空</strong>）。</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 600 220" width="100%" style="max-width:580px; height:auto;">
+            <!-- 空（領空） -->
+            <rect x="20" y="15" width="225" height="95" rx="6" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="132" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#1971c2">☁️ 領空（大気圏内）</text>
+            <text x="132" y="75" text-anchor="middle" font-size="10.5" fill="#184e77">領土と領海の上空（主権が及ぶ）</text>
+
+            <!-- 自由飛行エリア -->
+            <rect x="250" y="15" width="330" height="95" rx="6" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.5"/>
+            <text x="415" y="60" text-anchor="middle" font-size="12" fill="#666">✈️ 外国の飛行機も自由に飛行できる空域</text>
+
+            <!-- 陸（領土） -->
+            <path d="M 20 110 L 60 80 L 110 92 L 140 110 L 140 190 L 20 190 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/>
+            <text x="80" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#b84205">⛰️ 領土</text>
+
+            <!-- 領海（12海里） -->
+            <rect x="140" y="110" width="105" height="80" fill="#74c0fc" stroke="#1971c2" stroke-width="2"/>
+            <text x="192" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b3d91">🌊 領海</text>
+            <text x="192" y="160" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b3d91">12海里</text>
+            <text x="192" y="176" text-anchor="middle" font-size="9.5" fill="#0b3d91">(主権が及ぶ)</text>
+
+            <!-- 排他的経済水域（200海里） -->
+            <rect x="245" y="110" width="215" height="80" fill="#c5f6fa" stroke="#0c8599" stroke-width="2"/>
+            <text x="352" y="138" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0b7285">🐟 排他的経済水域(EEZ)</text>
+            <text x="352" y="156" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b7285">海岸から200海里</text>
+            <text x="352" y="173" text-anchor="middle" font-size="9.5" fill="#0b7285">水産・鉱物資源の優先権あり(主権なし)</text>
+
+            <!-- 公海 -->
+            <rect x="460" y="110" width="120" height="80" fill="#e9ecef" stroke="#868e96" stroke-width="2"/>
+            <text x="520" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="#495057">🚢 公海</text>
+            <text x="520" y="164" text-anchor="middle" font-size="9.5" fill="#495057">公海自由の原則</text>
+
+            <!-- 距離矢印 -->
+            <line x1="140" y1="205" x2="245" y2="205" stroke="#1971c2" stroke-width="2"/>
+            <text x="192" y="217" text-anchor="middle" font-size="10" font-weight="bold" fill="#1971c2">← 12海里 →</text>
+            <line x1="140" y1="196" x2="460" y2="196" stroke="#0c8599" stroke-width="1.8" stroke-dasharray="3,2"/>
+            <text x="352" y="210" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c8599">←──── 200海里（沿岸から） ────→</text>
+          </svg>
+        </div>
+        <div class="point-box">💡 日本は「領海＋<span class="blank">排他的経済水域</span>」の面積が<strong>世界6位</strong>！排他的経済水域でも外国船の航行・上空飛行は自由。国際紛争を法で裁く国連機関＝<strong><span class="blank">国際司法裁判所</span></strong>（当事国の同意が必要）。</div>
+      `
+    },
+    {
+      part: '5', chapter: '15', badge: '第5部・第15章【表】',
+      title: '国際連合（国連）の仕組み ＆ 世界の地域主義・経済組織',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table teal">
+            <thead><tr><th>国連の主要機関（1945年設立・本部ニューヨーク・193か国）</th><th>特徴・テスト頻出ポイント</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">総会</span></strong></td><td>全加盟国が参加（主権平等＝1国1票）。決議に従う法的義務は<strong>ない</strong>。</td></tr>
+              <tr><td><strong><span class="blank">安全保障理事会</span>（安保理）</strong></td><td>決定に従う義務<strong>あり</strong>！<strong>常任理事国5か国</strong>（<strong><span class="blank">アメリカ・中国・イギリス・フランス・ロシア</span></strong>＝「あちゅいフロ」）＋非常任10か国（任期2年）。常任理事国は1国でも反対すると否決できる<strong><span class="blank">拒否権</span></strong>をもつ！</td></tr>
+              <tr><td><strong>専門機関・関連機関</strong></td><td><strong>UNESCO</strong>（教育科学文化）・<strong>WHO</strong>（世界保健）・<strong>UNICEF</strong>（児童基金）・<strong>UNHCR</strong>（難民）・<strong><span class="blank">PKO</span></strong>（平和維持活動）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="study-table blue">
+            <thead><tr><th>地域主義・国際経済組織</th><th>内容・加盟国など</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">WTO</span>（世界貿易機関）</strong></td><td>1995年設立（前身はGATT）。自由貿易を推進。※金融安定＝<strong>IMF</strong>、途上国支援＝<strong>世界銀行</strong></td></tr>
+              <tr><td><strong><span class="blank">EU</span>（ヨーロッパ連合）</strong></td><td>1993年発足・27か国（2020年イギリス離脱）。共通通貨ユーロなど。</td></tr>
+              <tr><td><strong><span class="blank">ASEAN</span>（東南アジア諸国連合）</strong></td><td>1967年発足・10か国。東南アジアの安定と発展を目指す。</td></tr>
+              <tr><td><strong><span class="blank">APEC</span>（アジア太平洋経済協力会議）</strong></td><td>1989年発足・21か国地域（日本も参加）。※自由貿易の協定＝<strong>FTA</strong>・<strong>EPA</strong>・CPTPP</td></tr>
+              <tr><td><strong><span class="blank">BRICS</span>（ブリックス）</strong></td><td>急成長する新興国（<strong>ブラジル・ロシア・インド・中国・南アフリカ</strong>／2024年〜拡大）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="point-box">💡 <strong><span class="blank">南北問題</span></strong>＝北の先進国と南の発展途上国（モノカルチャー経済）の格差 ／ <strong><span class="blank">南南問題</span></strong>＝発展途上国の間での経済格差！</div>
+      `
+    },
+    {
+      part: '5', chapter: '16', badge: '第5部・第16章【比較表】',
+      title: '地球温暖化（京都議定書 vs パリ協定）・貧困対策・新しい戦争',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table teal">
+            <thead><tr><th>国際的な温暖化対策</th><th>採択年</th><th>内容の違い（超テスト頻出！）</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">京都議定書</span></strong></td><td>1997年</td><td><strong>先進国のみ</strong>に温室効果ガスの削減義務（※米国の不参加などが課題に）</td></tr>
+              <tr><td><strong><span class="blank">パリ協定</span></strong></td><td>2015年</td><td><strong>途上国を含んだすべての参加国</strong>に削減努力を求める画期的な枠組み！</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2col" style="margin-top:8px;">
+          <div class="pillar-box p-orange" style="text-align:left;">
+            <h3>🤝 貧困をなくす2つの取り組み</h3>
+            <p>・<strong><span class="blank">フェアトレード</span>（公正貿易）</strong>：途上国の製品を労働に見合う適正な価格で継続購入し自立を支援<br>
+               ・<strong><span class="blank">マイクロクレジット</span>（少額融資）</strong>：貧しい人の起業のため少額のお金を貸し出す</p>
+          </div>
+          <div class="pillar-box p-purple" style="text-align:left;">
+            <h3>⚠️ 「新しい戦争」と難民</h3>
+            <p>・国家間戦争から、<strong><span class="blank">地域紛争</span>（民族・宗教対立）</strong>・<strong><span class="blank">テロリズム</span></strong>・<strong>サイバー攻撃</strong>へ<br>
+               ・紛争等で逃れた<strong><span class="blank">難民</span></strong>を支援する国連機関＝<strong><span class="blank">UNHCR</span></strong></p>
+          </div>
+        </div>
+        <div class="point-box">💡 <strong>エネルギー</strong>：世界の8割以上が<strong><span class="blank">化石燃料</span></strong>（石油・石炭・天然ガス）。日本は原子力（放射性廃棄物や事故の課題）に代わり、太陽光・風力・地熱・<strong><span class="blank">バイオマス</span></strong>などの<strong><span class="blank">再生可能エネルギー</span></strong>の開発を推進！排出と吸収を同じにして実質ゼロ＝<strong><span class="blank">カーボンニュートラル</span></strong>。</div>
+      `
+    },
+    {
+      part: '5', chapter: '17', badge: '第5部・第17章【整理表】',
+      title: '日本の3つの領土問題 ＆ 軍縮・2つの平和',
+      html: `
+        <div class="table-wrap">
+          <table class="study-table teal">
+            <thead><tr><th>日本の固有の領土</th><th>位置・所属</th><th>現状と相手国</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="blank">北方領土</span></strong>（択捉・国後・色丹・歯舞）</td><td>北海道の北東（択捉島が日本最北端）</td><td>第二次世界大戦後にソ連が占拠、現在は<strong><span class="blank">ロシア連邦</span></strong>が不法占拠→返還要求</td></tr>
+              <tr><td><strong><span class="blank">竹島</span></strong></td><td>島根県隠岐の島町</td><td><strong><span class="blank">韓国</span></strong>が不法占拠→日本は抗議を継続</td></tr>
+              <tr><td><strong><span class="blank">尖閣諸島</span></strong></td><td>沖縄県石垣市</td><td>日本が実効支配しているが<strong><span class="blank">中国</span></strong>が領有権を主張し領海侵入</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2col" style="margin-top:8px;">
+          <div class="pillar-box p-teal" style="text-align:left;">
+            <h3>🕊️ 軍縮（大量破壊兵器の削減）</h3>
+            <p>・<strong><span class="blank">核拡散防止条約</span>（NPT）</strong>：米英仏露中5か国以外の核保有を禁止<br>
+               ・<strong><span class="blank">核兵器禁止条約</span>（2017年）</strong>：核兵器そのものを禁止<br>
+               ・1997年：対人地雷全面禁止条約（NGOの働きかけ）</p>
+          </div>
+          <div class="pillar-box p-green" style="text-align:left;">
+            <h3>🌏 2つの平和 ＆ 日本の国際貢献</h3>
+            <p>・<strong><span class="blank">消極的平和</span></strong>：戦争のない状態<br>
+               ・<strong><span class="blank">積極的平和</span></strong>：貧困や経済格差・差別も解消された状態<br>
+               ・途上国への資金・技術援助＝<strong><span class="blank">政府開発援助（ODA）</span></strong> ／ <strong>人間の安全保障</strong></p>
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  // ==================== 2. 赤シートノートデータ（全17章） ====================
+  const notesData = [
+    // 第1部
+    { part:'1', chapter:'1', badge:'第1部・第1章（テーマ1〜4）', title:'現代社会の特徴（グローバル化・情報化・少子高齢化・持続可能な社会）',
+      items:[
+        '人・物・お金・情報が国境を越え世界が一体化する<span class="blank">グローバル化</span>で<span class="blank">国際分業</span>が進み、日本の<span class="blank">食料自給率</span>は低下している。',
+        '国際問題に対し<span class="blank">SDGs（持続可能な開発目標）</span>や<span class="blank">国際協力</span>が進む。',
+        '<span class="blank">ICT</span>・AI・<span class="blank">IoT</span>により<span class="blank">情報化</span>が進んだ。知識・技術＝<span class="blank">情報リテラシー</span>、批判的に読む力＝<span class="blank">メディアリテラシー</span>、態度＝<span class="blank">情報モラル</span>が大切。',
+        '<span class="blank">合計特殊出生率</span>の低下で<span class="blank">少子高齢化</span>が進行。現在と将来の世代の幸福を両立する<span class="blank">持続可能な社会</span>には<span class="blank">社会参画</span>が必要。'
+      ], point:'💡 リテラシー＝知識・技術、モラル＝態度・マナー！' },
+    { part:'1', chapter:'2', badge:'第1部・第2章（テーマ5〜7）', title:'生活と文化（役割・伝統文化・多文化共生）',
+      items:[
+        '文化の3領域は<span class="blank">科学</span>・<span class="blank">宗教</span>・<span class="blank">芸術</span>（プラス面・マイナス面あり）。',
+        '地域の<span class="blank">伝統文化</span>に<span class="blank">アイヌ文化</span>・<span class="blank">琉球文化</span>があり、1950年<span class="blank">文化財保護法</span>（法隆寺金堂壁画焼損がきっかけ）で守られる。',
+        '異なる文化を認め合う<span class="blank">多文化共生</span>には<span class="blank">異文化理解</span>が必要。ワンガリ・マータイさんは3Rを含む「<span class="blank">もったいない</span>」を世界に発信した。'
+      ], point:'💡 3R＝リデュース（減らす）・リユース（再び使う）・リサイクル（再生利用）！' },
+    { part:'1', chapter:'3', badge:'第1部・第3章（テーマ8〜10）', title:'現代社会での物事の見方や考え方（社会集団・効率と公正・決まり）',
+      items:[
+        '人間はいくつもの<span class="blank">社会集団</span>に所属して生きる<span class="blank">社会的存在</span>。集団内の<span class="blank">対立</span>は話し合って<span class="blank">合意</span>を目指す。',
+        '判断基準は無駄を省く「<span class="blank">効率</span>」と不利な扱いをしない「<span class="blank">公正</span>」（手続きの公正さ／機会や結果の公正さ）。',
+        '採決の<span class="blank">多数決</span>では<span class="blank">少数意見の尊重</span>が大切。決まりを見直しながら<span class="blank">共生社会</span>をつくる。'
+      ], point:'💡 「対立から合意へ」「効率と公正」がキーワード！' },
+
+    // 第2部
+    { part:'2', chapter:'4', badge:'第2部・第4章（テーマ11〜14）', title:'人権と日本国憲法（歴史・憲法・国民主権・平和主義）',
+      items:[
+        '近代革命でまず<span class="blank">自由権</span>、20世紀ドイツの<span class="blank">ワイマール憲法</span>（1919年）で初めて<span class="blank">社会権</span>が認められた。',
+        '憲法は国の<span class="blank">最高法規</span>で<span class="blank">立憲主義</span>（法の支配）と<span class="blank">三権分立</span>を採用。<span class="blank">1946年11月3日</span>公布、<span class="blank">1947年5月3日</span>施行。',
+        '3基本原理は<span class="blank">国民主権</span>・<span class="blank">平和主義</span>・<span class="blank">基本的人権の尊重</span>。天皇は「<span class="blank">象徴</span>」で内閣の助言と承認による<span class="blank">国事行為</span>のみをおこなう。',
+        '第9条（戦争放棄・戦力不保持・交戦権否認）、1951年<span class="blank">日米安全保障条約</span>（沖縄に約70%）、1954年<span class="blank">自衛隊</span>、2015年<span class="blank">集団的自衛権</span>、<span class="blank">非核三原則</span>。'
+      ], point:'💡 憲法改正＝衆参各「総議員の3分の2以上」で発議 → 国民投票で「有効投票の過半数」！' },
+    { part:'2', chapter:'5', badge:'第2部・第5章（テーマ15〜20）', title:'人権と共生社会（平等権・自由権・社会権・参政権・義務）',
+      items:[
+        '第13条「<span class="blank">個人の尊重</span>」と第14条「<span class="blank">法の下の平等</span>」が土台。1994年日本批准<span class="blank">子ども（児童）の権利条約</span>、2022年<span class="blank">こども基本法</span>。',
+        '2019年<span class="blank">アイヌ施策推進法</span>、1985年<span class="blank">男女雇用機会均等法</span>、1999年<span class="blank">男女共同参画社会基本法</span>、<span class="blank">バリアフリー</span>、<span class="blank">ユニバーサルデザイン</span>。',
+        '自由権（精神・身体・経済活動）、社会権（<span class="blank">生存権</span>・教育・勤労・<span class="blank">労働基本権</span>）、参政権、請求権（裁判・国家賠償・刑事補償）がある。',
+        '人権の制限は「<span class="blank">公共の福祉</span>」。国民の三大義務＝<span class="blank">普通教育を受けさせる義務</span>・<span class="blank">勤労の義務</span>・<span class="blank">納税の義務</span>。'
+      ], point:'💡 労働三権（団結権・団体交渉権・団体行動権）と、第11章の「労働三法」を区別！' },
+    { part:'2', chapter:'6', badge:'第2部・第6章（テーマ21〜22）', title:'これからの人権保障（新しい人権・グローバル社会と人権）',
+      items:[
+        '第13条の<span class="blank">幸福追求権</span>を根拠とする<span class="blank">新しい人権</span>は、<span class="blank">環境権</span>・<span class="blank">自己決定権</span>・<span class="blank">知る権利</span>・<span class="blank">プライバシーの権利</span>。',
+        '<span class="blank">環境アセスメント</span>、<span class="blank">インフォームド・コンセント</span>、<span class="blank">情報公開制度</span>、<span class="blank">個人情報保護制度</span>・<span class="blank">肖像権</span>が重要。',
+        '1948年<span class="blank">世界人権宣言</span>、1966年<span class="blank">国際人権規約</span>、民間非営利組織<span class="blank">NGO</span>の活動。'
+      ], point:'💡 死刑廃止条約は日本は未批准！' },
+
+    // 第3部
+    { part:'3', chapter:'7', badge:'第3部・第7章（テーマ23〜25）', title:'現代の民主政治（民主主義・選挙・政党政治）',
+      items:[
+        '代表を選ぶ<span class="blank">間接民主制（議会制民主主義）</span>で<span class="blank">多数決の原理</span>と<span class="blank">少数意見の尊重</span>を行う。',
+        '<span class="blank">公職選挙法</span>のもと普通・平等・直接・秘密の4原則。衆議院は<span class="blank">小選挙区比例代表並立制</span>。課題は<span class="blank">棄権</span>増加（対策：<span class="blank">期日前投票</span>）と<span class="blank">一票の格差</span>。',
+        '政権を担う<span class="blank">与党</span>と監視する<span class="blank">野党</span>、複数政党の<span class="blank">連立政権</span>、<span class="blank">政権公約（マニフェスト）</span>、<span class="blank">世論</span>。'
+      ], point:'💡 被選挙権は参議院議員と都道府県知事だけ30歳以上、あとは25歳以上！' },
+    { part:'3', chapter:'8', badge:'第3部・第8章（テーマ26〜31）', title:'政治の仕組み（国会・内閣・裁判所・司法改革・三権）',
+      items:[
+        '<span class="blank">国会</span>は<span class="blank">国権の最高機関</span>・<span class="blank">唯一の立法機関</span>。二院制で<span class="blank">衆議院の優越</span>がある。国会は常会（150日）・臨時会・特別会の3種。',
+        '<span class="blank">内閣</span>は<span class="blank">議院内閣制</span>で国会に連帯責任。衆議院の<span class="blank">内閣不信任決議</span>が可決すると10日以内に解散か総辞職。公務員は「<span class="blank">全体の奉仕者</span>」。',
+        '<span class="blank">裁判所</span>は<span class="blank">司法権の独立</span>と<span class="blank">三審制</span>（控訴→上告）。最高裁は「<span class="blank">憲法の番人</span>」（<span class="blank">違憲審査制</span>）。',
+        '司法制度改革で法テラス・<span class="blank">裁判員制度</span>（満18歳〜）・<span class="blank">取り調べの可視化</span>・被害者参加制度が導入された。'
+      ], point:'💡 法律案の再可決＝衆議院の「出席議員の3分の2以上」！' },
+    { part:'3', chapter:'9', badge:'第3部・第9章（テーマ32〜35）', title:'地方自治（仕組み・地方財政・住民参加）',
+      items:[
+        '<span class="blank">地方自治</span>は「<span class="blank">民主主義の学校</span>」。1999年地方分権一括法で<span class="blank">地方分権</span>が進行。住民が首長と議員を別々に選ぶ<span class="blank">二元代表制</span>。',
+        '住民の<span class="blank">直接請求権</span>（条例・監査＝1/50以上、解散・リコール＝1/3以上）。',
+        '地方財政は<span class="blank">地方税</span>（約4割）と、使い道自由の<span class="blank">地方交付税交付金</span>、使い道特定の<span class="blank">国庫支出金</span>、借金の<span class="blank">地方債</span>。',
+        '住民投票、<span class="blank">オンブズパーソン制度</span>、非営利で社会貢献する<span class="blank">NPO</span>など住民参加が拡大。'
+      ], point:'💡 地方交付税交付金（使途自由） vs 国庫支出金（使途特定）！' },
+
+    // 第4部
+    { part:'4', chapter:'10', badge:'第4部・第10章（テーマ36〜38）', title:'消費生活と経済（消費・契約・消費者の権利・流通）',
+      items:[
+        '形のある商品を<span class="blank">財</span>、形のない商品を<span class="blank">サービス</span>という。求める量より不足している状態を<span class="blank">希少性</span>という。',
+        '当事者間の合意で<span class="blank">契約</span>が成立（<span class="blank">契約自由の原則</span>）。消費者が自分の判断で選べる<span class="blank">消費者主権</span>が大切。',
+        '消費者保護のため<span class="blank">クーリング・オフ</span>制度（8日以内無条件解約）、<span class="blank">製造物責任法（PL法）</span>、<span class="blank">消費者契約法</span>、<span class="blank">消費者庁</span>がある。',
+        '生産者から<span class="blank">卸売業（問屋）</span>・<span class="blank">小売業</span>を経て届く流れを<span class="blank">流通</span>といい、費用を減らす<span class="blank">流通の合理化</span>が進んでいる。'
+      ], point:'💡 1962年ケネディ大統領「消費者の4つの権利」→2004年「消費者基本法」！' },
+    { part:'4', chapter:'11', badge:'第4部・第11章（テーマ39〜42）', title:'生産と労働（資本主義・株式会社・労働三法・多様な労働）',
+      items:[
+        '企業が<span class="blank">資本</span>をもとに<span class="blank">利潤</span>を求めて活動する仕組みを<span class="blank">資本主義経済</span>といい、画期的な技術を生むことを<span class="blank">技術革新（イノベーション）</span>という。',
+        '<span class="blank">株式会社</span>は<span class="blank">株式</span>で資金を集め、<span class="blank">株主</span>は<span class="blank">配当</span>を受け取り<span class="blank">株主総会</span>で議決する（<span class="blank">有限責任制</span>）。企業には<span class="blank">企業の社会的責任（CSR）</span>が求められる。',
+        '労働者を守る<span class="blank">労働三法</span>は<span class="blank">労働基準法</span>・<span class="blank">労働組合法</span>・<span class="blank">労働関係調整法</span>。<span class="blank">ワーク・ライフ・バランス</span>や約4割を占める<span class="blank">非正規労働者</span>の待遇が課題。'
+      ], point:'💡 労働三法は「き・く・か」（基準・組合・関係調整）！' },
+    { part:'4', chapter:'12', badge:'第4部・第12章（テーマ43〜46）', title:'市場経済と金融（価格決定・直接/間接金融・日銀・金融政策）',
+      items:[
+        '市場で買おうとする<span class="blank">需要量</span>と売ろうとする<span class="blank">供給量</span>が一致する価格を<span class="blank">均衡価格</span>という。',
+        '<span class="blank">独占</span>・<span class="blank">寡占</span>による<span class="blank">カルテル</span>を防ぐのが<span class="blank">独占禁止法</span>で、<span class="blank">公正取引委員会</span>が監視する。',
+        '株式・債券の<span class="blank">直接金融</span>と銀行を通す<span class="blank">間接金融</span>がある。<span class="blank">日本銀行</span>は発券銀行・政府の銀行・銀行の銀行の3役割をもつ。',
+        '<span class="blank">インフレーション</span>や<span class="blank">デフレーション</span>（<span class="blank">デフレスパイラル</span>）に対し、日銀は国債を売買する<span class="blank">公開市場操作</span>を行う。'
+      ], point:'💡 不景気＝買いオペ（お金増・金利低下）、好景気＝売りオペ（お金減・金利上昇）！' },
+    { part:'4', chapter:'13', badge:'第4部・第13章（テーマ47〜50）', title:'政府の役割と国民の福祉（財政・税金・社会保障・少子高齢化）',
+      items:[
+        '所得税などの<span class="blank">直接税</span>（<span class="blank">累進課税</span>）と消費税などの<span class="blank">間接税</span>（逆進性）がある。',
+        '政府は景気安定のため<span class="blank">公共投資</span>や増減税を行う<span class="blank">財政政策</span>をとる。国の借金が<span class="blank">国債</span>。',
+        '日本の<span class="blank">社会保障</span>の4本柱は<span class="blank">社会保険</span>・<span class="blank">公的扶助</span>・<span class="blank">社会福祉</span>・<span class="blank">公衆衛生</span>。<span class="blank">介護保険制度</span>（40歳〜）や<span class="blank">マイナンバー</span>が導入された。'
+      ], point:'💡 財政政策＝政府（公共投資・税金）、金融政策＝日本銀行（公開市場操作・金利）！' },
+    { part:'4', chapter:'14', badge:'第4部・第14章（テーマ51〜53）', title:'これからの経済と社会（公害・為替相場・豊かさと地域経済）',
+      items:[
+        '<span class="blank">四大公害病</span>（水俣病・新潟水俣病・イタイイタイ病・四日市ぜんそく）を受け、1993年<span class="blank">環境基本法</span>、2000年<span class="blank">循環型社会</span>（3R徹底）への取り組みが進んだ。',
+        '1ドル100円→90円が<span class="blank">円高</span>（輸入有利・輸出不利）、100円→110円が<span class="blank">円安</span>（輸出有利・輸入不利）。工場の海外移転で<span class="blank">産業の空洞化</span>が進んだ。',
+        '国内の生産合計を<span class="blank">国内総生産（GDP）</span>という。地域資源を活かす<span class="blank">内発的発展</span>や<span class="blank">コンパクトシティ</span>・<span class="blank">脱炭素化</span>が目指されている。'
+      ], point:'💡 1ドルの数字が小さくなる＝円高（円のパワーが強いから少ない円で1ドル買える！）' },
+
+    // 第5部（新規！）
+    { part:'5', chapter:'15', badge:'第5部・第15章（テーマ54〜57）', title:'国際社会（国家と領域・国際連合・地域主義・新興国）',
+      items:[
+        '国家は<span class="blank">国民</span>・<span class="blank">領域</span>（領土・<span class="blank">領海</span>12海里・領空）・<span class="blank">主権</span>で成り立つ。領海の外の200海里までが資源優先権のある<span class="blank">排他的経済水域</span>、その外が<span class="blank">公海</span>。',
+        '国際法には条約と国際慣習法があり、国家間の争いを裁く国連機関に<span class="blank">国際司法裁判所</span>がある（当事国の同意が必要）。',
+        '1945年設立の<span class="blank">国際連合（国連）</span>では、全加盟国の<span class="blank">総会</span>と強い権限をもつ<span class="blank">安全保障理事会（安保理）</span>があり、5か国の<span class="blank">常任理事国</span>が<span class="blank">拒否権</span>をもつ。',
+        '自由貿易を推進する<span class="blank">WTO</span>や、特定地域でまとまる<span class="blank">地域主義</span>（<span class="blank">EU</span>・<span class="blank">ASEAN</span>・<span class="blank">APEC</span>）が進展。',
+        '先進国と途上国の格差＝<span class="blank">南北問題</span>に対し、急成長する<span class="blank">BRICS</span>などの台頭で途上国間の格差＝<span class="blank">南南問題</span>も表面化している。'
+      ], point:'💡 常任理事国5か国＝「あちゅいフロ」（アメリカ・中国・イギリス・フランス・ロシア）！' },
+    { part:'5', chapter:'16', badge:'第5部・第16章（テーマ58〜61）', title:'国際問題（地球環境・資源エネルギー・貧困・新しい戦争）',
+      items:[
+        'CO2などの<span class="blank">温室効果ガス</span>による<span class="blank">地球温暖化</span>に対し、1997年<span class="blank">京都議定書</span>（先進国のみ義務）から、2015年<span class="blank">パリ協定</span>（途上国含む全参加国）へ発展。実質排出ゼロの<span class="blank">カーボンニュートラル</span>を目指す。',
+        '世界のエネルギー消費の8割以上を占める<span class="blank">化石燃料</span>や原子力の課題を受け、太陽光・風力・地熱・<span class="blank">バイオマス</span>など<span class="blank">再生可能エネルギー</span>が注目されている。',
+        '貧困や飢餓の解決には、2015年採択の<span class="blank">SDGs</span>や、適正価格で購入する<span class="blank">フェアトレード</span>、少額融資の<span class="blank">マイクロクレジット</span>が取り組まれている。',
+        '現代の「新しい戦争」には民族・宗教対立による<span class="blank">地域紛争</span>、<span class="blank">テロリズム</span>、<span class="blank">サイバー攻撃</span>がある。発生した<span class="blank">難民</span>は国連の<span class="blank">UNHCR</span>が支援する。'
+      ], point:'💡 京都議定書（先進国のみ）→ パリ協定（すべての参加国）の違いは超重要！' },
+    { part:'5', chapter:'17', badge:'第5部・第17章（テーマ62〜65）', title:'これからの地球社会（文化の多様性・日本外交と領土・世界平和）',
+      items:[
+        'グローバル化で「文化の画一化」が進む中、<span class="blank">文化の多様性</span>を守るためUNESCOの<span class="blank">世界遺産条約</span>で<span class="blank">世界遺産</span>が保護されている。',
+        '戦後の日本は平和主義・国連中心主義・非核の主張をかかげ、途上国への資金・技術援助である<span class="blank">政府開発援助（ODA）</span>をおこなっている。',
+        '日本の領土問題として、ロシアが不法占拠する<span class="blank">北方領土</span>、韓国が不法占拠する<span class="blank">竹島</span>、中国が領有権を主張する<span class="blank">尖閣諸島</span>がある。',
+        '戦争を防ぐ<span class="blank">軍縮</span>では、<span class="blank">核拡散防止条約</span>や2017年<span class="blank">核兵器禁止条約</span>、対人地雷全面禁止条約などが結ばれた。',
+        '一人ひとりの生命と人権を守る「<span class="blank">人間の安全保障</span>」や、戦争がないだけの「<span class="blank">消極的平和</span>」を超え貧困・格差も解消した「<span class="blank">積極的平和</span>」が目指されている。'
+      ], point:'💡 北方領土＝ロシア、竹島＝韓国（島根県）、尖閣諸島＝中国が主張（沖縄県）！' }
+  ];
+
+  // ==================== 3. 一問一答カードデータ（全128問） ====================
+  const cardsData = [
+    // 第1部（20問）
+    { id:'p1_1', part:'1', ch:'1', theme:'テーマ1', q:'人・物・お金・情報などが国境を越えて移動し世界の一体化が進むことを何という？', a:'グローバル化', hint:'運輸やネットの発達で加速。' },
+    { id:'p1_2', part:'1', ch:'1', theme:'テーマ1', q:'不得意な分野は得意な国に任せ、各国が得意な分野の生産に力を入れる仕組みは？', a:'国際分業', hint:'企業が安く良い商品を競うのは「国際競争」。' },
+    { id:'p1_3', part:'1', ch:'1', theme:'テーマ1', q:'国内で消費される食料のうち、国内で生産された割合を示す指標は？', a:'食料自給率', hint:'日本は輸入増で低下傾向。' },
+    { id:'p1_4', part:'1', ch:'1', theme:'テーマ1', q:'各国が協力して国際問題の解決を目指す「持続可能な開発目標」の略称は？', a:'SDGs（エスディージーズ）', hint:'温暖化や貧困などの課題解決。' },
+    { id:'p1_5', part:'1', ch:'1', theme:'テーマ2', q:'情報を正しく活用する知識や技術のことを何という？', a:'情報リテラシー', hint:'メディアを批判的に読み取る力は「メディアリテラシー」。' },
+    { id:'p1_6', part:'1', ch:'1', theme:'テーマ2', q:'個人情報を守ったり悪口を流さないなど、情報を正しく利用する態度を何という？', a:'情報モラル', hint:'知識・技術＝リテラシー、態度・マナー＝モラル！' },
+    { id:'p1_7', part:'1', ch:'1', theme:'テーマ2', q:'物をインターネットにつなぐ技術をアルファベット3文字で？', a:'IoT', hint:'情報通信技術＝ICT、人工知能＝AI。' },
+    { id:'p1_8', part:'1', ch:'1', theme:'テーマ3', q:'1人の女性が一生の間に出産する子どもの平均数を何という？', a:'合計特殊出生率', hint:'これが低下し高齢者が増えるのが少子高齢化。' },
+    { id:'p1_9', part:'1', ch:'1', theme:'テーマ3', q:'65歳以上の割合が7%超・14%超・21%超の社会をそれぞれ何という？', a:'7%超：高齢化社会\n14%超：高齢社会\n21%超：超高齢社会', hint:'日本は2007年に超高齢社会に。' },
+    { id:'p1_10', part:'1', ch:'1', theme:'テーマ3', q:'親子だけ、または夫婦だけで暮らす世帯のかたちを何という？', a:'核家族世帯', hint:'最近はひとり暮らしの「単独世帯」も増加。' },
+    { id:'p1_11', part:'1', ch:'1', theme:'テーマ4', q:'現在の世代の幸福と、将来の世代の幸福とが両立できる社会を何という？', a:'持続可能な社会', hint:'50年・100年後も考えて生活を見直す。' },
+    { id:'p1_12', part:'1', ch:'1', theme:'テーマ4', q:'政治家だけに任せず、私たち一人ひとりが積極的に社会に参加することを何という？', a:'社会参画', hint:'防災やボランティアなども社会参画。' },
+    { id:'p1_13', part:'1', ch:'2', theme:'テーマ5', q:'文化の代表的な3つの領域は何と何と何？', a:'科学・宗教・芸術', hint:'科学＝生活向上、宗教＝心の安らぎ、芸術＝心を豊かに。' },
+    { id:'p1_14', part:'1', ch:'2', theme:'テーマ6', q:'北海道などの先住民族の文化と、沖縄・奄美群島の文化をそれぞれ何という？', a:'アイヌ文化 ／ 琉球文化', hint:'日本文化の地域的多様性。' },
+    { id:'p1_15', part:'1', ch:'2', theme:'テーマ6', q:'1950年、法隆寺金堂壁画の焼損をきっかけに制定された法律は？', a:'文化財保護法', hint:'有形・無形・民俗文化財など6種類を規定。' },
+    { id:'p1_16', part:'1', ch:'2', theme:'テーマ7', q:'「もったいない」を世界に発信したケニアの環境保護活動家と、3Rの3つは？', a:'ワンガリ・マータイ\nリデュース・リユース・リサイクル', hint:'減らす・再び使う・再生利用。' },
+    { id:'p1_17', part:'1', ch:'2', theme:'テーマ7', q:'異なる国籍・民族・宗教の人たちが文化を認め合いながら生きることを何という？', a:'多文化共生', hint:'実現には「異文化理解」が必要。' },
+    { id:'p1_18', part:'1', ch:'3', theme:'テーマ8', q:'いくつもの社会集団に所属し、協力して生きていく人間のことを何という？', a:'社会的存在', hint:'対立が起きたら話し合って「合意」を目指す。' },
+    { id:'p1_19', part:'1', ch:'3', theme:'テーマ9', q:'資源の無駄を省き全体の満足を増やす考え方と、特定の人が不利にならない考え方は？', a:'効率 ／ 公正', hint:'公正には「手続きの公正さ」と「機会や結果の公正さ」がある。' },
+    { id:'p1_20', part:'1', ch:'3', theme:'テーマ10', q:'多数決で決定する前に、少数の意見も十分に聞いて大切にすることを何という？', a:'少数意見の尊重', hint:'全員一致＝満場一致。' },
+
+    // 第2部（20問）
+    { id:'p2_1', part:'2', ch:'4', theme:'テーマ11', q:'1919年に制定され、世界で初めて「社会権」を取り入れたドイツの憲法は？', a:'ワイマール憲法', hint:'「人間に値する生存」の保障。' },
+    { id:'p2_2', part:'2', ch:'4', theme:'テーマ12', q:'憲法は国のあり方を決める頂点の法であり、反する法律は無効。これを国の何という？', a:'最高法規', hint:'憲法＞法律＞命令・規則＞条例。' },
+    { id:'p2_3', part:'2', ch:'4', theme:'テーマ12', q:'憲法によって政治権力を制限し人権を守る考え方を何という？', a:'立憲主義', hint:'「人の支配」ではなく「法の支配」。' },
+    { id:'p2_4', part:'2', ch:'4', theme:'テーマ12', q:'日本国憲法の「公布日」と「施行日」はいつ？', a:'公布：1946年11月3日\n施行：1947年5月3日', hint:'文化の日と憲法記念日。' },
+    { id:'p2_5', part:'2', ch:'4', theme:'テーマ12', q:'日本国憲法の「3つの基本原理」は何と何と何？', a:'国民主権・平和主義・基本的人権の尊重', hint:'「国民」の「平和」が「基本」！' },
+    { id:'p2_6', part:'2', ch:'4', theme:'テーマ13', q:'憲法改正を国会が発議する条件と、その後の国民投票での承認条件は？', a:'衆参各総議員の3分の2以上の賛成\n国民投票で有効投票の過半数の賛成', hint:'「出席議員」ではなく「総議員」！' },
+    { id:'p2_7', part:'2', ch:'4', theme:'テーマ13', q:'憲法第1条で天皇は日本国と日本国民統合の何で、内閣の助言と承認でおこなう行為は？', a:'象徴 ／ 国事行為', hint:'天皇は任命や公布のみで政治権力を持たない。' },
+    { id:'p2_8', part:'2', ch:'4', theme:'テーマ14', q:'憲法第9条が定める3つの内容と、核兵器に関する日本の原則は？', a:'戦争放棄・戦力不保持・交戦権否認\n非核三原則（持たず・作らず・持ちこませず）', hint:'日米安保条約の基地の約70%が沖縄に集中。' },
+    { id:'p2_9', part:'2', ch:'4', theme:'テーマ14', q:'2015年の法改正で行使が認められた、密接な国が攻撃されたとき一緒に武力で反撃する権利は？', a:'集団的自衛権', hint:'自衛隊は1954年発足、PKOや災害派遣も行う。' },
+    { id:'p2_10', part:'2', ch:'5', theme:'テーマ15', q:'1989年国連採択・1994年日本批准で、子どもの4つの権利を定めた条約は？', a:'子ども（児童）の権利条約', hint:'生きる・育つ・守られる・参加する権利。2022年こども基本法。' },
+    { id:'p2_11', part:'2', ch:'5', theme:'テーマ16', q:'2019年に制定され、アイヌ民族を「先住民族」と位置づけた法律は？', a:'アイヌ施策推進法', hint:'男女平等は1985年男女雇用機会均等法・1999年男女共同参画社会基本法。' },
+    { id:'p2_12', part:'2', ch:'5', theme:'テーマ16', q:'障壁を取り除く考え方を何といい、最初から誰にも使いやすい設計を何という？', a:'バリアフリー ／ ユニバーサルデザイン', hint:'障がいがあっても共に生きる社会は「インクルージョン」。' },
+    { id:'p2_13', part:'2', ch:'5', theme:'テーマ17', q:'日本国憲法が保障する「自由権」の3つの分類は何？', a:'精神の自由・身体の自由・経済活動の自由', hint:'表現の自由では事前の「検閲」が禁止。' },
+    { id:'p2_14', part:'2', ch:'5', theme:'テーマ18', q:'憲法第25条「健康で文化的な最低限度の生活を営む権利」を何という？', a:'生存権', hint:'社会権の基本。生活保護法などで支えられる。' },
+    { id:'p2_15', part:'2', ch:'5', theme:'テーマ18', q:'憲法第28条で労働者に保障されている「労働基本権（労働三権）」の3つは？', a:'団結権・団体交渉権・団体行動権（争議権）', hint:'組合結成・会社と交渉・ストライキ。' },
+    { id:'p2_16', part:'2', ch:'5', theme:'テーマ19', q:'公務員の違法行為に対するつぐないを求める権利と、無罪になったときのつぐないを求める権利は？', a:'国家賠償請求権 ／ 刑事補償請求権', hint:'どちらも「請求権」。裁判を受ける権利も請求権。' },
+    { id:'p2_17', part:'2', ch:'5', theme:'テーマ20', q:'人権を制限する理由となる「社会全体の利益」を意味する言葉と、国民の三大義務は？', a:'公共の福祉\n普通教育を受けさせる義務・勤労の義務・納税の義務', hint:'第12条。納税の義務は強制。' },
+    { id:'p2_18', part:'2', ch:'6', theme:'テーマ21', q:'憲法第13条の「幸福追求権」を根拠に認められた4つの「新しい人権」は？', a:'環境権・自己決定権・知る権利・プライバシーの権利', hint:'裁判を通じて認められるようになった。' },
+    { id:'p2_19', part:'2', ch:'6', theme:'テーマ21', q:'大規模開発前の環境影響調査と、医療での「十分な説明にもとづく同意」をそれぞれ何という？', a:'環境アセスメント ／ インフォームド・コンセント', hint:'知る権利＝情報公開制度、プライバシー＝肖像権・個人情報保護制度。' },
+    { id:'p2_20', part:'2', ch:'6', theme:'テーマ22', q:'1948年の人権のお手本となる宣言と、1966年の法的義務のある条約、民間非営利組織の略称は？', a:'世界人権宣言 ／ 国際人権規約 ／ NGO', hint:'死刑廃止条約は日本は未批准。' },
+
+    // 第3部（27問）
+    { id:'p3_1', part:'3', ch:'7', theme:'テーマ23', q:'国民が選挙で代表者を選び、その代表者が議会で話し合って決める民主制を何という？', a:'間接民主制（議会制民主主義・代議制）', hint:'国民が直接参加するのは「直接民主制」。' },
+    { id:'p3_2', part:'3', ch:'7', theme:'テーマ24', q:'現在の日本の選挙でおこなわれている「4つの基本原則」は何？', a:'普通選挙・平等選挙・直接選挙・秘密選挙', hint:'選挙の方法は「公職選挙法」に定められる。' },
+    { id:'p3_3', part:'3', ch:'7', theme:'テーマ24', q:'衆議院議員選挙で採用されている、2つの仕組みを組み合わせた選挙制度を何という？', a:'小選挙区比例代表並立制', hint:'小選挙区制は死票が出やすいが政権が安定しやすい。' },
+    { id:'p3_4', part:'3', ch:'7', theme:'テーマ24', q:'投票日前に投票できる制度と、選挙区ごとに1票の価値に差が出る問題を何という？', a:'期日前投票 ／ 一票の格差', hint:'棄権の増加（特に20歳代）も大きな課題。' },
+    { id:'p3_5', part:'3', ch:'7', theme:'テーマ24', q:'被選挙権（立候補できる年齢）が「満30歳以上」なのは何と何？', a:'参議院議員と都道府県知事', hint:'衆議院・市町村長・地方議会議員は満25歳以上！' },
+    { id:'p3_6', part:'3', ch:'7', theme:'テーマ25', q:'選挙で勝って政権を担当する政党と、それ以外の批判・監視をする政党を何という？', a:'与党 ／ 野党', hint:'複数政党で内閣をつくるのが「連立政権」。' },
+    { id:'p3_7', part:'3', ch:'7', theme:'テーマ25', q:'政党が選挙で「政権をとったら実行する」と国民に約束する政策集を何という？', a:'政権公約（マニフェスト）', hint:'多くの人が共有する意見は「世論」。' },
+    { id:'p3_8', part:'3', ch:'8', theme:'テーマ26', q:'憲法上、国会は国の政治でどのような地位と役割を持つ機関とされている？（2つ）', a:'国権の最高機関 ／ 唯一の立法機関', hint:'衆議院と参議院の「二院制（両院制）」。' },
+    { id:'p3_9', part:'3', ch:'8', theme:'テーマ26', q:'衆議院と参議院の「定数」と「任期」はそれぞれいくつ？', a:'衆：465人・4年（解散あり）\n参：248人・6年（3年ごとに半数改選）', hint:'衆議院議員は「代議士」、参議院は「良識の府」。' },
+    { id:'p3_10', part:'3', ch:'8', theme:'テーマ26', q:'国会議員に保障されている、会期中原則逮捕されない特権と、発言の責任を問われない特権は？', a:'不逮捕特権 ／ 免責特権', hint:'自由に議員活動ができるようにするため。' },
+    { id:'p3_11', part:'3', ch:'8', theme:'テーマ26', q:'衆議院で可決し参議院で否決された法律案を、衆議院が法律として成立させるための条件は？', a:'出席議員の3分の2以上で再可決', hint:'予算・条約・首相指名は衆議院の議決がそのまま国会の議決になる。' },
+    { id:'p3_12', part:'3', ch:'8', theme:'テーマ26', q:'毎年1月に開かれ会期150日間の国会と、総選挙から30日以内に開かれる国会は？', a:'常会（通常国会） ／ 特別会（特別国会）', hint:'総議員の1/4以上の要求などで開くのは「臨時会」。' },
+    { id:'p3_13', part:'3', ch:'8', theme:'テーマ26', q:'国会が政治全般を調査する権利と、問題の裁判官を裁く機関は？', a:'国政調査権 ／ 弾劾裁判所', hint:'法律案は「委員会」で審査してから「本会議」で議決。' },
+    { id:'p3_14', part:'3', ch:'8', theme:'テーマ27', q:'内閣総理大臣が国務大臣を選ぶときの2つの条件（憲法）は何？', a:'過半数は国会議員 ／ 全員が文民', hint:'内閣の会議は「閣議」、辞めさせることは「罷免」。' },
+    { id:'p3_15', part:'3', ch:'8', theme:'テーマ27', q:'国会が首相を選び、内閣が国会に連帯責任を負う日本の政治の仕組みを何という？', a:'議院内閣制', hint:'アメリカは議会と大統領を別々に選ぶ「大統領制」。' },
+    { id:'p3_16', part:'3', ch:'8', theme:'テーマ27', q:'衆議院で「内閣不信任決議案」が可決されたとき、内閣は10日以内に何をしなければならない？', a:'衆議院の解散、または内閣総辞職', hint:'内閣不信任決議ができるのは衆議院だけ！' },
+    { id:'p3_17', part:'3', ch:'8', theme:'テーマ27', q:'憲法第15条で公務員は一部の奉仕者ではなく何であると定められている？', a:'全体の奉仕者', hint:'行政のむだを省くため許可・認可をなくすのが「規制緩和」。' },
+    { id:'p3_18', part:'3', ch:'8', theme:'テーマ28', q:'裁判のまちがいを防ぐため、1つの事件につき3回まで裁判を受けられる仕組みを何という？', a:'三審制', hint:'第一審→（控訴）→第二審→（上告）→第三審。' },
+    { id:'p3_19', part:'3', ch:'8', theme:'テーマ28', q:'裁判官は国会や内閣の口出しを受けず、良心に従い憲法と法律だけに拘束される原則は？', a:'司法権の独立', hint:'裁判官の身分は強く守られている。' },
+    { id:'p3_20', part:'3', ch:'8', theme:'テーマ29', q:'民事裁判で訴える人・訴えられる人、刑事裁判で訴える人・訴えられる人（起訴後）は？', a:'民事：原告 ／ 被告\n刑事：検察官 ／ 被告人', hint:'刑事裁判で起訴される前は「被疑者」。答えたくない質問の拒否＝「黙秘権」。' },
+    { id:'p3_21', part:'3', ch:'8', theme:'テーマ30', q:'2009年開始。満18歳以上の国民が重大な刑事事件の地方裁判所第一審に参加する制度は？', a:'裁判員制度', hint:'取り調べの録画・録音＝「取り調べの可視化」。' },
+    { id:'p3_22', part:'3', ch:'8', theme:'テーマ31', q:'法律などが憲法に違反していないか審査する制度と、最終決定権をもつ最高裁判所の別名は？', a:'違憲審査制 ／ 「憲法の番人」', hint:'最高裁裁判官は総選挙時に「国民審査」を受ける。' },
+    { id:'p3_23', part:'3', ch:'9', theme:'テーマ32', q:'身近な民主政治の場である「地方自治」の別名と、国から地方へ権限・財源を移す動きは？', a:'「民主主義の学校」 ／ 地方分権', hint:'1999年地方分権一括法。反対語は「中央集権」。' },
+    { id:'p3_24', part:'3', ch:'9', theme:'テーマ33', q:'地方議会が定める独自の「法」を何といい、住民が首長と議員を別々に選ぶ仕組みを何という？', a:'条例 ／ 二元代表制', hint:'首長と議会は対等な立場で抑制し合う。' },
+    { id:'p3_25', part:'3', ch:'9', theme:'テーマ33', q:'直接請求権で「条例・監査」に必要な署名数と、「議会解散・解職（リコール）」に必要な署名数は？', a:'条例・監査：50分の1以上\n解散・解職：3分の1以上', hint:'解散・議員首長の解職は住民投票で過半数同意が必要。' },
+    { id:'p3_26', part:'3', ch:'9', theme:'テーマ34', q:'地域間の格差是正で使い道自由なお金と、使い道が決まっているお金、自治体の借金は？', a:'地方交付税交付金 ／ 国庫支出金 ／ 地方債', hint:'自主財源は「地方税」（歳入の約4割）。' },
+    { id:'p3_27', part:'3', ch:'9', theme:'テーマ35', q:'住民の苦情を受け付け行政を監視する制度と、利益目的でなく社会貢献する非営利組織の略称は？', a:'オンブズパーソン制度 ／ NPO', hint:'1990年川崎市が初。1995年はボランティア元年。' },
+
+    // 第4部（32問）
+    { id:'p4_1', part:'4', ch:'10', theme:'テーマ36', q:'食べ物や服など「形のある商品」と、電車や塾の授業など「形のない商品」をそれぞれ何という？', a:'財 ／ サービス', hint:'これらを生産・消費する仕組みが「経済」。' },
+    { id:'p4_2', part:'4', ch:'10', theme:'テーマ36', q:'消費者が自分の意思と判断で適切な商品を選び出して購入できることを何という？', a:'消費者主権', hint:'求める量に対し量が不足した状態は「希少性」。' },
+    { id:'p4_3', part:'4', ch:'10', theme:'テーマ37', q:'訪問販売や電話勧誘などで契約しても、購入後8日以内なら無条件で取り消せる制度は？', a:'クーリング・オフ制度', hint:'消費生活センターに相談できる。' },
+    { id:'p4_4', part:'4', ch:'10', theme:'テーマ37', q:'欠陥商品で消費者が被害を受けたときの企業の責任を定めた法律は？（正式名と略称）', a:'製造物責任法（PL法）', hint:'不当な契約の取り消しは「消費者契約法」。2009年に「消費者庁」設置。' },
+    { id:'p4_5', part:'4', ch:'10', theme:'テーマ38', q:'生産者から商品を大量に仕入れて小売業に売る業者を何という？（別名も）', a:'卸売業（問屋）', hint:'生鮮食品を競争して買う方法は「せり」。流通を効率化するのが「流通の合理化」。' },
+    { id:'p4_6', part:'4', ch:'11', theme:'テーマ39', q:'企業が利潤を増やすため研究開発をおこない、画期的なすごい技術を生み出すことを何という？', a:'技術革新（イノベーション）', hint:'生産のもとになる資金が「資本」、利益が「利潤」。' },
+    { id:'p4_7', part:'4', ch:'11', theme:'テーマ39', q:'日本全体の99%以上を占め、大企業の下請けや高い技術力で日本のものづくりを支える企業は？', a:'中小企業', hint:'公共目的で国や自治体が運営する企業は「公企業」、利潤目的は「私企業」。' },
+    { id:'p4_8', part:'4', ch:'11', theme:'テーマ40', q:'株式会社で株式を買った出資者を何といい、利潤の一部として受け取るお金を何という？', a:'株主 ／ 配当', hint:'経営方針は「株主総会」で決定。倒産しても出資額以上の責任は負わない＝「有限責任制」。' },
+    { id:'p4_9', part:'4', ch:'11', theme:'テーマ40', q:'企業が利潤だけを追い求めるのではなく、法令遵守や環境保全・社会貢献を果たすべきという考え方は？', a:'企業の社会的責任（CSR）', hint:'株式を売買する場所は「証券取引所」。' },
+    { id:'p4_10', part:'4', ch:'11', theme:'テーマ41', q:'労働者の権利を守るための3つの法律「労働三法」は何と何と何？', a:'労働基準法・労働組合法・労働関係調整法', hint:'覚え方は「き・く・か」！労働基準法は1日8時間・週40時間以内。' },
+    { id:'p4_11', part:'4', ch:'11', theme:'テーマ41', q:'労働時間を減らし育児・介護休業を充実させて、仕事と家庭・地域生活を両立させることを何という？', a:'ワーク・ライフ・バランス', hint:'フレックスタイムやテレワークも広がっている。' },
+    { id:'p4_12', part:'4', ch:'11', theme:'テーマ42', q:'日本の労働者の約4割を占める、パート・アルバイト・契約社員・派遣社員などをまとめて何という？', a:'非正規労働者', hint:'かつての終身雇用・年功序列賃金から、能力主義・成果主義へ変化。' },
+    { id:'p4_13', part:'4', ch:'12', theme:'テーマ43', q:'市場で、買おうとする「需要量」と売ろうとする「供給量」が一致したときの価格を何という？', a:'均衡価格', hint:'需要＞供給→価格上昇、需要＜供給→価格下落！' },
+    { id:'p4_14', part:'4', ch:'12', theme:'テーマ43', q:'市場で商品を供給する企業が1社だけの状態と、少数の状態をそれぞれ何という？', a:'独占 ／ 寡占', hint:'少数企業で価格や生産量を相談して決めるのは「カルテル」。' },
+    { id:'p4_15', part:'4', ch:'12', theme:'テーマ43', q:'独占やカルテルを禁止して公正な競争を促す法律と、それを監視する機関は？', a:'独占禁止法 ／ 公正取引委員会', hint:'水道など国や自治体が決める料金は「公共料金」。' },
+    { id:'p4_16', part:'4', ch:'12', theme:'テーマ44', q:'企業が株式や債券を発行して出資者から直接資金を集める方法と、銀行を通して集める方法は？', a:'直接金融 ／ 間接金融', hint:'現在の紙幣は国の信用で流通する「管理通貨制度」。' },
+    { id:'p4_17', part:'4', ch:'12', theme:'テーマ45', q:'日本の通貨全体の9割以上を占めている、銀行口座の数字の書きかえで支払いに使われる通貨は？', a:'預金通貨', hint:'紙幣・硬貨は「現金通貨」。銀行振り込みでの支払いは「為替」。' },
+    { id:'p4_18', part:'4', ch:'12', theme:'テーマ45', q:'中央銀行である「日本銀行」がもつ3つの役割（〜の銀行）は何？', a:'発券銀行・政府の銀行・銀行の銀行', hint:'紙幣を発行し、政府や一般の銀行の資金を管理する。' },
+    { id:'p4_19', part:'4', ch:'12', theme:'テーマ46', q:'物価が上がり続ける状態と、物価が下がり続ける状態をそれぞれ何という？', a:'インフレーション ／ デフレーション', hint:'物価下落＋企業利益減少の悪循環は「デフレスパイラル」。' },
+    { id:'p4_20', part:'4', ch:'12', theme:'テーマ46', q:'日本銀行が不景気のときに銀行から国債を買い、好景気のときに売る金融政策を何という？', a:'公開市場操作（オペレーション）', hint:'不景気＝買いオペ（お金増・金利低下）、好景気＝売りオペ（お金減・金利上昇）。' },
+    { id:'p4_21', part:'4', ch:'13', theme:'テーマ47', q:'納税者と実際に負担する人（担税者）が同じ税金と、異なる税金をそれぞれ何という？', a:'直接税（所得税など） ／ 間接税（消費税など）', hint:'政府の経済活動を「財政」、1年の収入と支出の計画を「予算」という。' },
+    { id:'p4_22', part:'4', ch:'13', theme:'テーマ47', q:'所得税や相続税のように、所得が多くなるほど税金の割合（税率）を高くする仕組みを何という？', a:'累進課税', hint:'逆に消費税のように低所得者ほど負担割合が重くなる傾向は「税の逆進性」。' },
+    { id:'p4_23', part:'4', ch:'13', theme:'テーマ48', q:'政府が公共投資の増減や増税・減税によって景気を安定させようとする政策を何という？', a:'財政政策', hint:'不景気＝公共投資を増やす・減税。国の借金は「国債（公債）」。' },
+    { id:'p4_24', part:'4', ch:'13', theme:'テーマ49', q:'憲法第25条②にもとづく、日本の「社会保障制度」の4つの柱は何と何と何と何？', a:'社会保険・公的扶助・社会福祉・公衆衛生', hint:'戦後イギリスで確立したスローガンは「ゆりかごから墓場まで」。' },
+    { id:'p4_25', part:'4', ch:'13', theme:'テーマ49', q:'社会保障の4本柱のうち、生活保護法にもとづき生活が困難な人に生活費などを支給する仕組みは？', a:'公的扶助', hint:'保険料を払って給付を受けるのが「社会保険」、保健所などは「公衆衛生」。' },
+    { id:'p4_26', part:'4', ch:'13', theme:'テーマ50', q:'社会保障・税・災害対策の3分野で個人情報を管理する12桁の番号と、40歳以上が加入する保険は？', a:'マイナンバー ／ 介護保険制度', hint:'75歳以上は「後期高齢者医療制度」。北欧は「高福祉高負担」、米国は「低福祉低負担」。' },
+    { id:'p4_27', part:'4', ch:'14', theme:'テーマ51', q:'高度経済成長期に発生した「四大公害病」の4つは？', a:'水俣病・新潟水俣病・イタイイタイ病・四日市ぜんそく', hint:'四日市ぜんそくだけ「大気汚染」、他の3つは「水質汚濁」。' },
+    { id:'p4_28', part:'4', ch:'14', theme:'テーマ51', q:'1993年に制定された環境保全の基本法と、3Rを徹底してごみを出さない社会を何という？', a:'環境基本法 ／ 循環型社会', hint:'2000年に循環型社会形成推進基本法が制定された。' },
+    { id:'p4_29', part:'4', ch:'14', theme:'テーマ52', q:'1ドル＝100円が「1ドル＝90円」になることを何といい、輸出・輸入のどちらに有利になる？', a:'円高 ／ 輸入に有利（輸出に不利）', hint:'逆に1ドル＝110円になるのは「円安」（輸出に有利・輸入に不利）。' },
+    { id:'p4_30', part:'4', ch:'14', theme:'テーマ52', q:'資源を輸入して工業製品を輸出する貿易と、工場の海外移転で国内の産業が弱まる現象は？', a:'加工貿易 ／ 産業の空洞化', hint:'環境・社会・企業統治に配慮する投資は「ESG投資」。' },
+    { id:'p4_31', part:'4', ch:'14', theme:'テーマ53', q:'一定期間に特定の国や地域の中で生産された財やサービスの合計を表す指標（略称も）は？', a:'国内総生産（GDP）', hint:'国の内外を問わず国民が得た所得の合計は「国民総所得（GNI）」。' },
+    { id:'p4_32', part:'4', ch:'14', theme:'テーマ53', q:'地域の自然や文化など固有の資源を活かしたまちづくりと、都市の中心に施設を集める計画は？', a:'内発的発展 ／ コンパクトシティ', hint:'CO2排出実質ゼロを目指す動きは「脱炭素化（カーボンニュートラル）」。' },
+
+    // 第5部（26問・新規！）
+    { id:'p5_1', part:'5', ch:'15', theme:'テーマ54', q:'国家が成り立つために必要な「3つの要素」と、「領域」を構成する3つは何？', a:'国家の3要素：国民・領域・主権\n領域の3つ：領土・領海・領空', hint:'他国から政治に干渉されない＝内政不干渉の原則。' },
+    { id:'p5_2', part:'5', ch:'15', theme:'テーマ54', q:'領海は海岸から何海里まで？また、水産・鉱物資源の優先権がある200海里までの水域を何という？', a:'領海：12海里 ／ 排他的経済水域（EEZ）', hint:'排他的経済水域には主権は及ばない。外側は「公海」（公海自由の原則）。' },
+    { id:'p5_3', part:'5', ch:'15', theme:'テーマ54', q:'国家間の争いを国際法にもとづいて解決する国連機関は？', a:'国際司法裁判所', hint:'裁判をおこなうには争っている当事国の同意が必要。' },
+    { id:'p5_4', part:'5', ch:'15', theme:'テーマ55', q:'国際連合（国連）が設立された年、本部のある都市、そして最も強い権限をもつ理事会は？', a:'1945年 ／ ニューヨーク ／ 安全保障理事会（安保理）', hint:'総会は1国1票で決議に従う義務はないが、安保理の決定には従う義務がある。' },
+    { id:'p5_5', part:'5', ch:'15', theme:'テーマ55', q:'国連安全保障理事会の「常任理事国」5か国と、1国でも反対すると否決できる権利は？', a:'アメリカ・中国・イギリス・フランス・ロシア連邦\n拒否権', hint:'覚え方は「あちゅいフロ」！非常任理事国は10か国（任期2年）。' },
+    { id:'p5_6', part:'5', ch:'15', theme:'テーマ55', q:'国連が紛争後の停戦監視や選挙監視のために派遣する活動（略称も）は？', a:'平和維持活動（PKO）', hint:'日本も国際平和協力法にもとづき参加している。' },
+    { id:'p5_7', part:'5', ch:'15', theme:'テーマ56', q:'国際金融の安定をはかる機関、途上国の発展を支援する機関、1995年設立の自由貿易推進機関の略称は？', a:'IMF ／ 世界銀行 ／ WTO（世界貿易機関）', hint:'WTOの前身は「GATT（ガット）」。' },
+    { id:'p5_8', part:'5', ch:'15', theme:'テーマ56', q:'1993年発足のヨーロッパ統合組織と、1967年発足の東南アジア10か国の組織の略称は？', a:'EU（ヨーロッパ連合） ／ ASEAN（東南アジア諸国連合）', hint:'日本も参加するアジア太平洋21か国地域の会議は「APEC」。' },
+    { id:'p5_9', part:'5', ch:'15', theme:'テーマ57', q:'北の先進国と南の発展途上国の経済格差の問題と、発展途上国の間での経済格差の問題をそれぞれ何という？', a:'南北問題 ／ 南南問題', hint:'途上国で限られた作物や資源の輸出に頼る経済を「モノカルチャー経済」という。' },
+    { id:'p5_10', part:'5', ch:'15', theme:'テーマ57', q:'2000年代から急成長するブラジル・ロシア・インド・中国・南アフリカの5か国を頭文字で何という？', a:'BRICS（ブリックス）', hint:'2024年から参加国が増加。韓国・台湾・香港・シンガポールは「NIES」。' },
+    { id:'p5_11', part:'5', ch:'16', theme:'テーマ58', q:'1997年に先進国に温室効果ガス削減を義務づけた議定書と、2015年に途上国含む全参加国で合意した協定は？', a:'京都議定書 ／ パリ協定', hint:'排出量と吸収量を同じにして実質ゼロにする＝「カーボンニュートラル」。' },
+    { id:'p5_12', part:'5', ch:'16', theme:'テーマ59', q:'木くずを燃やしたり家畜のふん尿からメタンガスを得たりする、生物由来の再生可能エネルギーは？', a:'バイオマス', hint:'世界のエネルギー消費の8割以上は石油・石炭・天然ガスの「化石燃料」。' },
+    { id:'p5_13', part:'5', ch:'16', theme:'テーマ60', q:'途上国の製品を労働に見合う公正な価格で購入する仕組みと、貧しい人の起業へ少額融資する仕組みは？', a:'フェアトレード（公正貿易） ／ マイクロクレジット（少額融資）', hint:'援助だけでなく自立をうながす取り組み！' },
+    { id:'p5_14', part:'5', ch:'16', theme:'テーマ61', q:'紛争や迫害で住んでいた土地を離れて他国へ逃れた人々を何といい、それを支援する国連機関の略称は？', a:'難民 ／ UNHCR（国連難民高等弁務官事務所）', hint:'現代の「新しい戦争」には地域紛争・テロリズム・サイバー攻撃がある。' },
+    { id:'p5_15', part:'5', ch:'17', theme:'テーマ62', q:'世界の貴重な自然や文化財を保護するためにUNESCOの提案で結ばれた条約は？', a:'世界遺産条約', hint:'文化の画一化が進む中、「文化の多様性」を守ることが大切。' },
+    { id:'p5_16', part:'5', ch:'17', theme:'テーマ63', q:'先進国が発展途上国に対しておこなう、資金や人材育成・技術の公的な援助（略称も）は？', a:'政府開発援助（ODA）', hint:'日本は1956年に国連加盟。国連中心主義・非核の主張が外交の柱。' },
+    { id:'p5_17', part:'5', ch:'17', theme:'テーマ63', q:'日本の固有の領土のうち、ロシアが不法占拠している4島、韓国が不法占拠している島、中国が領有権を主張する諸島は？', a:'北方領土（択捉・国後・色丹・歯舞）\n竹島（島根県） ／ 尖閣諸島（沖縄県）', hint:'択捉島は日本最北端、与那国島は最西端、沖ノ鳥島は最南端、南鳥島は最東端！' },
+    { id:'p5_18', part:'5', ch:'17', theme:'テーマ64', q:'関税などの貿易制限をなくす協定と、貿易に加え投資や人の移動など幅広く連携する協定の略称は？', a:'FTA（自由貿易協定） ／ EPA（経済連携協定）', hint:'G20・WTO・OECD・APECなどの場でも交渉を進めている。' },
+    { id:'p5_19', part:'5', ch:'17', theme:'テーマ65', q:'米英仏露中の5か国以外の核兵器保有を禁止する条約と、2017年に核兵器そのものを禁止した条約は？', a:'核拡散防止条約（NPT） ／ 核兵器禁止条約', hint:'軍備を縮小することを「軍縮」という。1997年には対人地雷全面禁止条約。' },
+    { id:'p5_20', part:'5', ch:'17', theme:'テーマ65', q:'「戦争のない状態」を何といい、「貧困や経済格差・差別も解消された状態」を何という？', a:'消極的平和 ／ 積極的平和', hint:'一人ひとりの生命や人権に着目する考え方は「人間の安全保障」。' }
+  ];
+
+  // ==================== 4. 4択クイズデータ（全80問） ====================
+  const quizData = [
+    // 第1部（12問）
+    { part:'1', ch:'1', q:'不得意な分野は得意な国に任せ、各国が得意な分野の生産に力を入れる仕組みを何といいますか？', options:['国際分業','国際競争','国際協力','食の国際化'], ans:0, exp:'得意な分野を分担するのが「国際分業」、企業が安く良い商品で競うのが「国際競争」です。' },
+    { part:'1', ch:'1', q:'ネット上のウソ情報にだまされないよう、情報を正しく活用する知識や技術を何といいますか？', options:['情報モラル','情報リテラシー','IoT','ICT'], ans:1, exp:'知識・技術＝「情報リテラシー」、悪口を流さないなどの態度＝「情報モラル」です。' },
+    { part:'1', ch:'1', q:'総人口に占める65歳以上の割合が「21%」を超えた社会を何といいますか？', options:['高齢化社会','高齢社会','超高齢社会','単独社会'], ans:2, exp:'7%超＝高齢化社会、14%超＝高齢社会、21%超＝超高齢社会（日本は2007年から）です。' },
+    { part:'1', ch:'1', q:'「現在の世代の幸福と将来の世代の幸福とが両立できる社会」を何といいますか？', options:['持続可能な社会','高度情報社会','多文化社会','高齢社会'], ans:0, exp:'実現するには一人ひとりの「社会参画」が必要です。' },
+    { part:'1', ch:'2', q:'文化の3領域（科学・宗教・芸術）のうち「心に安らぎを与える」役割をもつのはどれですか？', options:['科学','宗教','芸術','伝統'], ans:1, exp:'科学＝生活向上、宗教＝心に安らぎ、芸術＝心を豊かにする役割があります。' },
+    { part:'1', ch:'2', q:'1950年に「文化財保護法」が制定されるきっかけとなった出来事は何ですか？', options:['東日本大震災','法隆寺金堂壁画の焼損','東京オリンピック','明治維新'], ans:1, exp:'法隆寺金堂壁画の焼損をきっかけに文化財の保存と活用が定められました。' },
+    { part:'1', ch:'2', q:'3Rのうち「まだ使えるものを再び使用する」ことを何といいますか？', options:['リデュース','リユース','リサイクル','リコール'], ans:1, exp:'減らす＝リデュース、再び使う＝リユース、再生利用＝リサイクルです。' },
+    { part:'1', ch:'2', q:'異なる国籍・民族・宗教の人たちの文化を認め合いながら生活することを何といいますか？', options:['多文化共生','国際分業','社会参画','過疎化'], ans:0, exp:'実現には文化に優劣をつけない「異文化理解」が必要です。' },
+    { part:'1', ch:'3', q:'10個のアメを3人で分けるとき「余った1個を放置せずだれかがもらって無駄をなくす」のはどの考え方ですか？', options:['効率','手続きの公正さ','機会の公正さ','全会一致'], ans:0, exp:'限られた資源の無駄を省き全体の満足を増やすのが「効率」です。' },
+    { part:'1', ch:'3', q:'話し合いに「全員が対等な立場で参加できるようにする」のは何にあたりますか？', options:['効率','手続きの公正さ','機会や結果の公正さ','多数決'], ans:1, exp:'決定する過程にみんなが対等に参加するのが「手続きの公正さ」です。' },
+    { part:'1', ch:'3', q:'採決方法のうち「多数決」を使うときに特に大切にしなければならないことは？', options:['1秒でも早く決めること','少数意見を十分に聞いて尊重すること','代表者だけで決めること','二度と見直さないこと'], ans:1, exp:'多数決は少数意見が反映されにくい短所があるため「少数意見の尊重」が不可欠です。' },
+    { part:'1', ch:'3', q:'決まりを見直す「5つの評価項目」に含まれないものはどれですか？', options:['目的と手段の確認','内容の明確さの確認','効率の確認','歴史の長さの確認'], ans:3, exp:'昔からある決まりでも状況が変われば見直すことが大切です。' },
+
+    // 第2部（15問）
+    { part:'2', ch:'4', q:'1919年に制定され、世界で初めて「社会権」を取り入れた憲法はどれですか？', options:['アメリカ合衆国憲法','大日本帝国憲法','ドイツのワイマール憲法','フランス人権宣言'], ans:2, exp:'ドイツのワイマール憲法が「人間に値する生存」など社会権を世界で初めて規定しました。' },
+    { part:'2', ch:'4', q:'「法のピラミッド」で効力が強い順に並んでいるものはどれですか？', options:['憲法＞法律＞命令・規則＞条例','法律＞憲法＞命令・規則＞条例','憲法＞条例＞法律＞命令・規則','法律＞条例＞憲法＞命令・規則'], ans:0, exp:'憲法は国の最高法規で、これに反する法律・命令・条例は無効です。' },
+    { part:'2', ch:'4', q:'日本国憲法の「公布日」と「施行日」の組み合わせとして正しいのはどれですか？', options:['公布：1945年8月15日／施行：1946年11月3日','公布：1946年11月3日／施行：1947年5月3日','公布：1947年5月3日／施行：1948年11月3日','公布：1951年9月8日／施行：1952年4月28日'], ans:1, exp:'1946年11月3日（文化の日）公布、翌1947年5月3日（憲法記念日）施行です。' },
+    { part:'2', ch:'4', q:'憲法改正の手続きとして正しいものはどれですか？', options:['衆参の出席議員の過半数で改正','衆参の各総議員の3分の2以上で発議し、国民投票で有効投票の過半数の賛成','内閣の決定で発議し、国民投票で3分の2以上の賛成','衆参の出席議員の3分の2以上で改正'], ans:1, exp:'「総議員の3分の2以上」で発議＋国民投票で「有効投票の過半数」が必要です。' },
+    { part:'2', ch:'4', q:'天皇の国事行為について、誤っているものはどれですか？', options:['内閣の助言と承認が必要である','国会の指名にもとづき内閣総理大臣を任命する','内閣の指名にもとづき最高裁判所長官を任命する','天皇自身の判断で新しい法律を制定できる'], ans:3, exp:'法律を「制定」するのは国会です。天皇は法律を「公布」するだけです。' },
+    { part:'2', ch:'4', q:'在日アメリカ軍基地の面積の約70%が集中している都道府県はどこですか？', options:['東京都','神奈川県','青森県','沖縄県'], ans:3, exp:'1951年の日米安全保障条約にもとづく米軍施設の約70%が沖縄県に集中しています。' },
+    { part:'2', ch:'5', q:'「子ども（児童）の権利条約」が定める4つの権利の組み合わせはどれですか？', options:['生きる・育つ・守られる・参加する','生きる・働く・投票する・納税する','遊ぶ・学ぶ・買う・売る','団結・交渉・行動・請願'], ans:0, exp:'1989年国連採択、1994年日本批准。2022年には「こども基本法」も制定されました。' },
+    { part:'2', ch:'5', q:'年齢や言語、障がいの有無にかかわらず、だれもが最初から使いやすい工夫（シャンプーの突起など）を何といいますか？', options:['バリアフリー','ユニバーサルデザイン','インクルージョン','アセスメント'], ans:1, exp:'障壁を取り除くのがバリアフリー、最初から誰でも使いやすい設計がユニバーサルデザインです。' },
+    { part:'2', ch:'5', q:'自由権のうち「精神の自由」に当てはまるものはどれですか？', options:['職業選択の自由','財産権の保障','信教の自由','拷問の禁止'], ans:2, exp:'精神の自由＝思想・良心、信教、集会・結社・表現、学問の自由です。' },
+    { part:'2', ch:'5', q:'労働基本権（労働三権）のうち「労働組合が賃金などについて会社側と話し合う権利」はどれですか？', options:['団結権','団体交渉権','団体行動権（争議権）','勤労の権利'], ans:1, exp:'組合をつくる＝団結権、会社と交渉＝団体交渉権、ストライキ＝団体行動権です。' },
+    { part:'2', ch:'5', q:'「裁判の結果無罪となった場合に国につぐないを求める権利」は何ですか？', options:['国家賠償請求権','刑事補償請求権','請願権','国民審査権'], ans:1, exp:'無罪のつぐない＝刑事補償請求権(40条)、公務員の違法行為のつぐない＝国家賠償請求権(17条)です。' },
+    { part:'2', ch:'5', q:'日本国憲法が定める「国民の三大義務」に含まれないものはどれですか？', options:['普通教育を受けさせる義務','勤労の義務','納税の義務','選挙で投票する義務'], ans:3, exp:'選挙は国民の大切な「権利（参政権）」であり、義務ではありません。' },
+    { part:'2', ch:'6', q:'「新しい人権」が主張されるときの主な根拠となる憲法の条文と権利はどれですか？', options:['第9条の平和主義','第13条の幸福追求権','第25条の生存権','第28条の労働基本権'], ans:1, exp:'新しい人権は憲法に直接の条文はありませんが、第13条の幸福追求権を根拠に認められています。' },
+    { part:'2', ch:'6', q:'医療で患者の自己決定権を尊重するために求められる「十分な説明にもとづく同意」はどれですか？', options:['環境アセスメント','インフォームド・コンセント','オンブズパーソン','マニフェスト'], ans:1, exp:'十分な説明を受けて患者自身が治療法を決めるのがインフォームド・コンセントです。' },
+    { part:'2', ch:'6', q:'主な人権条約のうち、日本がまだ批准していない「未批准」の条約はどれですか？', options:['女子差別撤廃条約','子どもの権利条約','死刑廃止条約','障害者権利条約'], ans:2, exp:'日本には死刑制度があるため「死刑廃止条約」は未批准となっています。' },
+
+    // 第3部（18問）
+    { part:'3', ch:'7', q:'日本の選挙の4原則に含まれないものはどれですか？', options:['普通選挙','平等選挙','間接選挙','秘密選挙'], ans:2, exp:'4原則は「普通・平等・直接・秘密」選挙です。' },
+    { part:'3', ch:'7', q:'当選に結びつかなかった票のことを何といい、一般にどの選挙制度で多くなりやすいですか？', options:['死票 ／ 小選挙区制','白票 ／ 比例代表制','死票 ／ 比例代表制','無効票 ／ 大選挙区制'], ans:0, exp:'1選挙区から1人しか当選しない小選挙区制では「死票」が多くなりやすいです。' },
+    { part:'3', ch:'7', q:'被選挙権（立候補できる年齢）が「満30歳以上」である組み合わせはどれですか？', options:['衆議院議員と参議院議員','参議院議員と都道府県知事','衆議院議員と市町村長','都道府県知事と都道府県議会議員'], ans:1, exp:'「参(サン)議院と知事は30歳」、あとは25歳以上です！' },
+    { part:'3', ch:'7', q:'複数の政党が協力して内閣を組織する政権を何といいますか？', options:['単独政権','連立政権','二大政党制','議会制民主主義'], ans:1, exp:'1党だけで過半数に達しないときなどに複数政党で「連立政権」をつくります。' },
+    { part:'3', ch:'8', q:'衆議院と参議院の「任期」の組み合わせとして正しいものはどれですか？', options:['衆議院4年（解散あり）／ 参議院6年（3年ごとに半数改選）','衆議院6年（解散あり）／ 参議院4年（解散なし）','衆議院4年（解散なし）／ 参議院6年（解散あり）','衆議院3年（解散あり）／ 参議院6年（2年ごとに半数改選）'], ans:0, exp:'衆議院は任期4年（解散あり・定数465）、参議院は任期6年（解散なし・3年ごとに半数改選・定数248）です。' },
+    { part:'3', ch:'8', q:'「衆議院の優越」について、衆議院で可決し参議院で否決された法律案を成立させる条件はどれですか？', options:['衆議院の出席議員の過半数で再可決','衆議院の出席議員の3分の2以上で再可決','衆議院の総議員の3分の2以上で再可決','30日待てば自動的に法律になる'], ans:1, exp:'法律案の再可決は「出席議員の3分の2以上」です！' },
+    { part:'3', ch:'8', q:'衆議院解散後の総選挙の日から「30日以内」に開かれ、内閣総理大臣を選び直す国会は何ですか？', options:['常会（通常国会）','臨時会（臨時国会）','特別会（特別国会）','参議院の緊急集会'], ans:2, exp:'毎年1月＝常会（150日間）、議員1/4以上の要求等＝臨時会、総選挙後30日以内＝特別会です。' },
+    { part:'3', ch:'8', q:'日本の「議院内閣制」について、正しい説明はどれですか？', options:['国民が直接選挙で内閣総理大臣を選ぶ','国務大臣の過半数は国会議員の中から選ばなければならない','衆議院と参議院の両方が内閣不信任決議を出せる','内閣は衆議院を解散することができない'], ans:1, exp:'国務大臣の過半数は国会議員（全員文民）で、不信任決議は衆議院のみが出せます。' },
+    { part:'3', ch:'8', q:'衆議院で「内閣不信任決議案」が可決された場合、内閣は10日以内にどうしなければなりませんか？', options:['参議院を解散する','衆議院を解散するか、内閣総辞職をする','裁判所に控訴する','国民投票をおこなう'], ans:1, exp:'10日以内に衆議院を解散するか、総辞職をしなければなりません。' },
+    { part:'3', ch:'8', q:'これまで必要だった許可や認可をなくし、自由に経済活動できるようにすることを何といいますか？', options:['規制緩和','中央集権','地方分権','違憲審査'], ans:0, exp:'むだのない行政を目指す行政改革のひとつが「規制緩和」です。' },
+    { part:'3', ch:'8', q:'三審制において、第一審→第二審、第二審→第三審を求めることをそれぞれ何といいますか？', options:['第一審→上告 ／ 第二審→控訴','第一審→控訴 ／ 第二審→上告','第一審→起訴 ／ 第二審→上告','第一審→抗告 ／ 第二審→起訴'], ans:1, exp:'第一審→「控訴」→第二審→「上告」→第三審（最高裁判所）です！' },
+    { part:'3', ch:'8', q:'刑事裁判で、被疑者を裁判所に訴える（起訴する）のはだれですか？', options:['裁判官','警察官','検察官','弁護人'], ans:2, exp:'起訴するのは検察官で、起訴されると被疑者は「被告人」になります。' },
+    { part:'3', ch:'8', q:'「裁判員制度」についての説明として、正しいものはどれですか？', options:['民事裁判と刑事裁判のすべてに参加する','満20歳以上の国民から選ばれる','重大な刑事事件の地方裁判所の第一審に参加する','有罪か無罪かだけを決め、刑罰は決めない'], ans:2, exp:'満18歳以上の国民が、重大な刑事事件の「地方裁判所の第一審」に参加し、有罪・無罪と刑罰を決めます！' },
+    { part:'3', ch:'8', q:'違憲審査の最終決定権をもち「憲法の番人」と呼ばれる裁判所はどれですか？', options:['簡易裁判所','地方裁判所','高等裁判所','最高裁判所'], ans:3, exp:'最高裁判所が違憲審査制の最終決定権をもっています。' },
+    { part:'3', ch:'9', q:'地方自治で、住民が「首長」と「地方議会議員」を別々に直接選挙で選ぶ仕組みを何といいますか？', options:['議院内閣制','二院制','二元代表制','比例代表制'], ans:2, exp:'住民が首長と議会議員の2つの代表を選ぶ「二元代表制」が地方自治の特徴です。' },
+    { part:'3', ch:'9', q:'住民の直接請求権のうち、「議会の解散」や「首長・議員の解職（リコール）」に必要な署名数は？', options:['有権者の50分の1以上','有権者の10分の1以上','有権者の3分の1以上','有権者の過半数'], ans:2, exp:'条例・監査＝1/50以上、解散・リコール＝1/3以上です！' },
+    { part:'3', ch:'9', q:'地方財政の依存財源のうち、「地域間の財政格差をおさえるため国が配分し、使い道が自由なお金」は？', options:['地方税','地方交付税交付金','国庫支出金','地方債'], ans:1, exp:'使い道自由＝「地方交付税交付金」、使い道特定＝「国庫支出金」、借金＝「地方債」です！' },
+    { part:'3', ch:'9', q:'行政に対する住民の苦情を受け付け、公正に調査・監視する仕組み（1990年川崎市が初導入）は？', options:['オンブズパーソン制度','裁判員制度','インフォームド・コンセント','期日前投票制度'], ans:0, exp:'地方公共団体から独立した立場で苦情を調査するのがオンブズパーソン制度です。' },
+
+    // 第4部（20問）
+    { part:'4', ch:'10', q:'訪問販売や電話勧誘などで商品を購入した場合、購入後8日以内であれば無条件で契約を取り消せる制度はどれですか？', options:['PL法','クーリング・オフ制度','セーフティネット','インフォームド・コンセント'], ans:1, exp:'頭を冷やす（クーリング・オフ）期間として、8日以内なら無条件で解約できます。' },
+    { part:'4', ch:'10', q:'欠陥商品で消費者が被害を受けたときの企業の賠償責任を定めた法律はどれですか？', options:['製造物責任法（PL法）','消費者契約法','独占禁止法','労働基準法'], ans:0, exp:'製品の欠陥による被害で企業に損害賠償責任を認めるのが「製造物責任法（PL法）」です。' },
+    { part:'4', ch:'10', q:'大規模小売業者が生産者から直接仕入れたり、フランチャイズ店が一括仕入れをしたりして費用をおさえる動きを何といいますか？', options:['流通の合理化','産業の空洞化','加工貿易','規制緩和'], ans:0, exp:'仲介を減らし人手やコストを省くことで商品を安く提供する工夫が「流通の合理化」です。' },
+    { part:'4', ch:'11', q:'株式会社についての説明として、誤っているものはどれですか？', options:['株式を発行して広く資金を集めることができる','株主は利潤の一部を配当として受け取れる','株式会社が倒産した場合、株主は出資額を超える借金もすべて背負わなければならない','株主総会に出席して経営方針などを議決できる'], ans:2, exp:'株式会社が倒産しても、株主は出資した金額以上の責任は負いません（有限責任制）。' },
+    { part:'4', ch:'11', q:'労働者の権利を守る「労働三法」の正しい組み合わせはどれですか？', options:['労働基準法・労働組合法・労働関係調整法','労働基準法・男女雇用機会均等法・生活保護法','団結権・団体交渉権・団体行動権','労働組合法・独占禁止法・消費者基本法'], ans:0, exp:'労働三法は「き・く・か」（労働基準法・労働組合法・労働関係調整法）！' },
+    { part:'4', ch:'11', q:'「労働基準法」で定められている労働時間の上限の原則として、正しいものはどれですか？', options:['1日6時間、週30時間以内','1日8時間、週40時間以内','1日10時間、週50時間以内','1日12時間、週60時間以内'], ans:1, exp:'労働基準法では「1日8時間・週40時間以内」「少なくとも週1日の休日」「男女同一賃金」などが定められています。' },
+    { part:'4', ch:'11', q:'現在の日本の労働者の約4割を占める、パート・アルバイト・契約社員・派遣社員などを何といいますか？', options:['正規労働者','非正規労働者','公企業労働者','個人事業主'], ans:1, exp:'賃金が低く不安定になりやすいため、セーフティネット整備が課題です。' },
+    { part:'4', ch:'12', q:'市場経済において「需要量（買いたい量）＞ 供給量（売りたい量）」のとき、商品の価格はどうなりますか？', options:['価格は上昇する','価格は下落する','価格は変わらない','必ず公共料金になる'], ans:0, exp:'品不足の状態（ほしい人が多い）なので価格は上昇し、「均衡価格」に近づきます。' },
+    { part:'4', ch:'12', q:'少数の企業が集まって価格や生産量を相談して決めることを何といい、それを監視する機関はどこですか？', options:['カルテル ／ 公正取引委員会','インフレ ／ 日本銀行','独占 ／ 消費者庁','寡占 ／ 会計検査院'], ans:0, exp:'カルテルは独占禁止法で禁止されており、公正取引委員会が監視しています。' },
+    { part:'4', ch:'12', q:'企業が株式や債券を発行して、銀行を通さずに出資者から直接資金を集める方法を何といいますか？', options:['間接金融','直接金融','公開市場操作','預金通貨'], ans:1, exp:'株式・債券で直接集めるのが「直接金融」、銀行を通すのが「間接金融」です。' },
+    { part:'4', ch:'12', q:'中央銀行である「日本銀行」の3つの役割に含まれないものはどれですか？', options:['発券銀行','政府の銀行','銀行の銀行','個人の貯金を預かる銀行'], ans:3, exp:'日本銀行に口座をもてるのは政府と一部の金融機関だけです。' },
+    { part:'4', ch:'12', q:'不景気で物価が下がり続け、企業の利益も減って給料が下がり、さらに商品が売れなくなる悪循環を何といいますか？', options:['インフレーション','デフレスパイラル','バブル経済','税の逆進性'], ans:1, exp:'物価の下落と企業利益の減少が連続して起こる状況が「デフレスパイラル」です。' },
+    { part:'4', ch:'12', q:'景気が悪い（不景気）ときに日本銀行がおこなう金融政策（公開市場操作）として、正しいものはどれですか？', options:['銀行から国債を買い上げ、市場に出回るお金を増やして金利を下げる','銀行に国債を売り、市場に出回るお金を減らして金利を上げる','消費税を増税して消費をおさえる','公共投資を減らして企業の仕事を減らす'], ans:0, exp:'不景気＝国債を「買う」（買いオペ）→市場のお金が増えて金利低下→景気回復へ！' },
+    { part:'4', ch:'13', q:'「直接税」であり、所得が高くなるほど税率が高くなる「累進課税」がとられている税金はどれですか？', options:['消費税','酒税','所得税','たばこ税'], ans:2, exp:'所得税や相続税は「直接税」で「累進課税」です。消費税や酒税は「間接税」です。' },
+    { part:'4', ch:'13', q:'不景気のときに「政府」がおこなう財政政策として、正しい組み合わせはどれですか？', options:['公共投資を増やす ＋ 減税する','公共投資を減らす ＋ 増税する','国債を売る ＋ 金利を上げる','公共投資を減らす ＋ 減税する'], ans:0, exp:'不景気には政府が「公共投資を増やす」「減税する」ことで仕事や消費を増やします！' },
+    { part:'4', ch:'13', q:'日本の社会保障制度の「4つの柱」のうち、生活保護法にもとづき生活が困難な人の最低限度の生活を保障する仕組みはどれですか？', options:['社会保険','公的扶助','社会福祉','公衆衛生'], ans:1, exp:'社会保険＝医療・年金等、公的扶助＝生活保護、社会福祉＝高齢者・障がい者・子ども支援、公衆衛生＝保健所・感染症予防です。' },
+    { part:'4', ch:'13', q:'スウェーデンなどの北欧諸国のように「社会保障が手厚いかわりに税金などの国民負担も大きい」考え方を何といいますか？', options:['低福祉低負担','高福祉高負担','小さな政府','自由放任'], ans:1, exp:'北欧は「高福祉高負担」、アメリカなどは「低福祉低負担」を採用しています。' },
+    { part:'4', ch:'14', q:'日本の「四大公害病」のうち、原因が「大気汚染」であったものはどれですか？', options:['水俣病','新潟水俣病','イタイイタイ病','四日市ぜんそく'], ans:3, exp:'三重県の「四日市ぜんそく」が大気汚染、他の3つは水質汚濁です。' },
+    { part:'4', ch:'14', q:'為替相場が「1ドル＝100円」から「1ドル＝90円」に変化したとき、日本の輸出・輸入企業にどう影響しますか？', options:['円高になり、輸入企業に有利・輸出企業に不利','円高になり、輸出企業に有利・輸入企業に不利','円安になり、輸入企業に有利・輸出企業に不利','円安になり、輸出企業に有利・輸入企業に不利'], ans:0, exp:'1ドルが90円で買える＝「円高」！輸入に有利、輸出企業は円換算の収入が減り不利になります。' },
+    { part:'4', ch:'14', q:'都市の中心市街地に住宅地・病院・図書館などを集め、脱炭素化にもつなげる都市計画を何といいますか？', options:['外来型開発','コンパクトシティ','産業の空洞化','バブル経済'], ans:1, exp:'中心部に社会資本を効率よく集めるのが「コンパクトシティ」です。' },
+
+    // 第5部（15問・新規！）
+    { part:'5', ch:'15', q:'国家の領域について、「領海」と「排他的経済水域（EEZ）」はそれぞれ海岸から何海里までですか？', options:['領海：12海里 ／ 排他的経済水域：200海里','領海：200海里 ／ 排他的経済水域：12海里','領海：24海里 ／ 排他的経済水域：100海里','領海：10海里 ／ 排他的経済水域：150海里'], ans:0, exp:'領海は12海里（主権が及ぶ）、排他的経済水域は200海里（主権はないが水産・鉱物資源の優先権あり）です！' },
+    { part:'5', ch:'15', q:'国際連合（国連）の安全保障理事会で「拒否権」をもつ常任理事国5か国に含まれない国はどれですか？', options:['アメリカ','フランス','中国','日本'], ans:3, exp:'常任理事国は第二次世界大戦の戦勝国である「アメリカ・中国・イギリス・フランス・ロシア連邦」（あちゅいフロ）の5か国です。' },
+    { part:'5', ch:'15', q:'国連の「総会」と「安全保障理事会（安保理）」の違いとして、正しいものはどれですか？', options:['総会は常任理事国だけが参加し、安保理は全加盟国が参加する','総会の決議に従う義務はないが、安保理の決定には加盟国は従う義務がある','総会では拒否権が使えるが、安保理では使えない','安保理は1国1票で多数決のみで決める'], ans:1, exp:'総会は全加盟国が1国1票で参加（法的拘束力なし）、安保理は強い権限をもち決定に従う義務があります。' },
+    { part:'5', ch:'15', q:'1995年にGATTを引き継いで設立され、貿易の自由化を進めている国際機関はどれですか？', options:['WHO','UNESCO','WTO（世界貿易機関）','UNHCR'], ans:2, exp:'自由貿易を推進するのがWTO、国際金融の安定はIMF、途上国支援は世界銀行です。' },
+    { part:'5', ch:'15', q:'ヨーロッパの地域統合である「EU（ヨーロッパ連合）」から、2020年に離脱した国はどこですか？', options:['フランス','ドイツ','ギリシャ','イギリス'], ans:3, exp:'EUは1993年に発足し、2020年に47年間加盟していたイギリスが離脱して現在27か国となっています。' },
+    { part:'5', ch:'15', q:'2000年代から急成長する新興国「BRICS」の頭文字に含まれる5か国として正しい組み合わせはどれですか？', options:['ブラジル・ロシア・インド・中国・南アフリカ','ベルギー・ロシア・イタリア・カナダ・スペイン','ブラジル・ルーマニア・インドネシア・中国・シンガポール','イギリス・ロシア・インド・カナダ・韓国'], ans:0, exp:'Brazil, Russia, India, China, South Africa の頭文字でBRICS（2024年から参加国増）です。' },
+    { part:'5', ch:'15', q:'発展途上国の中でも、急成長する新興国と経済発展から取り残された途上国との間に生じている経済格差を何といいますか？', options:['南北問題','南南問題','東西問題','環境問題'], ans:1, exp:'北の先進国と南の途上国の格差＝「南北問題」、途上国どうしの格差＝「南南問題」です！' },
+    { part:'5', ch:'16', q:'2015年に採択された「パリ協定」が、1997年の「京都議定書」と比べて画期的とされる理由は何ですか？', options:['先進国だけに温室効果ガス削減を義務づけたから','途上国を含んだすべての参加国に削減努力を求める枠組みになったから','化石燃料の使用を1年で完全禁止したから','アメリカと中国だけが参加したから'], ans:1, exp:'京都議定書は先進国のみに削減義務がありましたが、パリ協定は途上国を含む全参加国が対象となりました！' },
+    { part:'5', ch:'16', q:'再生可能エネルギーのうち、木くずを燃やしたり家畜のふん尿からメタンガスを発生させたりする生物由来の発電を何といいますか？', options:['地熱発電','メタンハイドレート','バイオマス発電','シェールガス'], ans:2, exp:'太陽光・風力・地熱・バイオマスなどの再生可能エネルギーの開発が進められています。' },
+    { part:'5', ch:'16', q:'途上国の人びとが生産した農作物や製品を、労働に見合う公正な価格で継続的に購入して自立を支える取り組みはどれですか？', options:['モノカルチャー経済','フェアトレード（公正貿易）','加工貿易','マイクロクレジット'], ans:1, exp:'公正な価格での取引＝「フェアトレード」、貧しい人の起業へ少額のお金を貸す＝「マイクロクレジット」です。' },
+    { part:'5', ch:'16', q:'紛争や迫害などにより住んでいた土地を離れて他国へ逃れた「難民」を支援する国連機関はどれですか？', options:['UNHCR（国連難民高等弁務官事務所）','UNICEF（国連児童基金）','WHO（世界保健機関）','IMF（国際通貨基金）'], ans:0, exp:'UNHCRは各国の難民受け入れや生活改善・帰還支援をおこなっています。' },
+    { part:'5', ch:'17', q:'日本が途上国に対して、お金だけでなく人材育成や技術などの援助をおこなう国際貢献の仕組みを何といいますか？', options:['PKO','ODA（政府開発援助）','FTA','GDP'], ans:1, exp:'政府開発援助（ODA）を通じて途上国の発展に貢献しています。' },
+    { part:'5', ch:'17', q:'日本の固有の領土と、その領土をめぐる相手国の組み合わせとして、正しいものはどれですか？', options:['北方領土：韓国 ／ 竹島：ロシア ／ 尖閣諸島：中国','北方領土：ロシア ／ 竹島：韓国 ／ 尖閣諸島：中国','北方領土：中国 ／ 竹島：韓国 ／ 尖閣諸島：ロシア','北方領土：ロシア ／ 竹島：中国 ／ 尖閣諸島：韓国'], ans:1, exp:'北方領土（択捉・国後・色丹・歯舞）＝ロシア、竹島（島根県）＝韓国、尖閣諸島（沖縄県）＝中国です！' },
+    { part:'5', ch:'17', q:'核保有国5か国（米・英・仏・露・中）以外の国が核兵器を持つことを禁止した条約はどれですか？', options:['核拡散防止条約（NPT）','対人地雷全面禁止条約','世界遺産条約','難民条約'], ans:0, exp:'核の広がりを防ぐのが核拡散防止条約（NPT）。さらに2017年には核兵器そのものを禁止する「核兵器禁止条約」が採択されました。' },
+    { part:'5', ch:'17', q:'単に「戦争のない状態（消極的平和）」だけでなく、貧困や経済格差・差別なども解消された状態を何といいますか？', options:['積極的平和','地域主義','内政不干渉','文化の画一化'], ans:0, exp:'「消極的平和」と「積極的平和」の両方を実現し、持続可能な地球社会を築くことが求められています。' }
+  ];
+
+  // ==================== 状態管理 ====================
+  let currentPart = 'all';
+  let currentChapter = 'all';
+  let currentMode = 'visual';
+  let masteredIds = new Set();
+
+  let cardDeck = [];
+  let cardIndex = 0;
+  let isCardFlipped = false;
+
+  let quizList = [];
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+  let wrongQuizzes = [];
+
+  function loadProgress() {
+    try {
+      const saved = localStorage.getItem('koumin_complete_1to5_mastered');
+      if (saved) masteredIds = new Set(JSON.parse(saved));
+    } catch (e) {}
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem('koumin_complete_1to5_mastered', JSON.stringify([...masteredIds]));
+    } catch (e) {}
+    updateProgressUI();
+  }
+
+  function resetProgress() {
+    if (confirm('すべての暗記記録をリセットしますか？')) {
+      masteredIds.clear();
+      saveProgress();
+      rebuildCardDeck();
+    }
+  }
+
+  function filterByScope(arr, chKey = 'chapter') {
+    return arr.filter(item => {
+      if (currentPart !== 'all' && item.part !== currentPart) return false;
+      if (currentChapter !== 'all' && item[chKey] !== currentChapter) return false;
+      return true;
+    });
+  }
+
+  function updateProgressUI() {
+    const scopedCards = filterByScope(cardsData, 'ch');
+    const total = scopedCards.length;
+    const count = scopedCards.filter(c => masteredIds.has(c.id)).length;
+    document.getElementById('masteredCount').textContent = count;
+    document.getElementById('totalCount').textContent = total;
+    document.getElementById('progressBar').style.width = (total > 0 ? Math.round((count / total) * 100) : 0) + '%';
+
+    let name = '全体';
+    if (currentChapter !== 'all') name = `第${currentChapter}章`;
+    else if (currentPart !== 'all') name = `第${currentPart}部`;
+    document.getElementById('scopeName').textContent = name;
+  }
+
+  // ==================== 部・章・モード切り替え ====================
+  function renderChapterFilters() {
+    const wrap = document.getElementById('chapterFilter');
+    const list = currentPart === 'all' ? chaptersMaster : chaptersMaster.filter(c => c.part === currentPart);
+    const allLabel = currentPart === 'all' ? '全17章すべて' : `第${currentPart}部すべて`;
+    let html = `<button class="filter-btn ${currentChapter === 'all' ? 'active' : ''}" onclick="setChapter('all', this)">${allLabel}</button>`;
+    list.forEach(c => {
+      html += `<button class="filter-btn ${currentChapter === c.ch ? 'active' : ''}" onclick="setChapter('${c.ch}', this)">${c.name}</button>`;
+    });
+    wrap.innerHTML = html;
+  }
+
+  function setPart(part, btn) {
+    currentPart = part;
+    currentChapter = 'all';
+    document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderChapterFilters();
+    refreshAllViews();
+  }
+
+  function setChapter(ch, btn) {
+    currentChapter = ch;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    refreshAllViews();
+  }
+
+  function switchMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.mode-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('mode-' + mode).classList.add('active');
+
+    if (mode === 'card') rebuildCardDeck();
+    if (mode === 'quiz') startQuiz(null, 10);
+  }
+
+  function refreshAllViews() {
+    updateProgressUI();
+    renderVisuals();
+    renderNotes();
+    rebuildCardDeck();
+    if (currentMode === 'quiz') startQuiz(null, 10);
+  }
+
+  function bindBlanks(container) {
+    container.querySelectorAll('.blank').forEach(el => {
+      el.addEventListener('click', () => el.classList.toggle('revealed'));
+    });
+  }
+
+  function toggleBlanksIn(selector, reveal) {
+    document.querySelectorAll(selector + ' .blank').forEach(el => {
+      if (reveal) el.classList.add('revealed');
+      else el.classList.remove('revealed');
+    });
+  }
+
+  // ==================== モード1: 図・表まとめ ====================
+  function renderVisuals() {
+    const container = document.getElementById('visualsContainer');
+    const list = filterByScope(visualsData, 'chapter');
+    container.innerHTML = list.map(v => `
+      <div class="visual-card part-${v.part}">
+        <span class="theme-badge">${v.badge}</span>
+        <h2>${v.title}</h2>
+        ${v.html}
+      </div>
+    `).join('');
+    container.querySelectorAll('.blank').forEach(el => el.classList.add('revealed'));
+    bindBlanks(container);
+  }
+
+  // ==================== モード2: 赤シートノート ====================
+  function renderNotes() {
+    const container = document.getElementById('notesContainer');
+    const list = filterByScope(notesData, 'chapter');
+    container.innerHTML = list.map(n => `
+      <div class="theme-card part-${n.part}">
+        <span class="theme-badge">${n.badge}</span>
+        <h2>${n.title}</h2>
+        <ul>${n.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        <div class="point-box">${n.point}</div>
+      </div>
+    `).join('');
+    bindBlanks(container);
+  }
+
+  // ==================== モード3: フラッシュカード ====================
+  function rebuildCardDeck() {
+    const onlyUnmastered = document.getElementById('onlyUnmastered').checked;
+    let list = filterByScope(cardsData, 'ch');
+    if (onlyUnmastered) list = list.filter(c => !masteredIds.has(c.id));
+    cardDeck = list;
+    cardIndex = 0;
+    renderCard();
+  }
+
+  function renderCard() {
+    const fc = document.getElementById('flashcard');
+    const tag = document.getElementById('cardMasteredTag');
+    isCardFlipped = false;
+    fc.classList.remove('flipped');
+    document.getElementById('cardFront').style.display = 'block';
+    document.getElementById('cardBack').style.display = 'none';
+    document.getElementById('tapHint').style.display = 'block';
+
+    if (cardDeck.length === 0) {
+      document.getElementById('cardIndexText').textContent = '0 / 0';
+      document.getElementById('cardThemeLabel').textContent = '完了！';
+      document.getElementById('cardQuestionText').textContent = '🎉 この範囲のカードはすべて覚えました！';
+      tag.classList.remove('show');
+      return;
+    }
+
+    const card = cardDeck[cardIndex];
+    document.getElementById('cardIndexText').textContent = `${cardIndex + 1} / ${cardDeck.length}`;
+    document.getElementById('cardThemeLabel').textContent = `第${card.part}部・第${card.ch}章（${card.theme}）`;
+    document.getElementById('cardQuestionText').textContent = card.q;
+    document.getElementById('cardAnswerText').innerHTML = card.a.replace(/\n/g, '<br>');
+    document.getElementById('cardHintText').textContent = '💡 ' + card.hint;
+
+    if (masteredIds.has(card.id)) tag.classList.add('show');
+    else tag.classList.remove('show');
+  }
+
+  function flipCard() {
+    if (cardDeck.length === 0) return;
+    isCardFlipped = !isCardFlipped;
+    document.getElementById('cardFront').style.display = isCardFlipped ? 'none' : 'block';
+    document.getElementById('cardBack').style.display = isCardFlipped ? 'block' : 'none';
+    document.getElementById('tapHint').style.display = isCardFlipped ? 'none' : 'block';
+    document.getElementById('flashcard').classList.toggle('flipped', isCardFlipped);
+  }
+
+  function markCard(isOk) {
+    if (cardDeck.length === 0) return;
+    const card = cardDeck[cardIndex];
+    if (isOk) masteredIds.add(card.id);
+    else masteredIds.delete(card.id);
+    saveProgress();
+
+    if (document.getElementById('onlyUnmastered').checked && isOk) {
+      cardDeck.splice(cardIndex, 1);
+      if (cardIndex >= cardDeck.length) cardIndex = 0;
+      renderCard();
+    } else {
+      nextCard();
+    }
+  }
+
+  function nextCard() { if (cardDeck.length) { cardIndex = (cardIndex + 1) % cardDeck.length; renderCard(); } }
+  function prevCard() { if (cardDeck.length) { cardIndex = (cardIndex - 1 + cardDeck.length) % cardDeck.length; renderCard(); } }
+  function shuffleCards() {
+    for (let i = cardDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+    }
+    cardIndex = 0;
+    renderCard();
+  }
+
+  // ==================== モード4: 4択テスト ====================
+  function startQuiz(customList = null, limit = 10) {
+    let base = customList ? [...customList] : filterByScope(quizData, 'ch');
+    for (let i = base.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [base[i], base[j]] = [base[j], base[i]];
+    }
+    quizList = customList ? base : base.slice(0, limit);
+    quizIdx = 0;
+    quizScore = 0;
+    wrongQuizzes = [];
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const area = document.getElementById('quizArea');
+    if (quizIdx >= quizList.length) { renderQuizResult(); return; }
+
+    quizAnswered = false;
+    const q = quizList[quizIdx];
+
+    area.innerHTML = `
+      <div class="quiz-meta">
+        <span>第${q.part}部・第${q.ch}章の問題</span>
+        <span>問 ${quizIdx + 1} / ${quizList.length}（正解：${quizScore}）</span>
+      </div>
+      <div class="quiz-question">Q. ${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-opt-btn" onclick="checkAnswer(${i}, this)">
+            ${['ア', 'イ', 'ウ', 'エ'][i]}. ${opt}
+          </button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quizFeedback">
+        <div style="font-weight:bold; font-size:0.98rem; margin-bottom:6px;" id="feedbackTitle"></div>
+        <div id="feedbackExp" style="font-size:0.88rem;"></div>
+        <button class="btn-next" onclick="nextQuizQuestion()">
+          ${quizIdx + 1 === quizList.length ? '結果を見る 🎉' : '次の問題へ ▶'}
+        </button>
+      </div>
+    `;
+  }
+
+  function checkAnswer(selectedIdx, btn) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const q = quizList[quizIdx];
+    const buttons = document.querySelectorAll('.quiz-opt-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById('quizFeedback');
+    const title = document.getElementById('feedbackTitle');
+    const exp = document.getElementById('feedbackExp');
+
+    if (selectedIdx === q.ans) {
+      quizScore++;
+      btn.classList.add('correct');
+      fb.classList.add('show', 'ok');
+      title.textContent = '⭕ 正解！バッチリ！';
+    } else {
+      wrongQuizzes.push(q);
+      btn.classList.add('wrong');
+      buttons[q.ans].classList.add('correct');
+      fb.classList.add('show', 'ng');
+      title.textContent = `❌ おしい… 正解は「${q.options[q.ans]}」`;
+    }
+    exp.textContent = '💡 解説：' + q.exp;
+  }
+
+  function nextQuizQuestion() { quizIdx++; renderQuizQuestion(); }
+
+  function renderQuizResult() {
+    const area = document.getElementById('quizArea');
+    const total = quizList.length;
+    const pct = total > 0 ? Math.round((quizScore / total) * 100) : 0;
+    let rank = '👍 よくがんばりました！図・表まとめを見直そう！';
+    if (pct === 100) rank = '👑 完璧！中学公民グランドマスター認定！';
+    else if (pct >= 80) rank = '🌟 すばらしい！定期テスト・高校入試高得点レベル！';
+    else if (pct >= 60) rank = '💪 あと少し！間違えた問題だけ解き直そう！';
+
+    area.innerHTML = `
+      <div class="quiz-result">
+        <h2>🎯 テスト結果</h2>
+        <div class="result-score">${quizScore} / ${total} 問正解（${pct}%）</div>
+        <div style="font-size:1.06rem; font-weight:bold; margin-bottom:18px;">${rank}</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-small" style="padding:11px 18px; font-size:0.9rem;" onclick="startQuiz(null, 10)">⚡ もう1回10問挑戦</button>
+          <button class="btn-small blue" style="padding:11px 18px; font-size:0.9rem;" onclick="startQuiz(null, 999)">🔥 この範囲を全問挑戦</button>
+          ${wrongQuizzes.length > 0 ? `
+            <button class="btn-small outline" style="padding:11px 18px; font-size:0.9rem;" onclick="startQuiz(wrongQuizzes, 999)">📝 間違えた ${wrongQuizzes.length} 問だけ復習</button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== 初期化 ====================
+  loadProgress();
+  renderChapterFilters();
+  refreshAllViews();
+</script>
+</body>
+</html>

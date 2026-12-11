@@ -1,0 +1,1430 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学地理 完全コンプリートアプリ（全26テーマ＋地図＋5大実践道場）</title>
+<style>
+  :root {
+    --primary: #ea580c;
+    --primary-light: #fff7ed;
+    --primary-mid: #fdba74;
+    --primary-dark: #c2410c;
+    --jp: #0284c7;
+    --jp-light: #f0f9ff;
+    --reg: #059669;
+    --reg-light: #ecfdf5;
+    --skill: #7c3aed;
+    --skill-light: #f5f3ff;
+    --accent: #0d9488;
+    --danger: #e11d48;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    padding-bottom: 80px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #ea580c 0%, #0284c7 55%, #059669 100%);
+    color: white;
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.22);
+  }
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-badge { background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 800; }
+  .logo h1 { font-size: 1.12rem; font-weight: 800; }
+  .stats-bar {
+    display: flex; align-items: center; gap: 12px; font-size: 0.83rem;
+    background: rgba(0,0,0,0.2); padding: 5px 14px; border-radius: 999px;
+  }
+  .stats-bar strong { font-size: 0.96rem; color: #fef08a; }
+
+  /* Tabs */
+  nav.tabs { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 56px; z-index: 90; }
+  .tabs-inner { max-width: 1040px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1; min-width: 100px; padding: 12px 8px; border: none; background: transparent;
+    font-size: 0.86rem; font-weight: 700; color: var(--text-muted); cursor: pointer;
+    border-bottom: 3px solid transparent; transition: all 0.18s; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--primary); background: var(--primary-light); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  main { max-width: 1040px; margin: 18px auto; padding: 0 14px; }
+  .view { display: none; animation: fadeIn 0.2s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Controls */
+  .control-panel {
+    background: var(--card); border-radius: var(--radius); padding: 13px 16px; margin-bottom: 16px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .select-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  select, .btn {
+    font-family: inherit; font-size: 0.86rem; border-radius: 10px; padding: 8px 12px;
+    border: 1px solid var(--border); background: white; color: var(--text); cursor: pointer; transition: all 0.15s;
+  }
+  .btn { font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+  .btn-jp { background: var(--jp); color: white; border-color: var(--jp); }
+  .btn-reg { background: var(--reg); color: white; border-color: var(--reg); }
+  .btn-skill { background: var(--skill); color: white; border-color: var(--skill); }
+  .btn-accent { background: var(--accent); color: white; border-color: var(--accent); }
+  .btn-danger { background: var(--danger); color: white; border-color: var(--danger); }
+  .btn-outline { background: white; color: var(--primary); border-color: var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+  /* Dashboard */
+  .part-title {
+    font-size: 1rem; font-weight: 800; margin: 18px 0 10px; padding: 6px 14px;
+    border-radius: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .part-world { background: var(--primary-light); color: var(--primary-dark); border-left: 5px solid var(--primary); }
+  .part-japan { background: var(--jp-light); color: #0369a1; border-left: 5px solid var(--jp); }
+  .part-region { background: var(--reg-light); color: #047857; border-left: 5px solid var(--reg); }
+  .part-skill { background: var(--skill-light); color: #6d28d9; border-left: 5px solid var(--skill); }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 11px; margin-bottom: 14px; }
+  .theme-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px; box-shadow: var(--shadow); cursor: pointer; transition: all 0.16s;
+  }
+  .theme-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .theme-card.japan:hover { border-color: var(--jp); }
+  .theme-card.region:hover { border-color: var(--reg); }
+  .theme-card.skill:hover { border-color: var(--skill); }
+  .theme-card .ch-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; display: inline-block; margin-bottom: 4px; color: var(--primary); background: var(--primary-light); }
+  .theme-card.japan .ch-tag { color: var(--jp); background: var(--jp-light); }
+  .theme-card.region .ch-tag { color: var(--reg); background: var(--reg-light); }
+  .theme-card.skill .ch-tag { color: var(--skill); background: var(--skill-light); }
+  .theme-card h3 { font-size: 0.93rem; margin-bottom: 8px; }
+  .progress-track { background: #e2e8f0; height: 7px; border-radius: 99px; overflow: hidden; margin-bottom: 5px; }
+  .progress-fill { background: linear-gradient(90deg, var(--primary), #fb923c); height: 100%; border-radius: 99px; transition: width 0.35s; }
+  .theme-card.japan .progress-fill { background: linear-gradient(90deg, var(--jp), #38bdf8); }
+  .theme-card.region .progress-fill { background: linear-gradient(90deg, var(--reg), #34d399); }
+  .theme-card.skill .progress-fill { background: linear-gradient(90deg, var(--skill), #a78bfa); }
+  .theme-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); }
+
+  /* Interactive Map */
+  .map-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 15px; align-items: start; }
+  @media (max-width: 820px) { .map-layout { grid-template-columns: 1fr; } }
+  .map-canvas-box { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px; padding: 8px; box-shadow: var(--shadow); }
+  .map-info-panel { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); min-height: 260px; }
+  .map-pin { cursor: pointer; transition: transform 0.15s; transform-box: fill-box; transform-origin: center; }
+  .map-pin:hover { transform: scale(1.25); }
+  .map-pin-label { font-size: 9.5px; font-weight: 800; fill: #0f172a; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; pointer-events: none; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .map-chip { font-size: 0.76rem; padding: 4px 9px; border-radius: 99px; background: #f1f5f9; border: 1px solid var(--border); cursor: pointer; font-weight: 600; }
+  .map-chip:hover, .map-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* Summary / Red Sheet */
+  .red-sheet-toggle {
+    display: flex; align-items: center; gap: 6px; background: #fff1f2; border: 2px solid #fda4af;
+    color: #be123c; padding: 7px 13px; border-radius: 10px; font-weight: 700; cursor: pointer; user-select: none; font-size: 0.84rem;
+  }
+  .red-sheet-toggle.on { background: #e11d48; border-color: #e11d48; color: white; }
+  .summary-section { background: var(--card); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 15px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .summary-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--primary-light); padding-bottom: 9px; margin-bottom: 12px; }
+  .summary-section.japan .summary-header { border-bottom-color: var(--jp-light); }
+  .summary-section.region .summary-header { border-bottom-color: var(--reg-light); }
+  .summary-section.skill .summary-header { border-bottom-color: var(--skill-light); }
+  .theme-num { background: var(--primary); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+  .summary-section.japan .theme-num { background: var(--jp); }
+  .summary-section.region .theme-num { background: var(--reg); }
+  .summary-section.skill .theme-num { background: var(--skill); }
+  .summary-header h2 { font-size: 1.05rem; }
+  .summary-block { margin-bottom: 13px; }
+  .summary-block h4 { font-size: 0.9rem; color: var(--primary-dark); background: var(--primary-light); padding: 4px 11px; border-left: 4px solid var(--primary); border-radius: 0 6px 6px 0; margin-bottom: 7px; }
+  .summary-section.japan .summary-block h4 { color: #0369a1; background: var(--jp-light); border-left-color: var(--jp); }
+  .summary-section.region .summary-block h4 { color: #047857; background: var(--reg-light); border-left-color: var(--reg); }
+  .summary-section.skill .summary-block h4 { color: #6d28d9; background: var(--skill-light); border-left-color: var(--skill); }
+  .summary-list { list-style: none; padding-left: 4px; }
+  .summary-list li { position: relative; padding-left: 14px; margin-bottom: 5px; font-size: 0.9rem; }
+  .summary-list li::before { content: "●"; color: var(--primary-mid); font-size: 0.58rem; position: absolute; left: 2px; top: 5px; }
+  .kw { color: #dc2626; font-weight: 700; background: #fef2f2; padding: 1px 6px; border-radius: 4px; border-bottom: 2px solid #fca5a5; cursor: pointer; transition: all 0.16s; display: inline-block; }
+  .red-sheet-active .kw { background: #e11d48; color: transparent; border-bottom-color: #be123c; user-select: none; }
+  .red-sheet-active .kw.revealed { background: #fef2f2; color: #dc2626; }
+  .data-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.84rem; }
+  .data-table th, .data-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  .data-table th { background: #f1f5f9; font-weight: 700; }
+  .table-scroll { overflow-x: auto; }
+
+  /* Flashcards */
+  .fc-stage { max-width: 650px; margin: 0 auto; }
+  .fc-meta { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.86rem; color: var(--text-muted); font-weight: 700; }
+  .fc-card-wrap { perspective: 1200px; margin-bottom: 15px; }
+  .fc-card { position: relative; width: 100%; min-height: 280px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; background: white; border-radius: 18px; padding: 26px 22px; box-shadow: 0 10px 24px rgba(15,23,42,0.08); border: 2px solid var(--border); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .fc-back { transform: rotateY(180deg); background: #fffbeb; border-color: var(--primary-mid); }
+  .fc-badge { position: absolute; top: 12px; left: 14px; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--primary-light); color: var(--primary-dark); }
+  .fc-star { position: absolute; top: 7px; right: 12px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #cbd5e1; }
+  .fc-star.active { color: #f59e0b; }
+  .fc-question { font-size: 1.12rem; font-weight: 700; line-height: 1.55; margin-top: 12px; }
+  .fc-hint { margin-top: 12px; font-size: 0.78rem; color: var(--text-muted); }
+  .fc-answer { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+  .fc-explain { font-size: 0.88rem; color: #475569; background: rgba(255,255,255,0.88); padding: 9px 13px; border-radius: 10px; max-width: 96%; }
+  .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .fc-nav { display: flex; justify-content: space-between; }
+
+  /* Quiz & Dojo */
+  .quiz-box, .dojo-card { max-width: 730px; margin: 0 auto; background: white; border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .quiz-q { font-size: 1.08rem; font-weight: 700; margin: 12px 0 16px; }
+  .quiz-choices { display: grid; gap: 8px; }
+  .choice-btn { text-align: left; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border); background: white; font-size: 0.94rem; font-weight: 600; cursor: pointer; transition: all 0.14s; display: flex; align-items: center; gap: 10px; }
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+  .quiz-feedback { margin-top: 15px; padding: 14px; border-radius: 12px; display: none; }
+  .quiz-feedback.show { display: block; animation: fadeIn 0.18s; }
+  .quiz-feedback.ok { background: #f0fdf4; border: 1px solid #86efac; }
+  .quiz-feedback.ng { background: #fff1f2; border: 1px solid #fda4af; }
+
+  .dojo-tabs { display: flex; gap: 7px; margin-bottom: 14px; flex-wrap: wrap; justify-content: center; }
+  .time-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 15px 0; }
+  .time-inputs select, .time-inputs input { padding: 8px 10px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-weight: 700; }
+  .step-box { background: #f8fafc; border-left: 4px solid var(--accent); padding: 11px 14px; border-radius: 0 10px 10px 0; margin-top: 10px; font-size: 0.89rem; }
+  .climograph-wrap { display: flex; justify-content: center; margin: 10px 0 15px; background: #fafafa; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .sym-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fafafa; border: 2px solid var(--border); border-radius: 14px; padding: 20px; margin: 12px 0 16px; }
+  .empty-state { text-align: center; padding: 34px 14px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-badge">全26テーマ完全版</span>
+      <h1>中学地理が面白いほどわかるアプリ</h1>
+    </div>
+    <div class="stats-bar">
+      <span>習得: <strong id="stat-mastered">0</strong> / <span id="stat-total">0</span></span>
+      <span>苦手★: <strong id="stat-starred">0</strong></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-view="home">📊 ホーム</button>
+    <button class="tab-btn" data-view="map">🗺️ 地図で学ぶ</button>
+    <button class="tab-btn" data-view="summary">📖 赤シート要点</button>
+    <button class="tab-btn" data-view="cards">🃏 暗記カード</button>
+    <button class="tab-btn" data-view="quiz">✍️ 4択クイズ</button>
+    <button class="tab-btn" data-view="dojo">🔥 5大実践道場</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. HOME -->
+  <section id="view-home" class="view active">
+    <div class="control-panel">
+      <div>
+        <h2 style="font-size:1.03rem; margin-bottom:2px;">中学地理 全5章・全26テーマ 完全コンプリート</h2>
+        <p style="font-size:0.82rem; color:var(--text-muted);">カードをクリックすると赤シート要点へジャンプ。地図・記号・縮尺・時差・雨温図もすべて実践できます！</p>
+      </div>
+      <div class="select-group">
+        <button class="btn btn-primary" onclick="startQuickQuiz('all')">⚡ 全範囲10問</button>
+        <button class="btn btn-reg" onclick="startQuickQuiz('region')">📍 諸地域10問</button>
+        <button class="btn btn-skill" onclick="switchView('dojo'); switchDojo('sym');">🪧 地図記号</button>
+        <button class="btn btn-outline btn-sm" onclick="resetProgress()">リセット</button>
+      </div>
+    </div>
+
+    <div class="part-title part-world">🌍 第1部 世界地理（第1章・第2章：テーマ1〜11）</div>
+    <div id="grid-world" class="theme-grid"></div>
+
+    <div class="part-title part-japan">🗾 第2部 日本地理・第3章（日本の特色と世界：テーマ12〜17）</div>
+    <div id="grid-japan" class="theme-grid"></div>
+
+    <div class="part-title part-region">📍 第2部 日本地理・第4章（日本の諸地域：テーマ18〜24）</div>
+    <div id="grid-region" class="theme-grid"></div>
+
+    <div class="part-title part-skill">📐 第2部 日本地理・第5章（資料の読み取り：テーマ25〜26）</div>
+    <div id="grid-skill" class="theme-grid"></div>
+  </section>
+
+  <!-- 2. INTERACTIVE MAP -->
+  <section id="view-map" class="view">
+    <div class="control-panel">
+      <div class="select-group">
+        <button class="btn btn-jp" id="map-btn-jp" onclick="setMapScope('japan')">🗾 日本地図</button>
+        <button class="btn" id="map-btn-wd" onclick="setMapScope('world')">🌍 世界地図</button>
+        <select id="map-layer-select" onchange="renderMap()"></select>
+      </div>
+      <div class="select-group">
+        <button class="btn btn-primary" id="map-mode-study" onclick="setMapMode('study')">🔍 調べる</button>
+        <button class="btn btn-outline" id="map-mode-quiz" onclick="setMapMode('quiz')">🎯 場所当てクイズ</button>
+      </div>
+    </div>
+    <div class="map-layout">
+      <div class="map-canvas-box"><div id="map-svg-container"></div></div>
+      <div class="map-info-panel" id="map-info-panel"></div>
+    </div>
+  </section>
+
+  <!-- 3. SUMMARY (RED SHEET) -->
+  <section id="view-summary" class="view">
+    <div class="control-panel">
+      <div class="select-group">
+        <select id="summary-filter"></select>
+        <button class="btn btn-outline btn-sm" onclick="revealAllSummary(false)">すべて隠す</button>
+        <button class="btn btn-outline btn-sm" onclick="revealAllSummary(true)">すべて表示</button>
+      </div>
+      <button id="red-sheet-btn" class="red-sheet-toggle on" onclick="toggleRedSheet()">🟥 赤シート：ON（タップで答え）</button>
+    </div>
+    <div id="summary-container" class="red-sheet-active"></div>
+  </section>
+
+  <!-- 4. FLASHCARDS -->
+  <section id="view-cards" class="view">
+    <div class="control-panel">
+      <div class="select-group">
+        <select id="fc-theme-filter"></select>
+        <select id="fc-mode-filter">
+          <option value="all">すべて表示</option>
+          <option value="unmastered">未習得のみ</option>
+          <option value="starred">苦手★のみ</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="shuffleFlashcards()">🔀 シャッフル</button>
+      </div>
+      <span style="font-size:0.78rem; color:var(--text-muted);">Spaceで反転 / ←→で移動</span>
+    </div>
+    <div class="fc-stage" id="fc-stage">
+      <div class="fc-meta"><span id="fc-counter">1 / 10</span><span id="fc-status-label"></span></div>
+      <div class="fc-card-wrap">
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-face fc-front">
+            <span class="fc-badge" id="fc-badge">テーマ1</span>
+            <button class="fc-star" id="fc-star-btn" onclick="event.stopPropagation(); toggleStarCurrent();">★</button>
+            <div class="fc-question" id="fc-q">問題文</div>
+            <div class="fc-hint">タップまたはSpaceキーで答えを見る</div>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-badge" id="fc-badge-back">答え</span>
+            <button class="fc-star" id="fc-star-btn-back" onclick="event.stopPropagation(); toggleStarCurrent();">★</button>
+            <div class="fc-answer" id="fc-a">答え</div>
+            <div class="fc-explain" id="fc-e">解説</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-actions">
+        <button class="btn btn-danger" onclick="markCard(false)">💦 もう一度（苦手★）</button>
+        <button class="btn btn-accent" onclick="markCard(true)">✅ 覚えた！</button>
+      </div>
+      <div class="fc-nav">
+        <button class="btn" onclick="prevCard()">← 前へ</button>
+        <button class="btn" onclick="nextCard()">次へ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="control-panel">
+      <div class="select-group">
+        <select id="quiz-theme-filter"></select>
+        <select id="quiz-count">
+          <option value="10">10問出題</option>
+          <option value="20">20問出題</option>
+          <option value="999">選択範囲すべて</option>
+        </select>
+        <label style="font-size:0.84rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="quiz-only-starred"> 苦手★のみ
+        </label>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">🚀 クイズ開始</button>
+    </div>
+    <div id="quiz-area"><div class="quiz-box empty-state">条件を選んで「クイズ開始」を押してください！</div></div>
+  </section>
+
+  <!-- 6. 5 DOJO (Symbols, Scale, Climograph, Time, Antipode) -->
+  <section id="view-dojo" class="view">
+    <div class="dojo-tabs">
+      <button class="btn btn-primary" id="dojo-tab-sym" onclick="switchDojo('sym')">🪧 地図記号(24種)</button>
+      <button class="btn" id="dojo-tab-scale" onclick="switchDojo('scale')">📏 縮尺・等高線</button>
+      <button class="btn" id="dojo-tab-climo" onclick="switchDojo('climo')">🌧️ 雨温図</button>
+      <button class="btn" id="dojo-tab-time" onclick="switchDojo('time')">🕒 時差計算</button>
+      <button class="btn" id="dojo-tab-anti" onclick="switchDojo('anti')">🌏 地球の真裏</button>
+    </div>
+
+    <!-- Map Symbols Dojo -->
+    <div id="dojo-sym" class="dojo-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="font-size:1.08rem;">地図記号スピードクイズ（テーマ25）</h2>
+        <span style="font-size:0.84rem; color:var(--text-muted);" id="sym-score">連続正解: 0</span>
+      </div>
+      <div class="sym-stage">
+        <div id="sym-svg-box"></div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">この地図記号は何を表している？</div>
+      </div>
+      <div class="quiz-choices" id="sym-choices"></div>
+      <div id="sym-feedback" class="quiz-feedback"></div>
+    </div>
+
+    <!-- Scale & Contour Dojo -->
+    <div id="dojo-scale" class="dojo-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="font-size:1.08rem;">縮尺・面積・等高線 計算ドリル（テーマ25）</h2>
+        <span style="font-size:0.84rem; color:var(--text-muted);" id="scale-score">連続正解: 0</span>
+      </div>
+      <div style="background:var(--skill-light); border:1px solid #ddd6fe; padding:15px; border-radius:12px; font-weight:700; font-size:1.02rem; margin-bottom:14px;" id="scale-q-text"></div>
+      <div class="quiz-choices" id="scale-choices"></div>
+      <div id="scale-feedback" class="quiz-feedback"></div>
+    </div>
+
+    <!-- Climograph Dojo -->
+    <div id="dojo-climo" class="dojo-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 style="font-size:1.08rem;">雨温図マスター道場</h2>
+        <div class="select-group">
+          <select id="climo-scope" onchange="nextClimograph()">
+            <option value="japan">🗾 日本の6気候</option>
+            <option value="world">🌍 世界の気候</option>
+            <option value="all">🌐 ミックス</option>
+          </select>
+          <span style="font-size:0.84rem; color:var(--text-muted);" id="climo-score">連続正解: 0</span>
+        </div>
+      </div>
+      <div class="climograph-wrap" id="climo-svg-wrap"></div>
+      <div class="quiz-choices" id="climo-choices"></div>
+      <div id="climo-feedback" class="quiz-feedback"></div>
+    </div>
+
+    <!-- Time Diff Dojo -->
+    <div id="dojo-time" class="dojo-card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="font-size:1.08rem;">時差計算 頻出3パターン道場</h2>
+        <select id="time-pattern-select" onchange="generateTimeProblem()">
+          <option value="mix">ランダム</option>
+          <option value="1">パターンⅠ：日本⇔ロンドン</option>
+          <option value="2">パターンⅡ：東経⇔西経</option>
+          <option value="3">パターンⅢ：飛行機到着</option>
+        </select>
+      </div>
+      <div style="background:var(--primary-light); padding:14px; border-radius:12px; font-weight:700;" id="time-q-text"></div>
+      <div class="time-inputs">
+        <select id="ans-month"></select> 月 <select id="ans-day"></select> 日
+        <select id="ans-ampm"><option value="am">午前</option><option value="pm">午後</option></select>
+        <select id="ans-hour"></select> 時
+        <button class="btn btn-primary" onclick="checkTimeAnswer()">答え合わせ</button>
+        <button class="btn btn-outline" onclick="generateTimeProblem()">次の問題 ↻</button>
+      </div>
+      <div id="time-feedback" class="quiz-feedback"></div>
+    </div>
+
+    <!-- Antipode Dojo -->
+    <div id="dojo-anti" class="dojo-card" style="display:none;">
+      <h2 style="font-size:1.08rem; margin-bottom:10px;">地球の真裏（対蹠点）計算ドリル</h2>
+      <div style="background:var(--jp-light); padding:14px; border-radius:12px; font-weight:700;" id="anti-q-text"></div>
+      <div class="time-inputs">
+        <select id="anti-ns"><option value="北緯">北緯</option><option value="南緯">南緯</option></select>
+        <input type="number" id="anti-lat" style="width:78px;" placeholder="度"> 度、
+        <select id="anti-ew"><option value="東経">東経</option><option value="西経">西経</option></select>
+        <input type="number" id="anti-lon" style="width:78px;" placeholder="度"> 度
+        <button class="btn btn-jp" onclick="checkAntiAnswer()">答え合わせ</button>
+        <button class="btn btn-outline" onclick="generateAntiProblem()">次の問題 ↻</button>
+      </div>
+      <div id="anti-feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ==========================================
+// 1. THEMES (全26テーマ)
+// ==========================================
+const THEMES = [
+  { id:1, part:"world", ch:"第1章 世界のすがた", title:"テーマ1：地球儀と世界地図" },
+  { id:2, part:"world", ch:"第1章 世界のすがた", title:"テーマ2：世界の様子・気候" },
+  { id:3, part:"world", ch:"第1章 世界のすがた", title:"テーマ3：国家・宗教・くらし" },
+  { id:4, part:"world", ch:"第2章 世界の諸地域", title:"テーマ4：東アジア（＋中国）" },
+  { id:5, part:"world", ch:"第2章 世界の諸地域", title:"テーマ5：東南アジア" },
+  { id:6, part:"world", ch:"第2章 世界の諸地域", title:"テーマ6：南アジア・西アジア" },
+  { id:7, part:"world", ch:"第2章 世界の諸地域", title:"テーマ7：ヨーロッパ州（＋環境）" },
+  { id:8, part:"world", ch:"第2章 世界の諸地域", title:"テーマ8：アフリカ州" },
+  { id:9, part:"world", ch:"第2章 世界の諸地域", title:"テーマ9：オセアニア州" },
+  { id:10, part:"world", ch:"第2章 世界の諸地域", title:"テーマ10：南アメリカ州（＋ブラジル）" },
+  { id:11, part:"world", ch:"第2章 世界の諸地域", title:"テーマ11：北アメリカ州（＋アメリカ）" },
+  { id:12, part:"japan", ch:"第3章 日本の特色", title:"テーマ12：日本の特徴（領土・地形・気候）" },
+  { id:13, part:"japan", ch:"第3章 日本の特色", title:"テーマ13：日本の人口・都市・ピラミッド" },
+  { id:14, part:"japan", ch:"第3章 日本の特色", title:"テーマ14：日本の交通（新幹線・高速道路）" },
+  { id:15, part:"japan", ch:"第3章 日本の特色", title:"テーマ15：日本の産業（農林水・工業・工芸）" },
+  { id:16, part:"japan", ch:"第3章 日本の特色", title:"テーマ16：日本の貿易（港・輸入トップ3）" },
+  { id:17, part:"japan", ch:"第3章 日本の特色", title:"テーマ17：エネルギー・環境・世界遺産" },
+  { id:18, part:"region", ch:"第4章 日本の諸地域", title:"テーマ18：九州地方" },
+  { id:19, part:"region", ch:"第4章 日本の諸地域", title:"テーマ19：中国・四国地方" },
+  { id:20, part:"region", ch:"第4章 日本の諸地域", title:"テーマ20：近畿地方" },
+  { id:21, part:"region", ch:"第4章 日本の諸地域", title:"テーマ21：中部地方" },
+  { id:22, part:"region", ch:"第4章 日本の諸地域", title:"テーマ22：関東地方" },
+  { id:23, part:"region", ch:"第4章 日本の諸地域", title:"テーマ23：東北地方" },
+  { id:24, part:"region", ch:"第4章 日本の諸地域", title:"テーマ24：北海道地方" },
+  { id:25, part:"skill", ch:"第5章 資料の読み取り", title:"テーマ25：地形図の読み取り" },
+  { id:26, part:"skill", ch:"第5章 資料の読み取り", title:"テーマ26：グラフ・表の読み取り" }
+];
+
+// ==========================================
+// 2. SUMMARIES (全26テーマ・赤シート対応)
+// ==========================================
+const SUMMARIES = [
+  { themeId:1, blocks:[{ heading:"地球儀・緯度経度・三大図法・時差", items:[
+    "地球儀は{{面積}}・{{方位}}・{{角度}}が正しい。赤道は約{{4万}}km。経度0度＝{{本初子午線}}（ロンドン）、赤道目印＝{{エクアドル}}・{{シンガポール}}・アフリカ中央。",
+    "{{メルカトル図法}}（角度正・航海図）、{{正距方位図法}}（中心からの距離と方位正・航空図）、{{モルワイデ図法}}（面積正・分布図）。",
+    "日本標準時＝{{東経135度}}（兵庫県明石市）。経度{{15度}}で1時間。東ほど進む。小の月は「{{二・四・六・九・士}}」。"
+  ]}]},
+  { themeId:2, blocks:[{ heading:"六大陸・ランキング・世界の気候", items:[
+    "ユーラシア大陸は{{ウラル山脈}}でアジアと欧州に分離。面積：1{{ロシア}}・2{{カナダ}}・3米・4中（日本61位、最小{{バチカン市国}}）。",
+    "人口：1{{インド}}・2{{中国}}・3米・4インドネシア・5パキスタン・6{{ナイジェリア}}（日本12位）。約60%がアジア。",
+    "米輸出：1{{インド}}・2{{タイ}}。小麦輸出：1{{オーストラリア}}・2{{アメリカ}}。西欧が温暖なのは{{北大西洋海流}}と{{偏西風}}。雨温図は北半球＝{{山型}}、南半球＝{{谷型}}。"
+  ]}]},
+  { themeId:3, blocks:[{ heading:"国家・宗教・住居と衣装", items:[
+    "国家の三要素：{{国民}}・{{領土}}・{{主権}}。領海＝{{12海里}}、{{（排他的）経済水域}}＝{{200海里}}。",
+    "キリスト教（イエス・聖書）、仏教（シャカ・インドより東）、イスラーム（ムハンマド・コーラン・メッカ・ラマダン・ハラル・インドより西）、インドは{{ヒンドゥー教}}。",
+    "住居：モンゴル＝{{ゲル}}、東南アジア＝{{高床式住居}}（洪水・湿気）、シベリア＝高床式（永久凍土溶解防止）、乾燥帯＝{{日干しレンガ}}、アラスカ＝{{イグルー}}（イヌイット）。"
+  ]}]},
+  { themeId:4, blocks:[{ heading:"東アジア・中国", items:[
+    "北＝{{黄河}}、南＝{{長江}}（アジア最長）。農業：北部＝{{小麦}}、南部＝{{稲作}}、内陸＝{{牧畜}}。石炭1位（{{露天掘り}}）、{{レアメタル}}。",
+    "{{生産責任制}}・{{経済特区}}（シェンチェン等）・{{郷鎮企業}}で急成長。「{{世界の工場}}」「{{世界の市場}}」、GDP2位、{{BRICS}}。{{一人っ子政策}}廃止。",
+    "{{アジアNIES}}：韓国（{{造船業}}・ハングル）・台湾・香港（{{中継貿易}}）・シンガポール。"
+  ]}]},
+  { themeId:5, blocks:[{ heading:"東南アジア", items:[
+    "国際河川{{メコン川}}、タイの{{チャオプラヤ川}}河口に{{三角州（デルタ）}}。唯一独立維持＝{{タイ}}。",
+    "プランテーション：比＝{{バナナ}}、越＝{{コーヒー}}、印＝{{天然ゴム}}、印・馬＝{{アブラヤシ}}。米の{{二期作}}。エビ養殖で{{マングローブ}}伐採。",
+    "{{ASEAN}}・{{多国籍企業}}で脱{{モノカルチャー経済}}。マレーシア＝{{液化天然ガス}}、ベトナム＝{{衣類}}（ドイモイ政策）、インドネシア＝{{石炭}}、シンガポール＝{{中継貿易}}・{{華人}}。"
+  ]}]},
+  { themeId:6, blocks:[{ heading:"南アジア・西アジア", items:[
+    "{{ヒマラヤ山脈}}（アルプス・ヒマラヤ造山帯）、日本・ロッキー・アンデス（{{環太平洋造山帯}}）。世界最大の湖＝{{カスピ海}}。",
+    "インド：{{デカン高原}}の綿花、{{緑の革命}}、米・小麦・茶2位、{{ICT産業}}。茶の主要国＝中・印・スリランカ・ケニア。",
+    "西アジア：日本の石油輸入先は{{サウジアラビア}}と{{アラブ首長国連邦}}（2024年UAE1位）。{{OPEC}}。乾燥帯の{{オアシス}}で{{ナツメヤシ}}。"
+  ]}]},
+  { themeId:7, blocks:[{ heading:"ヨーロッパ州・環境先進国", items:[
+    "国際河川{{ライン川}}（北海・ルール工業地帯）・{{ドナウ川}}（黒海）。{{北海油田}}（英）、{{フィヨルド}}（北欧）、{{バルカン半島}}。",
+    "{{地中海式農業}}（伊・西）、{{混合農業}}（仏・独・英）。最大農業国＝{{フランス}}（ワイン・航空機）、最大工業国＝{{ドイツ}}（{{ルール工業地帯}}・自動車・医薬品）。",
+    "オランダ（{{ユーロポート}}・{{ポルダー}}）、スイス（{{永世中立国}}・精密機械）、{{EU}}（本部{{ブリュッセル}}・{{ユーロ}}）。",
+    "環境先進国：独＝{{パークアンドライド}}・脱原発、仏＝{{原子力発電}}約70%、英＝{{ナショナルトラスト運動}}、スウェーデン＝1972年{{国連人間環境会議}}。"
+  ]}]},
+  { themeId:8, blocks:[{ heading:"アフリカ州", items:[
+    "{{サハラ砂漠}}南側の{{サヘル}}で{{過放牧}}による砂漠化。世界最長{{ナイル川}}。{{喜望峰}}（バスコ＝ダ＝ガマ）。",
+    "{{コートジボワール}}（カカオ1位）、{{ガーナ}}（日本へカカオ）、{{ナイジェリア}}（OPEC・人口アフリカ1位）、{{南アフリカ}}（{{白金}}1位70%超）。",
+    "植民地時代の{{直線国境}}、1960年「{{アフリカの年}}」、南ア{{アパルトヘイト}}、都市の{{スラム}}、{{アフリカ連合（AU）}}。"
+  ]}]},
+  { themeId:9, blocks:[{ heading:"オセアニア州", items:[
+    "豪内陸は乾燥帯、南東部・南西部は温帯（首都{{キャンベラ}}）。{{グレートアーテジアン盆地}}で羊（羊毛）。NZは西岸海洋性気候。",
+    "{{鉄鉱石}}・{{ボーキサイト}}生産1位（{{露天掘り}}）。日本の輸入2位：鉄鉱石＝{{ブラジル}}、石炭＝{{インドネシア}}、LNG＝{{マレーシア}}。最大貿易相手＝{{中国}}。",
+    "先住民：豪＝{{アボリジニ}}、NZ＝{{マオリ}}。{{白豪主義}}廃止→{{多文化社会}}。{{APEC}}。ツバル（ポリネシア）水没危機。"
+  ]}]},
+  { themeId:10, blocks:[{ heading:"南アメリカ州・ブラジル", items:[
+    "流域面積最大{{アマゾン川}}（熱帯雨林{{セルバ}}）、{{アンデス山脈}}、アルゼンチン{{パンパ}}。",
+    "ブラジル：コーヒー・さとうきび1位、さとうきび原料の{{バイオエタノール}}、{{水力発電}}約80%。チリ＝{{銅鉱}}1位。コロンビア＝{{フェアトレード}}。",
+    "ブラジル＝{{ポルトガル語}}、他＝{{スペイン語}}。先住民{{インディオ}}、混血{{メスチソ}}。国連安保理常任5「{{アフロ注意}}」。1992{{地球サミット}}。日系人約270万人。"
+  ]}]},
+  { themeId:11, blocks:[{ heading:"北アメリカ州・アメリカ", items:[
+    "{{ロッキー山脈}}が偏西風遮断、{{西経100度}}が降水量500mmの境。西＝{{グレートプレーンズ}}、東＝{{プレーリー}}。{{適地適作}}・{{穀物メジャー}}。",
+    "北東{{メガロポリス}}から北緯37度以南{{サンベルト}}・{{シリコンバレー}}へ。{{USMCA}}。メキシコは{{銀}}1位。移民{{ヒスパニック}}（「{{人種のサラダボウル}}」）。",
+    "2024GDP：1米・2中・3{{ドイツ}}・4{{日本}}・5印。{{国際連合}}本部＝{{ニューヨーク}}（国際連盟＝ジュネーブ）。"
+  ]}]},
+  { themeId:12, blocks:[{ heading:"日本の特徴（領土・地形・気候）", items:[
+    "北方領土（南から「{{はしくえ}}」：歯舞・色丹・国後・択捉）。最南＝{{沖ノ鳥島}}、最東＝{{南鳥島}}、最西＝{{与那国島}}。{{尖閣諸島}}（沖縄）、{{竹島}}（島根）。",
+    "地球の真裏：北⇔南、東⇔西で「{{180度−元の経度}}」（東京→南緯35°西経41°）。",
+    "国土の3/4が山地。{{奥羽山脈}}、日本アルプス（{{飛騨・木曽・赤石}}）、{{信濃川}}（最長）、{{利根川}}（流域面積最大）、三大急流（{{富士川・最上川・球磨川}}）、湖（{{琵琶湖・霞ヶ浦・サロマ湖・猪苗代湖}}）。",
+    "4海流：黒潮・親潮（{{潮目}}）・対馬海流・リマン海流。6気候：北海道（0℃以下4か月・梅雨なし）・南西諸島（20℃以上8か月）・太平洋側・日本海側・瀬戸内・中央高地。"
+  ]}]},
+  { themeId:13, blocks:[{ heading:"日本の人口・都市・ピラミッド", items:[
+    "人口約{{1億2400万人}}（世界12位）。人口密度＝{{人口÷面積}}（約328人/km²）。上位：1東京・2神奈川・3大阪・4愛知・5埼玉。",
+    "{{ドーナツ化現象}}と{{ベッドタウン}}→近年は{{都心回帰}}。{{限界集落}}（65歳以上半数超）。{{政令指定都市}}20市（うち札幌・仙台・広島・北九州・福岡は{{地方中枢都市}}）。",
+    "高齢化率{{29.3%}}、出生率{{1.15}}。ピラミッド：{{富士山型}}→{{つりがね型}}→{{つぼ型}}→2050年{{バルーン型}}。"
+  ]}]},
+  { themeId:14, blocks:[{ heading:"日本の交通", items:[
+    "日本初鉄道＝{{1872年}}（新橋−横浜）。日本初新幹線＝{{1964年}}{{東海道新幹線}}（東京五輪）。北陸新幹線は{{敦賀}}まで、2022年{{西九州新幹線}}開業。秋田・山形は{{ミニ新幹線}}。",
+    "日本初高速＝{{名神高速道路}}、最長＝{{東北自動車道}}（{{シリコンロード}}）、{{九州自動車道}}（{{シリコンアイランド}}）。",
+    "国内輸送は{{自動車}}最大→{{モーダルシフト}}（鉄道・船へ切替）や{{パークアンドライド}}を推進。"
+  ]}]},
+  { themeId:15, blocks:[{ heading:"日本の産業・伝統工芸", items:[
+    "{{食料自給率}}約{{40%}}（米98%、小麦17%、大豆7%）。米：1{{新潟}}・2{{北海道}}・3{{秋田}}。{{促成栽培}}・{{高冷地農業}}・{{近郊農業}}。",
+    "{{遠洋漁業}}（石油危機と200海里で衰退）、{{沖合漁業}}（漁獲最大）。{{養殖漁業}}と{{栽培漁業}}（「栽培は放流」）。森林約70%、木材約60%輸入。",
+    "{{太平洋ベルト}}：{{中京}}（1位・機械70%）、{{阪神}}（中小・金属/せんい）、{{北関東}}（内陸組立）、{{瀬戸内}}（塩田跡地・石油化学）、{{京浜}}（出版）、{{東海}}（浜松ピアノ・富士製紙）、{{京葉}}（唯一化学最大）、{{北九州}}（八幡製鉄所→衰退）。"
+  ]}]},
+  { themeId:16, blocks:[{ heading:"日本の貿易・貿易港", items:[
+    "{{加工貿易}}→{{貿易摩擦}}→{{現地生産}}→{{逆輸入}}→{{産業の空洞化}}。最大貿易相手国：1{{中国}}・2{{アメリカ}}・3豪。",
+    "{{成田国際空港}}（貿易額最大・金・IC）、{{名古屋港}}（自動車1位）、{{千葉港}}（原油50%）、{{東京港}}（衣類・肉・魚介）。航空＝{{高価・小さい}}、船＝{{安い・大きい}}。"
+  ]}]},
+  { themeId:17, blocks:[{ heading:"エネルギー・公害・世界遺産", items:[
+    "{{火力発電}}が最大（沿岸）。{{水力}}は内陸。{{原子力}}は沿岸（福井若狭湾・福島）。{{地熱}}は大分等。",
+    "四大公害病（高度経済成長期）：{{四日市ぜんそく}}（二酸化硫黄）、{{水俣病}}（有機水銀）、{{イタイイタイ病}}（カドミウム）、{{新潟水俣病}}（有機水銀）。{{公害対策基本法}}→{{環境基本法}}、環境庁→{{環境省}}。",
+    "世界自然遺産（5件）：{{白神山地}}・{{屋久島}}・{{知床}}・{{小笠原諸島}}・{{奄美/沖縄/西表}}。文化遺産21件（2024年{{佐渡島の金山}}登録）。{{ラムサール条約}}（釧路湿原）。"
+  ]}]},
+
+  // ===== 第4章 日本の諸地域 =====
+  { themeId:18, blocks:[
+    { heading:"九州地方の地形・産業", items:[
+      "火山が多い：世界最大級カルデラの{{阿蘇山}}、{{雲仙岳}}、大隅半島とつながった{{桜島}}。大分県は{{地熱発電}}がさかん。{{屋久島}}（自然遺産）、{{種子島}}（1543鉄砲・宇宙センター）。",
+      "九州最大の平野＝{{筑紫平野}}（筑後川・水路の{{クリーク}}・傾斜地の{{棚田}}）。九州北部は温暖な気候をいかした米＋小麦の{{二毛作}}（福岡は小麦2位）。",
+      "宮崎平野は温暖な気候をいかした{{促成栽培}}（きゅうり・ピーマン）。鹿児島・宮崎南部の{{シラス台地}}（火山灰で水はけ良）はさつまいも・茶・たばこ・畜産（豚・肉用若鶏は1位{{鹿児島}}・2位{{宮崎}}）。",
+      "熊本は畳の原料{{いぐさ}}が全国90%以上。沖縄は観光業中心で{{第3次産業}}の割合が高く、さとうきび・パイナップル・マンゴー・花を栽培。",
+      "{{有明海}}はのりの養殖、長崎はリアス海岸で{{真珠}}の養殖（海岸線の長さ全国2位）。長崎・佐世保は造船、北九州は{{八幡製鉄所}}→エネルギー革命で衰退→九州各地が{{シリコンアイランド}}に。"
+    ]},
+    { heading:"九州地方の文化・環境問題・沖縄", items:[
+      "熊本八代海沿岸の{{水俣病}}→現在水俣市は{{環境モデル都市}}。北九州市はリサイクル工場を集めた{{エコタウン}}。",
+      "火山灰地で集中豪雨による{{土砂くずれ}}が多く、{{砂防ダム}}や地下貯水施設を整備。福岡市は{{ヒートアイランド現象}}対策で屋上緑化。",
+      "沖縄の台風対策：低い屋根、瓦を{{しっくい}}で固め、周囲に{{石垣}}（防風・暑さ対策）。開発による土壌流出から{{さんご礁}}を守る環境保全。",
+      "沖縄は{{1972年}}に返還（首相：{{佐藤栄作}}）。現在も日本の米軍基地の約{{70%}}が沖縄に集中（沖縄本島面積の約15%）。"
+    ]}
+  ]},
+  { themeId:19, blocks:[
+    { heading:"中国・四国地方の地形・産業", items:[
+      "{{中国山地}}の北が{{山陰}}、南が{{山陽}}。{{四国山地}}の北東に{{讃岐平野}}（雨少なく日本最大の{{満濃池}}などため池が多い）。四国最長の清流{{四万十川}}、香川へ水を引く{{吉野川}}（香川用水）。",
+      "山口県の{{秋吉台}}は石灰岩が雨水・地下水に侵食された{{カルスト地形}}。",
+      "高知平野は{{促成栽培}}（なす1位・ピーマン3位）。{{鳥取砂丘}}ではスプリンクラーでらっきょう・メロン。香川・{{小豆島}}はオリーブ。徳島はすだち。鳥取は日本なし・{{境港}}。島根{{宍道湖}}はしじみ。",
+      "愛媛はみかん・宇和海の真珠・{{今治}}のタオル日本一。広島はかき・自動車・{{呉}}の造船。岡山{{倉敷（水島）}}の石油化学コンビナート。山口の{{宇部・小野田}}はセメント工業。"
+    ]},
+    { heading:"気候・過密と過疎・本州四国連絡橋", items:[
+      "3つの気候：山陰（日本海側）、瀬戸内（年間少雨・温暖）、南四国（太平洋側）。",
+      "瀬戸内側に人口集中（広島市は100万都市・{{地方中枢都市}}・1945/8/6原爆・{{平和記念都市}}）。一方、人口下位4県（44徳島・45高知・46島根・47鳥取）など{{過疎}}が深刻→{{平成の大合併}}や自治体・民間共同出資の{{第三セクター}}で鉄道・バス維持。"
+    ],
+    table:{
+      headers:["本州四国連絡橋ルート","結ぶ地域（本州⇔四国）","橋・道路の名称"],
+      rows:[
+        ["① 神戸−鳴門ルート","神戸(兵庫)⇔淡路島⇔鳴門(徳島)","{{明石海峡大橋}}・{{大鳴門橋}}"],
+        ["② 児島−坂出ルート","児島(岡山)⇔坂出(香川)","{{瀬戸大橋}}（最初に開通）"],
+        ["③ 尾道−今治ルート","尾道(広島)⇔今治(愛媛)","{{瀬戸内しまなみ海道}}（歩行者・自転車OK）"]
+      ]
+    }}
+  ]},
+  { themeId:20, blocks:[
+    { heading:"近畿地方の地形・産業・伝統工芸", items:[
+      "日本最大の{{琵琶湖}}は「近畿の水がめ」（水質汚濁対策で{{リン}}を含む合成洗剤を禁止）。{{淀川}}が大阪湾へ注ぐ。本州最南端＝和歌山県の{{潮岬}}。",
+      "大阪周辺の{{近郊農業}}、兵庫{{淡路島}}のたまねぎ（兵庫2位）。和歌山は{{みかん・梅・柿}}すべて日本一。奈良は柿2位・{{吉野すぎ}}。三重は茶3位・{{尾鷲ひのき}}・志摩半島の真珠。",
+      "大阪は江戸時代「{{天下の台所}}」→明治に綿織物で「{{東洋のマンチェスター}}」→{{阪神工業地帯}}（{{中小工場}}・金属＆せんい、堺＝石油化学、神戸＝造船）。近年は大阪湾沿岸の液晶・太陽光工場群を{{パネルベイ}}と呼ぶ。地下水くみ上げによる{{地盤沈下}}対策で工業用水をリサイクル。",
+      "伝統工芸：京都（{{清水焼・西陣織・京友禅}}）、滋賀（{{信楽焼}}）、奈良（奈良筆）。"
+    ]},
+    { heading:"歴史都市・都市開発・都市問題", items:[
+      "歴史：710年{{平城京}}（奈良）、794年{{平安京}}（京都・景観条例）、兵庫{{姫路城}}、平清盛の日宋貿易（神戸）、{{空海}}の真言宗（高野山金剛峯寺）、{{最澄}}の天台宗（比叡山延暦寺）。",
+      "神戸市は丘陵地を切り開いて{{ニュータウン}}を造り、その土で人工島{{ポートアイランド}}を建設。1995年に{{阪神・淡路大震災}}が発生。",
+      "都心周辺で人口が減少し都市機能が低下する{{インナーシティ問題}}（ドーナツ化現象とは都市機能低下の点で異なる）。"
+    ]}
+  ]},
+  { themeId:21, blocks:[
+    { heading:"中部地方の地形・農業・漁業", items:[
+      "{{日本アルプス}}（北から飛騨・木曽・赤石山脈＝日本の屋根）。最高峰{{富士山}}（世界文化遺産）。日本最長{{信濃川}}。新潟糸魚川〜静岡を西端とし東日本と西日本を分ける大地溝帯を{{フォッサマグナ}}という。",
+      "北陸は冬の積雪で{{水田単作地帯}}（新潟コシヒカリ・{{早場米}}）。長野（{{野辺山原}}など）は{{高冷地農業}}で{{レタス}}1位、りんご2位。愛知はキャベツ2位・菊1位（{{電照菊}}＝施設園芸農業）。",
+      "山梨の{{甲府盆地}}（扇状地）は{{もも}}（2位福島）・{{ぶどう}}（2位長野）とも1位。静岡は{{牧之原}}の茶1位、みかん3位、遠洋漁業の{{焼津港}}、{{浜名湖}}のうなぎ。"
+    ]},
+    { heading:"工業・地場産業・文化生活", items:[
+      "{{中京工業地帯}}（出荷額1位・機械約70%：{{豊田市}}は企業城下町、瀬戸・多治見＝陶磁器、四日市＝石油化学）。製造品出荷額都道府県1位は{{愛知県}}（2大阪・3静岡）。",
+      "{{東海工業地域}}（浜松ピアノ100%・オートバイ、富士製紙パルプ）。長野{{諏訪湖}}周辺はかつての養蚕から{{精密機械工業}}へ。",
+      "北陸は冬の副業として{{地場産業}}・伝統工芸が発達（富山の薬、福井の眼鏡フレーム、輪島塗・九谷焼・加賀友禅・小千谷ちぢみ・美濃和紙・美濃焼）。",
+      "3気候：北陸（冬多雪）、中央高地（少雨・冷涼、避暑地の{{軽井沢}}）、東海（夏多雨）。{{名古屋大都市圏}}。日本海沿岸諸国と連携する{{環日本海経済圏構想}}。"
+    ]}
+  ]},
+  { themeId:22, blocks:[
+    { heading:"関東地方の地形・農業・4大工業", items:[
+      "日本最大の{{関東平野}}には火山灰の赤土{{関東ローム}}（水はけよく畑作）。流域面積最大の{{利根川}}、2番目の湖{{霞ヶ浦}}、日本最高標高の{{中禅寺湖}}、日本最長の砂浜{{九十九里浜}}（江戸時代の干鰯）。",
+      "千葉・茨城・埼玉の{{近郊農業}}（茨城：ねぎ・ピーマン・はくさい1位、千葉：落花生・日本なし1位、群馬：ほうれんそう・キャベツ1位）。群馬{{嬬恋村}}の高冷地農業（保冷車を使う{{輸送園芸農業}}）。栃木は{{いちご}}1位・酪農2位。千葉{{銚子}}は漁獲量1位・しょうゆの地場産業。",
+      "4つの工業：{{京浜}}（出版・横浜・川崎）、{{京葉}}（唯一化学最大・市原）、{{北関東（関東内陸）}}（太田自動車・前橋電気・秩父セメント・工業団地）、{{鹿島臨海}}（掘り込み式港・日立電気・鹿嶋鉄鋼）。"
+    ]},
+    { heading:"気候・東京大都市圏・昼夜間人口", items:[
+      "冬は越後山脈を越えた乾いた{{からっ風}}→群馬・栃木で家屋の北西に{{屋敷森}}。",
+      "関東に日本人口の約{{3分の1}}、東京に約{{10分の1}}が集中。再開発（横浜{{みなとみらい21}}、さいたま新都心、幕張新都心）、茨城の{{筑波研究学園都市}}。",
+      "{{昼夜間人口比率}}（夜間人口100人あたりの昼間人口）：通勤・通学で人が集まる東京は{{高く}}、周辺の埼玉・千葉は{{低い}}。",
+      "都会から地元へ戻る就職を{{Uターン}}、出身地に関係なく地方へ移住するのを{{Iターン}}という。"
+    ]}
+  ]},
+  { themeId:23, blocks:[
+    { heading:"東北地方の地形・産業", items:[
+      "日本最長の{{奥羽山脈}}（東北を東西に分離）。三大急流の{{最上川}}（山形盆地・庄内平野）。東北最大の湖{{猪苗代湖}}。{{三陸海岸}}（リアス海岸・潮目）。",
+      "全国の米の約{{4分の1}}を生産（秋田平野・庄内平野・仙台平野）。秋田{{八郎潟}}を干拓した{{大潟村}}は{{減反政策}}（転作・休耕）の影響を受けた。",
+      "果物・畜産：青森{{りんご}}1位、山形{{さくらんぼ}}1位（70%超）、福島{{もも}}2位、岩手は酪農。水産業：八戸・気仙沼・石巻、仙台湾の{{かき}}、陸奥湾の{{ほたて}}、岩手のわかめ。",
+      "冬の伝統工芸（南部鉄器・津軽塗・大館曲げわっぱ・宮城伝統こけし・天童将棋駒・会津塗）。秋田{{角館}}の武家屋敷。{{東北自動車道}}沿いの{{シリコンロード}}。青森−函館の{{青函トンネル}}。"
+    ]},
+    { heading:"気候（フェーン・やませ）・祭り", items:[
+      "風が山を越えて風下側で気温が大きく上昇する現象を{{フェーン現象}}という。",
+      "寒流の千島海流上空を通って、{{夏}}に{{北東}}から東北地方に吹く冷たい風を{{やませ}}といい、稲作に{{冷害}}をもたらす。",
+      "東北三大祭り：青森{{ねぶた祭り}}、秋田{{竿燈まつり}}、仙台{{七夕まつり}}（他に山形花笠・盛岡さんさ・福島わらじ）。仙台市は{{地方中枢都市}}。"
+    ]}
+  ]},
+  { themeId:24, blocks:[
+    { heading:"北海道地方の地形・農業・水産業・工業", items:[
+      "2000年噴火の{{有珠山}}と洞爺湖（2008サミット）、世界自然遺産{{知床}}（「知床半島」とは書かない！）、日本3位の{{サロマ湖}}（ほたて養殖）、オホーツク海の{{流氷}}。",
+      "日本の面積の約2割・農業生産額日本一。大規模農業で{{主業農家}}が多い（全国では副業的農家が最多）。",
+      "①{{石狩平野}}（稲作：寒さに強い{{品種改良}}と{{客土}}、古くは上川盆地）②{{十勝平野}}（畑作：たまねぎ・にんじん・大豆・小豆・じゃがいも・{{てんさい100%}}・小麦1位。てんさい搾りかす利用の{{混合農業}}、連作障害を防ぐ{{輪作}}）③{{根釧台地}}（酪農：乳用牛62%・肉用牛とも1位）。",
+      "漁業生産額日本一（釧路港・根室港）。{{釧路湿原}}は{{ラムサール条約}}日本初登録。工業：札幌（食料品）、{{苫小牧}}（製紙）、{{室蘭}}（鉄鋼）。"
+    ]},
+    { heading:"気候・寒さ対策・歴史", items:[
+      "日本唯一の{{亜寒帯（冷帯）}}。{{梅雨がない}}・平均気温0℃以下が約4か月。夏に南東の季節風が千島海流に冷やされ太平洋側で{{濃霧}}が発生しやすい。",
+      "寒さ対策：道路に電熱線や温水パイプを入れる{{ロードヒーティング}}、縦型信号機、二重窓。",
+      "先住民{{アイヌ民族}}。明治時代に{{北海道開拓使}}と北方の警備・農業を担う{{屯田兵}}を設置。旧土人保護法による同化政策を経て、現在は{{アイヌ施策推進法}}で文化を保護。"
+    ]}
+  ]},
+
+  // ===== 第5章 資料の読み取り =====
+  { themeId:25, blocks:[
+    { heading:"方位・縮尺・等高線・地図記号", items:[
+      "方位：指定がなければ上が北。方位記号は数字の「4」のように曲がった先が北。十六方位（東北東＝北東の中で東より）に慣れよう。",
+      "縮尺の計算：{{実際の距離 ＝ 地形図上の長さ × 縮尺の分母}}（100cm＝1m、1000m＝1km）。面積は必ず「先に1辺の実際の距離を出してから」掛け算する！",
+      "等高線：間隔が{{狭い}}＝傾斜が急、{{広い}}＝緩やか。頂上から凸型に突き出る＝{{尾根}}、頂上へ凹型に入り込む＝{{谷}}。",
+      "等高線の間隔から縮尺がわかる！1:25000は主曲線{{10m}}・計曲線{{50m}}、1:50000は主曲線{{20m}}・計曲線{{100m}}（5本に1本が太い計曲線）。",
+      "地図記号のコツ：○がつくと上級（町村役場→市役所、小中学校→高等学校、交番→警察署）。消防署は「{{さすまた}}」、税務署は「そろばんの珠」、交番は「警棒2本」が由来。"
+    ]}
+  ]},
+  { themeId:26, blocks:[
+    { heading:"グラフ・表の読み取りの鉄則", items:[
+      "グラフの使い分け：{{折れ線グラフ}}（時系列の増減）、{{棒グラフ}}（大小比較）、{{円グラフ}}（割合・構成比）、{{帯グラフ}}（複数データの割合比較）、{{散布図}}（傾向）。",
+      "資料読み取りの最大のコツは「{{大・小／増・減}}」に注目すること！年号がある資料は必ず「増減」を明記する。",
+      "頻出資料①米の需給：1990年以降生産量は減少、1人あたり供給量は戦前の半分以下に減少（米離れ→減反政策）。",
+      "頻出資料②果実の需給：国内生産量は減少傾向、輸入量は増加傾向（自給率約40%）。社会保障財源：費用全体が増加、社会保険料が最大、近年は公費負担の増加が大きい。",
+      "頻出資料③産業別有業者割合：{{沖縄}}＝第3次産業最大（観光）、{{愛知}}＝第2次産業大（工業）、{{大阪}}＝第1次産業極小（都市）、{{鹿児島}}＝第1次産業大（農業・畜産）。"
+    ]}
+  ]}
+];
+
+// ==========================================
+// 3. CARDS DATABASE (全26テーマ・160問)
+// ==========================================
+const CARDS = [
+  // World (1-11)
+  { id:"t1_1", theme:1, q:"経度0度の基準線と通る都市、赤道の3つの目印は？", a:"本初子午線（ロンドン）／ エクアドル・シンガポール・アフリカ中央部", e:"地球儀は面積・方位・角度が正しい。赤道は約4万km。" },
+  { id:"t1_2", theme:1, q:"角度正（航海図）、中心からの距離と方位正（航空図）、面積正（分布図）の各図法は？", a:"メルカトル図法 ／ 正距方位図法 ／ モルワイデ図法", e:"メルカトルは高緯度ほど大きく描かれる。" },
+  { id:"t1_3", theme:1, q:"日本の標準時子午線の経度と都市、時差1時間あたりの経度差は？", a:"東経135度（兵庫県明石市）／ 経度15度", e:"東ほど時間が進む。小の月は「二・四・六・九・士」。" },
+  { id:"t2_1", theme:2, q:"アジアとヨーロッパの境となる山脈、面積1位・2位、人口1位・2位は？", a:"ウラル山脈 ／ 面積：1ロシア・2カナダ ／ 人口：1インド・2中国", e:"日本は面積61位、人口12位。最小国はバチカン市国。" },
+  { id:"t2_2", theme:2, q:"米の輸出1位・2位と、小麦の輸出1位・2位は？", a:"米：1インド・2タイ ／ 小麦：1オーストラリア・2アメリカ", e:"生産量はどちらも1位中国・2位インドだが中国は国内消費が多い。" },
+  { id:"t2_3", theme:2, q:"夏高温乾燥・冬温暖多雨の気候と、西欧を温暖にする2つの要因は？", a:"地中海性気候 ／ 北大西洋海流（暖流）と偏西風", e:"冷帯の針葉樹林はタイガ。雨温図は北半球が山型・南半球が谷型。" },
+  { id:"t3_1", theme:3, q:"国家の三要素と、領海・排他的経済水域の範囲は？", a:"国民・領土・主権 ／ 領海12海里・経済水域200海里", e:"日本の排他的経済水域は世界6位の広さ。" },
+  { id:"t3_2", theme:3, q:"イスラームの開祖・聖典・聖地と、インドで広く信仰される宗教は？", a:"ムハンマド・コーラン・メッカ ／ ヒンドゥー教", e:"欧州は北西＝プロテスタント(ゲルマン)、南＝カトリック(ラテン)、東＝正教会(スラブ)。" },
+  { id:"t3_3", theme:3, q:"モンゴル、乾燥帯（西アジア等）、アラスカ（イヌイット）の住居名は？", a:"ゲル ／ 日干しレンガ ／ イグルー", e:"東南アジアとシベリアは高床式住居（洪水湿気vs永久凍土溶解防止）。" },
+  { id:"t4_1", theme:4, q:"中国の北部・南部・内陸部の農業と、外国企業誘致の開放地域は？", a:"北部：小麦、南部：稲作、内陸：牧畜 ／ 経済特区", e:"長江はアジア最長。農村中小企業は郷鎮企業。石炭生産1位（露天掘り）。" },
+  { id:"t4_2", theme:4, q:"アジアNIESの4地域と、急成長する新興国グループ（2024年10か国体制）の略称は？", a:"韓国・台湾・香港・シンガポール ／ BRICS", e:"韓国は造船業・ハングル。香港は中継貿易。" },
+  { id:"t5_1", theme:5, q:"東南アジア最長の国際河川、唯一独立を保った国、経済協力組織は？", a:"メコン川 ／ タイ ／ ASEAN", e:"タイのチャオプラヤ川河口には三角州（デルタ）。" },
+  { id:"t5_2", theme:5, q:"東南アジアのプランテーション：比・越・印・馬の代表作物と、エビ養殖で伐採される植物は？", a:"比バナナ・越コーヒー・印天然ゴム・印馬アブラヤシ ／ マングローブ", e:"輸出特徴：マレーシア＝LNG、ベトナム＝衣類、インドネシア＝石炭。" },
+  { id:"t6_1", theme:6, q:"ヒマラヤ山脈と日本列島が属する2つの造山帯、世界最大の湖は？", a:"アルプス・ヒマラヤ造山帯・環太平洋造山帯 ／ カスピ海", e:"インドのデカン高原で綿花、緑の革命で米増産、ICT産業成長。" },
+  { id:"t6_2", theme:6, q:"日本の主要石油輸入先2か国と産油国組織、西アジアのオアシス作物は？", a:"サウジアラビア・UAE（2024年1位） ／ OPEC ／ ナツメヤシ", e:"乾燥帯のナツメヤシと熱帯のアブラヤシを区別しよう。" },
+  { id:"t7_1", theme:7, q:"ルール工業地帯の国際河川、EU玄関口の港、オランダの干拓地は？", a:"ライン川 ／ ユーロポート ／ ポルダー", e:"北欧の氷河海岸はフィヨルド。EU本部はブリュッセル、通貨はユーロ。" },
+  { id:"t7_2", theme:7, q:"欧州最大農業国と最大工業国、環境先進国ドイツ・フランス・イギリスの特徴は？", a:"フランス・ドイツ ／ 独パークアンドライド(脱原発)・仏原発70%・英ナショナルトラスト", e:"1972年国連人間環境会議はスウェーデンのストックホルムで開催。" },
+  { id:"t8_1", theme:8, q:"サハラ砂漠南側で過放牧により砂漠化が進む地域と、アフリカに直線国境が多い理由は？", a:"サヘル ／ 植民地時代に緯度経度で人工的に決めたから", e:"世界最長はナイル川。独立ラッシュの1960年＝「アフリカの年」。" },
+  { id:"t8_2", theme:8, q:"カカオ1位、アフリカ最大人口＆産油国、白金1位（70%超）＆アパルトヘイトの国は？", a:"コートジボワール ／ ナイジェリア ／ 南アフリカ共和国", e:"日本はガーナからカカオ輸入。アフリカ連合（AU）の本部はエチオピア。" },
+  { id:"t9_1", theme:9, q:"豪の羊の盆地、世界1位の2大鉱産資源、先住民（豪・NZ）と廃止された政策は？", a:"グレートアーテジアン盆地 ／ 鉄鉱石・ボーキサイト ／ アボリジニ・マオリ・白豪主義", e:"日本の輸入2位：鉄鉱石ブラジル、石炭インドネシア、LNGマレーシア。" },
+  { id:"t10_1", theme:10, q:"ブラジルのバイオエタノール原料と発電の約80%、アルゼンチンの草原、銅鉱1位は？", a:"さとうきび・水力発電 ／ パンパ ／ チリ", e:"ブラジル＝ポルトガル語、他＝スペイン語。安保理常任5「アフロ注意」。" },
+  { id:"t11_1", theme:11, q:"米の年降水量500mmの境、東西2草原、適地適作と流通独占企業は？", a:"西経100度 ／ グレートプレーンズ・プレーリー ／ 穀物メジャー", e:"北緯37度以南のハイテク＝サンベルト、電子工業＝シリコンバレー。USMCA。" },
+  { id:"t11_2", theme:11, q:"2024年GDP1〜4位、国際連合・国際連盟の本部は？", a:"1米・2中・3独・4日 ／ 国連：ニューヨーク、連盟：ジュネーブ", e:"スペイン語圏移民＝ヒスパニック（「人種のサラダボウル」）。" },
+
+  // Japan Ch.3 (12-17)
+  { id:"t12_1", theme:12, q:"北方領土4島を南から順に、また最南端・最東端・最西端の島は？", a:"歯舞・色丹・国後・択捉（はしくえ）／ 沖ノ鳥島・南鳥島・与那国島", e:"尖閣諸島（沖縄）は中国・台湾が、竹島（島根）は韓国が主張。" },
+  { id:"t12_2", theme:12, q:"日本最長山脈、日本アルプス3山脈、最長川・流域面積最大川・三大急流は？", a:"奥羽山脈 ／ 飛騨・木曽・赤石 ／ 信濃川・利根川・富士川/最上川/球磨川", e:"湖の順：1琵琶湖・2霞ヶ浦・3サロマ湖・4猪苗代湖。" },
+  { id:"t12_3", theme:12, q:"日本の4海流と、瀬戸内・中央高地の雨温図の見分け方は？", a:"黒潮・親潮・対馬・リマン海流 ／ どちらも少雨だが1月0℃以下が中央高地", e:"北海道は0℃以下4か月・梅雨なし。南西諸島は20℃以上8か月。" },
+  { id:"t13_1", theme:13, q:"都心減少・郊外増加の現象と、人口ピラミッドの3類型（途上国→1960日本→現在）は？", a:"ドーナツ化現象 ／ 富士山型 → つりがね型 → つぼ型", e:"65歳以上半数超＝限界集落。地方中枢都市＝札幌・仙台・広島・北九州・福岡。" },
+  { id:"t14_1", theme:14, q:"日本初新幹線（1964）、日本初高速道路（1965）、トラックから鉄道・船へ切り替える策は？", a:"東海道新幹線 ／ 名神高速道路 ／ モーダルシフト", e:"北陸新幹線は敦賀まで、西九州新幹線は2022年開業。東北＝シリコンロード。" },
+  { id:"t15_1", theme:15, q:"日本の食料自給率、養殖漁業と栽培漁業の違い、唯一化学工業最大の工業地域は？", a:"約40% ／ 養殖は出荷まで育てる・栽培は稚魚を放流 ／ 京葉工業地域", e:"出荷額1位は中京工業地帯（機械70%）。遠洋漁業は石油危機と200海里で衰退。" },
+  { id:"t16_1", theme:16, q:"海外現地生産で国内製造業が衰退する現象と、成田・名古屋・千葉・東京港の特徴は？", a:"産業の空洞化 ／ 成田(金・IC)、名古屋(自動車)、千葉(原油)、東京(衣類・食料)", e:"最大貿易相手国は1位中国・2位アメリカ。航空＝高価・小、船＝安・大。" },
+  { id:"t17_1", theme:17, q:"日本の四大公害病と原因物質、日本の世界自然遺産5件は？", a:"四日市(SO2)・水俣(有機水銀)・イタイイタイ(Cd)・新潟水俣(有機水銀) ／ 白神・屋久島・知床・小笠原・奄美沖縄", e:"1972ストックホルム→1992リオ→1997京都議定書。2024佐渡島の金山登録。" },
+
+  // ===== 第4章 日本の諸地域 (18-24) =====
+  // テーマ18：九州
+  { id:"t18_1", theme:18, q:"世界最大級のカルデラを持つ熊本県の火山と、噴火で大隅半島と陸続きになった火山は？", a:"阿蘇山 ／ 桜島", e:"九州は火山が多く、大分県などでは地熱発電がさかん。" },
+  { id:"t18_2", theme:18, q:"九州最大の平野（水路クリーク・二毛作）と、鹿児島・宮崎南部の火山灰台地は？", a:"筑紫平野（筑後川） ／ シラス台地", e:"九州北部は米＋小麦の二毛作（福岡は小麦2位）。シラス台地はさつまいも・茶・畜産。" },
+  { id:"t18_3", theme:18, q:"豚・肉用若鶏の飼育頭数1位・2位の県と、畳の原料「いぐさ」を全国90%以上つくる県は？", a:"1位鹿児島県・2位宮崎県 ／ 熊本県", e:"宮崎平野ではきゅうり・ピーマンの促成栽培がさかん。" },
+  { id:"t18_4", theme:18, q:"有明海でさかんな養殖と、長崎・愛媛・三重のリアス海岸で共通してさかんな養殖は？", a:"のり ／ 真珠", e:"長崎県は島が多くリアス海岸のため、海岸線の長さが北海道に次ぎ全国2位。" },
+  { id:"t18_5", theme:18, q:"北九州市でリサイクル工場を集めて環境産業を進める地域と、水俣市の現在の認定は？", a:"エコタウン ／ 環境モデル都市", e:"福岡市ではヒートアイランド現象対策の緑化、沖縄ではさんご礁の土壌流出防止を実施。" },
+  { id:"t18_6", theme:18, q:"沖縄の住居の台風対策と、沖縄が本土返還された年・米軍基地の集中割合は？", a:"低い屋根・しっくい・石垣 ／ 1972年（佐藤栄作）・日本の約70%", e:"沖縄は観光業中心のため第3次産業の割合が高い。" },
+
+  // テーマ19：中国・四国
+  { id:"t19_1", theme:19, q:"香川県の水不足対策のため池（日本最大）と、吉野川から香川へ水を引く水路は？", a:"満濃池 ／ 香川用水", e:"四国最長の清流は四万十川。山口県の秋吉台は石灰岩のカルスト地形。" },
+  { id:"t19_2", theme:19, q:"高知平野でさかんな農業、鳥取砂丘の特産、小豆島・今治・宇部/小野田の名産・工業は？", a:"促成栽培(なす1位) ／ らっきょう・メロン ／ オリーブ・タオル・セメント", e:"広島はかき・自動車・呉の造船、岡山倉敷（水島）は石油化学コンビナート、島根宍道湖はしじみ。" },
+  { id:"t19_3", theme:19, q:"過疎地域でバスや鉄道を維持するため、自治体と民間企業が共同出資して運営する方式は？", a:"第三セクター", e:"人口下位4県（鳥取・島根・高知・徳島）が中国・四国に集中。平成の大合併も進展。" },
+  { id:"t19_4", theme:19, q:"本州四国連絡橋3ルートの名称（神戸−鳴門、児島−坂出、尾道−今治）は？", a:"明石海峡大橋＆大鳴門橋 ／ 瀬戸大橋 ／ 瀬戸内しまなみ海道", e:"瀬戸大橋が最初に開通。しまなみ海道は歩行者・自転車でも通行可能。" },
+
+  // テーマ20：近畿
+  { id:"t20_1", theme:20, q:"「近畿の水がめ」琵琶湖で水質汚濁を防ぐために使用が禁止されたものは？", a:"リンを含む合成洗剤", e:"琵琶湖から大阪湾に注ぐ川は淀川。本州最南端は和歌山県の潮岬。" },
+  { id:"t20_2", theme:20, q:"みかん・梅・柿すべて日本1位の県と、淡路島でたまねぎ生産（全国2位）がさかんな県は？", a:"和歌山県 ／ 兵庫県", e:"林業は奈良の吉野すぎ・三重の尾鷲ひのき。伝統工芸は清水焼・西陣織・京友禅・信楽焼。" },
+  { id:"t20_3", theme:20, q:"大阪湾沿岸に液晶パネルや太陽光発電工場が集まる地域名と、地下水くみ上げの公害は？", a:"パネルベイ ／ 地盤沈下（対策：工業用水のリサイクル）", e:"大阪は江戸時代「天下の台所」、明治は「東洋のマンチェスター」と呼ばれた。" },
+  { id:"t20_4", theme:20, q:"神戸の丘陵地の土で造られた人工島と、都心周辺で人口減＋都市機能低下が起きる問題は？", a:"ポートアイランド ／ インナーシティ問題", e:"ドーナツ化現象は都市機能が維持されるが、インナーシティ問題は都市機能が低下する。1995阪神・淡路大震災。" },
+
+  // テーマ21：中部
+  { id:"t21_1", theme:21, q:"日本アルプスの東側に南北にのび、東日本と西日本を分ける大地溝帯（糸魚川〜静岡）は？", a:"フォッサマグナ", e:"日本アルプスは北から飛騨・木曽・赤石山脈。富士山は世界文化遺産。" },
+  { id:"t21_2", theme:21, q:"長野（野辺山原等）の高冷地農業1位の野菜、山梨甲府盆地1位の2果物、愛知の電照菊の農法は？", a:"レタス ／ もも・ぶどう ／ 施設園芸農業（抑制栽培）", e:"ももの2位は福島、ぶどうの2位は長野、りんごの2位も長野。静岡牧之原は茶1位。" },
+  { id:"t21_3", theme:21, q:"製造品出荷額都道府県1位の県と、長野の諏訪湖周辺で養蚕・製糸に代わって発達した工業は？", a:"愛知県（中京工業地帯） ／ 精密機械工業（時計・カメラ・IC）", e:"豊田市は企業城下町。浜松は国産ピアノ100%・オートバイ、富士市は製紙・パルプ日本一。" },
+  { id:"t21_4", theme:21, q:"北陸地方で冬の副業として発達した地場産業（富山・福井）と、日本海沿岸諸国との連携構想は？", a:"富山の薬・福井の眼鏡フレーム ／ 環日本海経済圏構想", e:"北陸は冬の積雪で水田単作（コシヒカリ・早場米）。中央高地の避暑地は軽井沢。" },
+
+  // テーマ22：関東
+  { id:"t22_1", theme:22, q:"関東平野の火山灰の赤土、日本最長の砂浜海岸、冬に吹く乾いた風と防風林は？", a:"関東ローム ／ 九十九里浜 ／ からっ風・屋敷森", e:"中禅寺湖（栃木）は日本最高標高の湖。九十九里浜は江戸時代の干鰯で有名。" },
+  { id:"t22_2", theme:22, q:"群馬嬬恋村のように大消費地から離れた産地から保冷車等で出荷する農業と、茨城・千葉・栃木の1位は？", a:"輸送園芸農業 ／ 茨城(ねぎ・ピーマン・はくさい)、千葉(落花生・日本なし)、栃木(いちご)", e:"千葉の銚子は漁獲量日本一＆しょうゆの地場産業。" },
+  { id:"t22_3", theme:22, q:"関東の4工業：掘り込み式港（日立・鹿嶋）の工業地域と、内陸組立（太田・前橋・秩父）の地域は？", a:"鹿島臨海工業地域 ／ 北関東（関東内陸）工業地域", e:"ほか京浜（出版・横浜・川崎）、京葉（唯一化学最大・市原）。" },
+  { id:"t22_4", theme:22, q:"夜間人口100人あたりの昼間人口の割合を何といい、東京と埼玉・千葉でそれぞれどうなる？", a:"昼夜間人口比率 ／ 東京は高い、埼玉・千葉は低い（通勤・通学のため）", e:"都会から地元に戻るのをUターン、出身地関係なく地方移住をIターンという。" },
+
+  // テーマ23：東北
+  { id:"t23_1", theme:23, q:"東北地方が生産する日本の米の割合と、秋田の八郎潟干拓でできた村・影響した政策は？", a:"約4分の1 ／ 大潟村・減反政策", e:"秋田平野・庄内平野・仙台平野が代表稲作地帯。青森りんご1位、山形さくらんぼ1位、福島もも2位。" },
+  { id:"t23_2", theme:23, q:"三陸・東北の養殖：仙台湾・陸奥湾・岩手県それぞれの代表は？", a:"仙台湾：かき、陸奥湾：ほたて貝、岩手：わかめ", e:"冬の副業で南部鉄器・津軽塗・大館曲げわっぱ・こけし・天童将棋駒・会津塗が発達。" },
+  { id:"t23_3", theme:23, q:"夏に千島海流上空を通って北東から東北に吹き、冷害をもたらす冷たい風は？", a:"やませ", e:"風が山を越えて風下側の気温が大きく上がる現象は「フェーン現象」。" },
+  { id:"t23_4", theme:23, q:"東北三大祭り（青森・秋田・仙台）と、青森と函館を結ぶ海底トンネルは？", a:"ねぶた祭り・竿燈まつり・七夕まつり ／ 青函トンネル", e:"仙台市は東北最大の都市で地方中枢都市。東北自動車道沿いはシリコンロード。" },
+
+  // テーマ24：北海道
+  { id:"t24_1", theme:24, q:"北海道の農業：石狩平野・十勝平野・根釧台地の中心農業と、農家の分類で北海道に多いのは？", a:"石狩：稲作、十勝：畑作、根釧：酪農 ／ 主業農家", e:"全国では副業的農家が最多だが、北海道は面積が広く大規模農業で主業農家が最多。" },
+  { id:"t24_2", theme:24, q:"十勝平野でシェア100%の砂糖原料作物と、連作障害を防ぐため作物を毎年変える農法は？", a:"てんさい（ビート） ／ 輪作", e:"てんさいの搾りかすを牛のえさにする混合農業も。北海道は乳用牛・肉用牛・漁業生産額すべて1位。" },
+  { id:"t24_3", theme:24, q:"北海道の工業都市（札幌・苫小牧・室蘭）の特色と、ラムサール条約日本初登録の湿原は？", a:"札幌：食料品、苫小牧：製紙、室蘭：鉄鋼 ／ 釧路湿原", e:"サロマ湖はほたて養殖。2005年登録の世界自然遺産は「知床」（「知床半島」と書かない）。" },
+  { id:"t24_4", theme:24, q:"夏に千島海流で冷やされて太平洋側で発生する現象、道路の雪を溶かす装置、明治の警備・農民は？", a:"濃霧 ／ ロードヒーティング ／ 屯田兵", e:"先住民はアイヌ民族（現在はアイヌ施策推進法）。明治の役所は北海道開拓使。" },
+
+  // ===== 第5章 資料の読み取り (25-26) =====
+  { id:"t25_1", theme:25, q:"1:25000と1:50000の地形図で、主曲線（細い線）と計曲線（太い線）は何mごと？", a:"1:25000＝10m/50m ／ 1:50000＝20m/100m", e:"等高線の間隔が狭いほど急斜面。等高線の間隔から縮尺を逆算できる！" },
+  { id:"t25_2", theme:25, q:"等高線が頂上から凸型に突き出ている部分と、頂上に向かって凹型に入り込んでいる部分は？", a:"凸型：尾根（稜線） ／ 凹型：谷", e:"縮尺の面積問題は、必ず先に1辺の実際の長さを求めてから掛け算する。" },
+  { id:"t25_3", theme:25, q:"地図記号の由来：消防署、税務署、交番はそれぞれ何がもとになっている？", a:"消防署：さすまた、税務署：そろばんの珠、交番：警棒2本", e:"○がつくと上級（町村役場→市役所、小中学校→高校、交番→警察署）。" },
+  { id:"t26_1", theme:26, q:"資料の読み取りで最も重要な視点と、折れ線・棒・帯グラフの使い分けは？", a:"大・小／増・減に注目 ／ 折れ線：増減、棒：大小、帯：他データとの割合比較", e:"年号を含む資料では、必ず「増減」を明記して記述しよう。" },
+  { id:"t26_2", theme:26, q:"産業別有業者割合の帯グラフで「第3次最大」「第2次大」「第1次極小」「第1次大」の都府県例は？", a:"3次最大：沖縄、2次大：愛知、1次極小：大阪、1次大：鹿児島", e:"米の1人あたり供給量は戦前の半分以下に減少、社会保障は公費負担が急増。" }
+];
+
+// ==========================================
+// 4. INTERACTIVE MAP DATA (Japan 5 layers + World)
+// ==========================================
+const MAP_LAYERS = {
+  japan: [
+    { id:"geo", name:"① 地形・海流・領土", pins:[
+      { id:"j1", x:525, y:75, c:"#e11d48", label:"北方領土", title:"北方領土（歯舞・色丹・国後・択捉）", desc:"南から「はしくえ」。択捉島は面積最大＆日本最北端。" },
+      { id:"j2", x:435, y:105, c:"#0284c7", label:"石狩平野", title:"石狩川・石狩平野（北海道）", desc:"三日月湖で有名。品種改良と客土で日本有数の稲作地帯に。" },
+      { id:"j3", x:490, y:118, c:"#16a34a", label:"十勝・根釧", title:"十勝平野・根釧台地（北海道）", desc:"十勝＝畑作（輪作・てんさい100%）、根釧＝酪農（乳牛日本一）。" },
+      { id:"j4", x:400, y:235, c:"#b45309", label:"奥羽山脈", title:"奥羽山脈（東北）", desc:"日本最長の山脈。東北を東西に分ける。" },
+      { id:"j5", x:432, y:248, c:"#0284c7", label:"三陸海岸", title:"三陸海岸・潮目", desc:"リアス海岸。黒潮と親潮の潮目で好漁場だが津波に注意。" },
+      { id:"j6", x:356, y:292, c:"#0284c7", label:"信濃川", title:"信濃川・越後平野（新潟）", desc:"日本最長の川（367km）。水田単作・コシヒカリ。" },
+      { id:"j7", x:318, y:342, c:"#b45309", label:"日本アルプス", title:"日本アルプス・フォッサマグナ", desc:"飛騨・木曽・赤石山脈。東側のフォッサマグナが東日本と西日本の境。" },
+      { id:"j8", x:392, y:348, c:"#16a34a", label:"関東平野", title:"関東平野・利根川・霞ヶ浦", desc:"日本最大の平野（関東ローム層）。利根川は流域面積最大。" },
+      { id:"j9", x:280, y:376, c:"#0284c7", label:"濃尾平野", title:"濃尾平野・木曽三川・輪中", desc:"標高が低く洪水対策で堤防に囲まれた「輪中」がある。" },
+      { id:"j10", x:256, y:382, c:"#0284c7", label:"琵琶湖", title:"琵琶湖（滋賀県）", desc:"日本最大の湖（近畿の水がめ）。リンを含む合成洗剤を禁止。" },
+      { id:"j11", x:185, y:332, c:"#e11d48", label:"竹島", title:"竹島（島根県）", desc:"日本海にあり韓国が領有権を主張。" },
+      { id:"j12", x:205, y:434, c:"#f59e0b", label:"讃岐平野", title:"讃岐平野・満濃池（香川）", desc:"雨少なくため池が多い。吉野川から香川用水で水を引く。" },
+      { id:"j13", x:105, y:440, c:"#16a34a", label:"筑紫平野", title:"筑紫平野・有明海", desc:"九州最大の稲作地帯（二毛作・クリーク）。有明海はのり養殖。" },
+      { id:"j14", x:118, y:468, c:"#dc2626", label:"阿蘇山", title:"阿蘇山（熊本県）", desc:"世界最大級のカルデラを持つ火山。" },
+      { id:"j15", x:112, y:506, c:"#b45309", label:"シラス台地", title:"シラス台地・桜島（鹿児島）", desc:"火山灰で水はけよくさつまいも・茶・畜産がさかん。" },
+      { id:"j16", x:42, y:515, c:"#e11d48", label:"尖閣諸島", title:"尖閣諸島・与那国島（沖縄）", desc:"東シナ海（大陸棚）。与那国島は日本最西端。" },
+      { id:"j17", x:520, y:510, c:"#e11d48", label:"沖ノ鳥/南鳥", title:"沖ノ鳥島(最南)・南鳥島(最東)", desc:"東京都。沖ノ鳥島は経済水域を守るため護岸工事。" }
+    ]},
+    { id:"ind", name:"② 8大工業地帯・地域", pins:[
+      { id:"i1", x:400, y:245, c:"#7c3aed", label:"シリコンロード", title:"シリコンロード（東北自動車道沿い）", desc:"IC工場が集積。" },
+      { id:"i2", x:382, y:328, c:"#ea580c", label:"北関東", title:"北関東工業地域（関東内陸）", desc:"太田(自動車)・前橋(電気)・秩父(セメント)。鹿島臨海(掘り込み港・日立)。" },
+      { id:"i3", x:410, y:366, c:"#ea580c", label:"京葉", title:"京葉工業地域（千葉）", desc:"唯一「化学工業」最大！市原(石油化学)・千葉/君津(鉄鋼)。" },
+      { id:"i4", x:380, y:368, c:"#ea580c", label:"京浜", title:"京浜工業地帯（東京・神奈川）", desc:"出版業、川崎(鉄鋼)、横浜(自動車・造船)。" },
+      { id:"i5", x:342, y:386, c:"#ea580c", label:"東海", title:"東海工業地域（静岡）", desc:"浜松(ピアノ100%・オートバイ)、富士(製紙パルプ日本一)。" },
+      { id:"i6", x:296, y:386, c:"#dc2626", label:"中京(1位)", title:"中京工業地帯（愛知・三重）", desc:"出荷額日本1位・機械70%。豊田(自動車)・瀬戸(陶磁器)・四日市(石油化学)。" },
+      { id:"i7", x:248, y:404, c:"#ea580c", label:"阪神", title:"阪神工業地帯（大阪・兵庫）", desc:"中小工場・金属/せんい。堺(石油化学)・神戸(造船)・パネルベイ。" },
+      { id:"i8", x:192, y:408, c:"#ea580c", label:"瀬戸内", title:"瀬戸内工業地域（岡山・広島・愛媛）", desc:"塩田跡地に立地。倉敷水島(石油化学)・広島(自動車)・今治(タオル)。" },
+      { id:"i9", x:118, y:428, c:"#64748b", label:"北九州", title:"北九州工業地帯（地域）", desc:"八幡製鉄所→エネルギー革命で衰退、出荷額最小（食料品比率大）。" },
+      { id:"i10", x:118, y:475, c:"#7c3aed", label:"シリコンアイランド", title:"シリコンアイランド（九州）", desc:"空港・九州自動車道整備でIC工場が集積。" }
+    ]},
+    { id:"reg", name:"③ 第4章 諸地域の重要トピック", pins:[
+      { id:"r1", x:505, y:134, c:"#059669", label:"釧路湿原・濃霧", title:"釧路湿原・濃霧（北海道）", desc:"ラムサール条約日本初登録。千島海流で冷やされ夏に濃霧発生。" },
+      { id:"r2", x:428, y:190, c:"#0284c7", label:"やませ", title:"やませ（東北太平洋側）", desc:"夏に千島海流上空を通って北東から吹く冷たい風→冷害の原因。" },
+      { id:"r3", x:382, y:212, c:"#d97706", label:"八郎潟/大潟村", title:"八郎潟干拓・大潟村（秋田）", desc:"湖を8割干拓して水田を造ったが、減反政策（転作・休耕）の影響を受けた。" },
+      { id:"r4", x:368, y:316, c:"#059669", label:"嬬恋村・からっ風", title:"群馬嬬恋村・からっ風・屋敷森", desc:"浅間山ふもとでキャベツの高冷地農業。冬は越後山脈を越えた乾いたからっ風。" },
+      { id:"r5", x:332, y:352, c:"#059669", label:"甲府・諏訪・野辺山", title:"甲府盆地・諏訪湖・野辺山原（中部）", desc:"甲府＝もも/ぶどう1位、野辺山原＝レタス高冷地、諏訪＝精密機械。" },
+      { id:"r6", x:240, y:408, c:"#0284c7", label:"ポートアイランド", title:"ポートアイランド・淡路島（兵庫）", desc:"神戸の丘陵地の土で造った人工島。淡路島はたまねぎ産地。" },
+      { id:"r7", x:212, y:418, c:"#dc2626", label:"本州四国連絡橋", title:"本州四国連絡橋3ルート", desc:"東から①明石海峡＆大鳴門橋、②瀬戸大橋（児島−坂出）、③しまなみ海道（尾道−今治）。" },
+      { id:"r8", x:146, y:412, c:"#b45309", label:"秋吉台", title:"秋吉台（山口県）", desc:"石灰岩が雨水・地下水に侵食されてできた「カルスト地形」。" },
+      { id:"r9", x:185, y:454, c:"#16a34a", label:"高知平野", title:"高知平野の促成栽培", desc:"温暖な気候とビニールハウスでなす（1位）・ピーマンを早づくり。" },
+      { id:"r10", x:126, y:432, c:"#059669", label:"エコタウン", title:"北九州エコタウン・水俣環境モデル都市", desc:"公害を克服しリサイクル産業や環境保全の先進都市へ。" },
+      { id:"r11", x:134, y:490, c:"#16a34a", label:"宮崎平野", title:"宮崎平野の促成栽培・畜産", desc:"きゅうり・ピーマンの促成栽培と、豚・肉用若鶏（全国2位）。" },
+      { id:"r12", x:68, y:516, c:"#0284c7", label:"沖縄・さんご礁", title:"沖縄の台風対策・さんご礁・基地問題", desc:"低い屋根・しっくい・石垣。1972年返還、日本の米軍基地の約70%が集中。" }
+    ]},
+    { id:"craft", name:"④ 伝統的工芸品", pins:[
+      { id:"c1", x:398, y:185, c:"#d97706", label:"津軽塗", title:"津軽塗（青森県弘前市）", desc:"冬の雪で農作業できない東北の副業として発達。" },
+      { id:"c2", x:416, y:222, c:"#d97706", label:"南部鉄器", title:"南部鉄器（岩手県盛岡市）", desc:"岩手県を代表する伝統工芸。" },
+      { id:"c3", x:388, y:214, c:"#d97706", label:"曲げわっぱ", title:"大館曲げわっぱ（秋田県大館市）", desc:"秋田すぎを使った伝統工芸。" },
+      { id:"c4", x:380, y:265, c:"#d97706", label:"将棋駒/こけし", title:"天童将棋駒(山形)・宮城伝統こけし・会津塗(福島)", desc:"東北各県を代表する伝統工芸品。" },
+      { id:"c5", x:296, y:318, c:"#d97706", label:"輪島塗・九谷焼", title:"輪島塗・九谷焼・加賀友禅（石川県）", desc:"北陸を代表する入試超頻出の伝統工芸。" },
+      { id:"c6", x:306, y:364, c:"#d97706", label:"美濃和紙・焼", title:"美濃和紙・美濃焼（岐阜）／ 赤津焼（瀬戸）", desc:"中部地方の代表的な和紙・陶磁器。" },
+      { id:"c7", x:250, y:392, c:"#d97706", label:"西陣織・清水焼", title:"西陣織・清水焼・京友禅（京都）／ 信楽焼（滋賀）", desc:"近畿地方の代表的な伝統工芸。" },
+      { id:"c8", x:205, y:402, c:"#d97706", label:"備前焼", title:"備前焼（岡山県備前市）", desc:"素朴な焼き締めの陶器。" },
+      { id:"c9", x:172, y:406, c:"#d97706", label:"熊野筆", title:"熊野筆（広島県）／ 萩焼（山口県）", desc:"中国地方を代表する伝統工芸。" },
+      { id:"c10", x:96, y:438, c:"#d97706", label:"伊万里・有田焼", title:"伊万里焼・有田焼（佐賀）／ 博多人形（福岡）", desc:"有田周辺で焼かれ伊万里港から運ばれた磁器。" }
+    ]},
+    { id:"heritage", name:"⑤ 日本の世界遺産", pins:[
+      { id:"h1", x:505, y:88, c:"#16a34a", label:"知床(自然)", title:"【自然】知床（北海道）", desc:"流氷と原生林の生態系。「知床半島」とは書かない。" },
+      { id:"h2", x:392, y:198, c:"#16a34a", label:"白神山地(自然)", title:"【自然】白神山地（青森・秋田）", desc:"ぶな原生林。屋久島とともに日本初の自然遺産。" },
+      { id:"h3", x:412, y:248, c:"#ea580c", label:"平泉(文化)", title:"【文化】平泉（岩手県）", desc:"奥州藤原氏の中尊寺金色堂など。" },
+      { id:"h4", x:345, y:275, c:"#ea580c", label:"佐渡島の金山", title:"【文化】佐渡島の金山（新潟県）", desc:"2024年登録。17世紀世界最大の金生産地。" },
+      { id:"h5", x:375, y:328, c:"#ea580c", label:"日光・富岡", title:"【文化】日光の社寺(栃木)・富岡製糸場(群馬)", desc:"日光東照宮と明治の官営模範工場。" },
+      { id:"h6", x:350, y:372, c:"#ea580c", label:"富士山(文化)", title:"【文化】富士山（山梨・静岡）", desc:"信仰の対象と芸術の源泉（自然遺産ではなく文化遺産）。" },
+      { id:"h7", x:302, y:342, c:"#ea580c", label:"白川郷(文化)", title:"【文化】白川郷・五箇山の合掌造り集落（岐阜・富山）", desc:"豪雪対策の急勾配屋根。" },
+      { id:"h8", x:256, y:405, c:"#ea580c", label:"法隆寺・古都", title:"【文化】法隆寺・古都奈良/京都・百舌鳥古市古墳群", desc:"近畿に集中する日本を代表する文化遺産。" },
+      { id:"h9", x:166, y:414, c:"#ea580c", label:"原爆・厳島", title:"【文化】原爆ドーム・厳島神社(広島)／ 姫路城(兵庫)", desc:"原爆ドームは負の世界遺産。島根には石見銀山。" },
+      { id:"h10", x:102, y:525, c:"#16a34a", label:"屋久島(自然)", title:"【自然】屋久島（鹿児島県）", desc:"樹齢数千年の屋久すぎ。日本初の自然遺産。" },
+      { id:"h11", x:72, y:515, c:"#16a34a", label:"奄美・沖縄(自然)", title:"【自然】奄美大島・徳之島・沖縄島北部・西表島", desc:"希少な固有種の生態系（沖縄には文化遺産グスクも）。" },
+      { id:"h12", x:460, y:510, c:"#16a34a", label:"小笠原(自然)", title:"【自然】小笠原諸島（東京都）", desc:"大陸と陸続きになったことのない特異な生態系。" }
+    ]}
+  ],
+  world: [
+    { id:"w_all", name:"🌍 世界地理 重要スポット", pins:[
+      { id:"w1", x:345, y:88, c:"#0284c7", label:"ロンドン", title:"ロンドン（イギリス・本初子午線）", desc:"経度0度。西岸海洋性気候（北大西洋海流＋偏西風）。北海油田。" },
+      { id:"w2", x:368, y:96, c:"#ea580c", label:"ルール/EU", title:"ルール工業地帯(独)・ブリュッセル(EU)・ユーロポート(蘭)", desc:"ライン川の水運で発達。" },
+      { id:"w3", x:378, y:54, c:"#0284c7", label:"フィヨルド", title:"スカンディナビア半島（北欧）", desc:"氷河が大陸を削ったフィヨルド。福祉・環境先進国。" },
+      { id:"w4", x:442, y:75, c:"#64748b", label:"ウラル山脈", title:"ウラル山脈（ロシア）", desc:"アジアとヨーロッパの境。タイガ・石油・天然ガス。" },
+      { id:"w5", x:375, y:168, c:"#d97706", label:"サハラ・サヘル", title:"サハラ砂漠・サヘル", desc:"世界最大の砂漠。サヘルは過放牧による砂漠化が進行。" },
+      { id:"w6", x:404, y:164, c:"#0284c7", label:"ナイル川", title:"ナイル川・エジプト", desc:"世界最長の川。直線国境。" },
+      { id:"w7", x:388, y:286, c:"#7c3aed", label:"南アフリカ", title:"南アフリカ共和国・喜望峰", desc:"白金（プラチナ）生産1位（70%超）。かつてのアパルトヘイト。" },
+      { id:"w8", x:440, y:162, c:"#d97706", label:"ペルシャ湾", title:"サウジアラビア・UAE（OPEC）", desc:"日本の主要石油輸入先。オアシスでナツメヤシ。" },
+      { id:"w9", x:498, y:146, c:"#b45309", label:"ヒマラヤ/インド", title:"ヒマラヤ山脈・インド", desc:"人口世界1位、ICT産業・デカン高原の綿花・ヒンドゥー教。" },
+      { id:"w10", x:565, y:140, c:"#dc2626", label:"中国", title:"中華人民共和国（長江・経済特区）", desc:"GDP2位・世界の工場。北部小麦・南部稲作・石炭1位。" },
+      { id:"w11", x:548, y:194, c:"#16a34a", label:"東南アジア", title:"東南アジア（メコン川・シンガポール）", desc:"赤道直下シンガポール（中継貿易）。ASEAN・プランテーション。" },
+      { id:"w12", x:612, y:268, c:"#ea580c", label:"オーストラリア", title:"オーストラリア（大鑽井盆地）", desc:"鉄鉱石・ボーキサイト1位。羊毛・多文化社会・南半球。" },
+      { id:"w13", x:122, y:118, c:"#b45309", label:"ロッキー/SV", title:"ロッキー山脈・シリコンバレー", desc:"西経100度が500mmの境。サンフランシスコ付近にシリコンバレー。" },
+      { id:"w14", x:184, y:114, c:"#dc2626", label:"NY/五大湖", title:"メガロポリス・五大湖・国連本部", desc:"GDP1位。ニューヨークは国際金融都市＆国際連合本部。" },
+      { id:"w15", x:236, y:214, c:"#16a34a", label:"アマゾン", title:"アマゾン川・ブラジル（セルバ）", desc:"流域面積世界最大。コーヒー・さとうきび1位、バイオエタノール。" },
+      { id:"w16", x:224, y:276, c:"#b45309", label:"アンデス/パンパ", title:"アンデス山脈・チリ・パンパ", desc:"チリ＝銅鉱1位。アルゼンチン＝パンパ（穀倉地帯）。" }
+    ]}
+  ]
+};
+
+// ==========================================
+// 5. MAP SYMBOLS DATA (SVG 24種・テーマ25)
+// ==========================================
+const MAP_SYMBOLS = [
+  { name:"市役所", tip:"町村役場の○の中に、さらに○がついた「二重丸（◎）」。○がつくと上級を表す！", svg:`<circle cx="50" cy="50" r="24" fill="none" stroke="#1e293b" stroke-width="5"/><circle cx="50" cy="50" r="12" fill="none" stroke="#1e293b" stroke-width="5"/>` },
+  { name:"町村役場", tip:"シンプルな○（一重丸）。これに○が増えると市役所（◎）になる。", svg:`<circle cx="50" cy="50" r="22" fill="none" stroke="#1e293b" stroke-width="5"/>` },
+  { name:"官公署", tip:"独自の地図記号を持たない役所のこと。漢字の「公」がもとになっている。", svg:`<circle cx="50" cy="56" r="18" fill="none" stroke="#1e293b" stroke-width="4.5"/><path d="M44 24 L50 34 L56 24" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>` },
+  { name:"小・中学校", tip:"漢字の「文」。これに○がつくと高等学校になる。", svg:`<text x="50" y="68" text-anchor="middle" font-size="52" font-weight="bold" fill="#1e293b">文</text>` },
+  { name:"高等学校", tip:"小・中学校の「文」を○で囲んだもの。○がつくと上級！", svg:`<circle cx="50" cy="50" r="28" fill="none" stroke="#1e293b" stroke-width="4.5"/><text x="50" y="64" text-anchor="middle" font-size="38" font-weight="bold" fill="#1e293b">文</text>` },
+  { name:"郵便局", tip:"郵便マーク「〒」を○で囲んだ記号。", svg:`<circle cx="50" cy="50" r="28" fill="none" stroke="#1e293b" stroke-width="4.5"/><text x="50" y="65" text-anchor="middle" font-size="38" font-weight="bold" fill="#1e293b">〒</text>` },
+  { name:"裁判所", tip:"昔の役人が使った「立札」の形がもとになっている。", svg:`<path d="M50 20 L30 56 L70 56 Z M50 56 L50 82" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>` },
+  { name:"税務署", tip:"計算に使う「そろばんの珠（たま）」の形が由来！", svg:`<polygon points="50,24 72,50 50,76 28,50" fill="none" stroke="#1e293b" stroke-width="4.5"/><line x1="16" y1="50" x2="28" y2="50" stroke="#1e293b" stroke-width="4.5"/><line x1="72" y1="50" x2="84" y2="50" stroke="#1e293b" stroke-width="4.5"/>` },
+  { name:"消防署", tip:"昔の火事のとき延焼を防ぐため隣の家を壊すのに使った道具「さすまた」が由来。", svg:`<path d="M28 24 C28 48 72 48 72 24 M50 42 L50 80" fill="none" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>` },
+  { name:"警察署", tip:"交番の「×」を○で囲んだもの。○がつくと上級（交番→警察署）！", svg:`<circle cx="50" cy="50" r="27" fill="none" stroke="#1e293b" stroke-width="4.5"/><line x1="33" y1="33" x2="67" y2="67" stroke="#1e293b" stroke-width="5"/><line x1="67" y1="33" x2="33" y2="67" stroke="#1e293b" stroke-width="5"/>` },
+  { name:"交番", tip:"警棒を2本重ねた「×」のイメージ。○がつくと警察署になる。", svg:`<line x1="28" y1="28" x2="72" y2="72" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/><line x1="72" y1="28" x2="28" y2="72" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>` },
+  { name:"病院", tip:"ホームベース型の盾の中に十字。丸に十字は「保健所」なので区別しよう。", svg:`<path d="M26 24 H74 V58 L50 78 L26 58 Z" fill="none" stroke="#1e293b" stroke-width="4.5"/><line x1="50" y1="34" x2="50" y2="62" stroke="#1e293b" stroke-width="5"/><line x1="36" y1="48" x2="64" y2="48" stroke="#1e293b" stroke-width="5"/>` },
+  { name:"保健所", tip:"円の中に十字（⊕）。盾に十字の「病院」と区別しよう。", svg:`<circle cx="50" cy="50" r="26" fill="none" stroke="#1e293b" stroke-width="4.5"/><line x1="50" y1="24" x2="50" y2="76" stroke="#1e293b" stroke-width="4.5"/><line x1="24" y1="50" x2="76" y2="50" stroke="#1e293b" stroke-width="4.5"/>` },
+  { name:"工場", tip:"機械の「歯車」の形がもとになっている。これにギザギザの光線が外に伸びると「発電所」。", svg:`<circle cx="50" cy="50" r="16" fill="none" stroke="#1e293b" stroke-width="4.5"/>` + [0,45,90,135,180,225,270,315].map(a=>`<line x1="${50+16*Math.cos(a*Math.PI/180)}" y1="${50+16*Math.sin(a*Math.PI/180)}" x2="${50+26*Math.cos(a*Math.PI/180)}" y2="${50+26*Math.sin(a*Math.PI/180)}" stroke="#1e293b" stroke-width="5"/>`).join("") },
+  { name:"発電所", tip:"工場の歯車マークに、電気の「稲妻」のような線が加わったもの。", svg:`<circle cx="50" cy="50" r="14" fill="none" stroke="#1e293b" stroke-width="4"/>` + [0,45,90,135,180,225,270,315].map(a=>`<line x1="${50+14*Math.cos(a*Math.PI/180)}" y1="${50+14*Math.sin(a*Math.PI/180)}" x2="${50+22*Math.cos(a*Math.PI/180)}" y2="${50+22*Math.sin(a*Math.PI/180)}" stroke="#1e293b" stroke-width="4"/>`).join("") + `<polyline points="12,50 22,42 28,50" fill="none" stroke="#1e293b" stroke-width="3.5"/><polyline points="72,50 78,58 88,50" fill="none" stroke="#1e293b" stroke-width="3.5"/>` },
+  { name:"図書館", tip:"開いた本の形がもとになっている。柱のある建物は「博物館・美術館」。", svg:`<path d="M18 32 Q34 26 50 36 Q66 26 82 32 V72 Q66 66 50 76 Q34 66 18 72 Z M50 36 V76" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>` },
+  { name:"博物館・美術館", tip:"ギリシャ神殿風の屋根と3本の柱の形。", svg:`<polygon points="18,40 50,20 82,40" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/><line x1="28" y1="40" x2="28" y2="72" stroke="#1e293b" stroke-width="5"/><line x1="50" y1="40" x2="50" y2="72" stroke="#1e293b" stroke-width="5"/><line x1="72" y1="40" x2="72" y2="72" stroke="#1e293b" stroke-width="5"/><line x1="18" y1="74" x2="82" y2="74" stroke="#1e293b" stroke-width="5"/>` },
+  { name:"田（水田）", tip:"収穫したあとの稲の切り株が2本並んだ形が由来。", svg:`<line x1="40" y1="26" x2="40" y2="74" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="26" x2="60" y2="74" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>` },
+  { name:"畑", tip:"植物が芽を出す「双葉（V字）」の形が由来。", svg:`<polyline points="26,34 50,68 74,34" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` },
+  { name:"果樹園", tip:"「りんご」をモチーフにした形（丸の上に小さな軸）。", svg:`<circle cx="50" cy="56" r="20" fill="none" stroke="#1e293b" stroke-width="5"/><line x1="50" y1="22" x2="50" y2="36" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>` },
+  { name:"茶畑", tip:"お茶の実を切った断面（点3つの三角形）が由来。", svg:`<circle cx="50" cy="30" r="6" fill="#1e293b"/><circle cx="32" cy="64" r="6" fill="#1e293b"/><circle cx="68" cy="64" r="6" fill="#1e293b"/>` },
+  { name:"桑畑", tip:"養蚕（かいこ）のえさになる桑の木を横から見た形（Y字）。", svg:`<path d="M28 24 Q50 50 50 50 Q50 50 72 24 M50 50 V78 M32 78 H68" fill="none" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>` },
+  { name:"広葉樹林", tip:"葉っぱが丸く広がる木を横から見た形。とがったΛ型は「針葉樹林」。", svg:`<circle cx="50" cy="46" r="22" fill="none" stroke="#1e293b" stroke-width="5"/><line x1="50" y1="68" x2="50" y2="82" stroke="#1e293b" stroke-width="5"/>` },
+  { name:"針葉樹林", tip:"葉がとがった杉などの木を横から見た形（Λ型）。丸い木は「広葉樹林」。", svg:`<polyline points="28,76 50,24 72,76" fill="none" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>` }
+];
+
+// ==========================================
+// 6. CLIMOGRAPHS (Japan + World)
+// ==========================================
+const CLIMOGRAPHS = [
+  { scope:"japan", name:"北海道の気候（札幌など）", region:"亜寒帯（冷帯）", temp:[-4,-3,1,7,12,17,21,22,18,12,5,-1], rain:[110,95,80,55,55,48,80,125,135,110,105,110], tip:"0℃以下が約4か月、6月（梅雨）の降水量が少ないのが特徴。" },
+  { scope:"japan", name:"南西諸島の気候（那覇など）", region:"沖縄県・亜熱帯", temp:[17,17,19,21,24,27,29,29,28,25,22,19], rain:[110,120,160,165,230,250,190,240,260,155,115,105], tip:"20℃以上が約8か月、年中多雨（台風多）。" },
+  { scope:"japan", name:"太平洋側の気候・北東部（東京等）", region:"関東・東海", temp:[5,6,9,14,19,22,26,27,23,18,12,8], rain:[50,60,115,125,145,170,155,165,210,200,95,55], tip:"夏の南東季節風で夏多雨・冬乾燥。" },
+  { scope:"japan", name:"太平洋側の気候・南西部（高知等）", region:"九州・四国・紀伊", temp:[6,7,11,16,20,23,27,28,25,19,14,8], rain:[65,105,185,220,265,330,310,305,345,180,120,65], tip:"台風の影響で夏に300mm超の非常に多い降水量。" },
+  { scope:"japan", name:"日本海側の気候（新潟・金沢等）", region:"北陸・東北日本海側", temp:[3,3,6,12,17,21,25,27,23,17,11,6], rain:[240,165,145,115,110,160,210,165,200,175,245,280], tip:"冬の北西季節風で冬（11〜2月）の降水量・積雪が非常に多い。" },
+  { scope:"japan", name:"瀬戸内の気候（高松・岡山等）", region:"瀬戸内海沿岸", temp:[5,6,9,14,19,23,27,28,24,18,13,8], rain:[40,48,80,85,105,155,145,95,145,95,60,40], tip:"中国・四国山地に挟まれ年間を通して少雨＆温暖（1月0℃以上）。" },
+  { scope:"japan", name:"中央高地の気候（長野・松本等）", region:"長野・岐阜北部", temp:[-1,0,4,10,16,20,24,25,20,14,7,2], rain:[45,48,68,68,85,125,135,95,125,85,55,42], tip:"年間を通して少雨＆冷涼（1月の平均気温が0℃を下回る）！" },
+  { scope:"world", name:"熱帯雨林気候（シンガポール）", region:"赤道直下", temp:[26,27,27,28,28,28,28,28,27,27,27,26], rain:[240,160,170,150,170,160,150,170,160,170,250,290], tip:"年中高温多湿で季節の区分がない。" },
+  { scope:"world", name:"サバナ気候（バンコク等）", region:"赤道周辺", temp:[27,28,30,31,30,29,29,29,29,28,27,26], rain:[10,20,35,80,210,160,170,200,330,240,50,10], tip:"年中高温で雨季と乾季がはっきり分かれる。" },
+  { scope:"world", name:"砂漠気候（サウジアラビア）", region:"回帰線周辺", temp:[14,17,21,27,33,35,36,36,33,28,21,16], rain:[12,10,24,25,6,0,0,0,0,1,8,12], tip:"一年を通して降水量が極端に少ない。" },
+  { scope:"world", name:"地中海性気候（サンフランシスコ等）", region:"地中海・米西海岸", temp:[10,12,13,14,15,16,17,18,18,16,13,10], rain:[110,105,80,35,12,4,0,2,5,25,75,105], tip:"夏は高温乾燥、冬は温暖で降水量が多い。" },
+  { scope:"world", name:"西岸海洋性気候（ロンドン）", region:"西ヨーロッパ", temp:[5,5,7,10,13,16,18,18,15,12,8,5], rain:[55,40,42,44,49,45,45,50,49,68,59,55], tip:"高緯度ながら暖流と偏西風で夏涼しく冬暖かい（年較差小）。" },
+  { scope:"world", name:"南半球の温帯（ブエノスアイレス等）", region:"南半球", temp:[23,23,21,18,15,12,11,13,15,18,20,22], rain:[105,115,125,105,95,90,65,70,70,85,95,90], tip:"気温の折れ線が「谷型」なら南半球！" }
+];
+
+// ==========================================
+// 7. STATE & CORE INIT
+// ==========================================
+const STORAGE_KEY = "chugaku_chiri_complete_v3";
+let state = { mastered:{}, starred:{}, redSheet:true };
+
+function loadState(){ try{ const s=JSON.parse(localStorage.getItem(STORAGE_KEY)); if(s) state={...state,...s}; }catch(e){} }
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} updateHeaderStats(); renderDashboard(); }
+function resetProgress(){ if(!confirm("覚えた記録と苦手★マークをすべてリセットしますか？")) return; state.mastered={}; state.starred={}; saveState(); filterFlashcards(); }
+
+function init() {
+  loadState();
+  populateSelectors();
+  updateHeaderStats();
+  renderDashboard();
+  setMapScope("japan");
+  renderSummary();
+  filterFlashcards();
+  nextMapSymbol();
+  nextScaleProblem();
+  nextClimograph();
+  initTimeSelects();
+  generateTimeProblem();
+  generateAntiProblem();
+
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+  document.getElementById("summary-filter").addEventListener("change", renderSummary);
+  document.getElementById("fc-theme-filter").addEventListener("change", filterFlashcards);
+  document.getElementById("fc-mode-filter").addEventListener("change", filterFlashcards);
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("view-cards").classList.contains("active")) return;
+    if (e.code === "Space") { e.preventDefault(); flipCard(); }
+    if (e.code === "ArrowRight") nextCard();
+    if (e.code === "ArrowLeft") prevCard();
+  });
+}
+
+function switchView(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function populateSelectors() {
+  const mk = p => THEMES.filter(t => t.part === p).map(t => `<option value="${t.id}">${t.title}</option>`).join("");
+  const html = `
+    <option value="all">すべてのテーマ（1〜26）</option>
+    <option value="world">🌍 第1部 世界地理（1〜11）</option>
+    <option value="japan">🗾 第2部 日本の特色（12〜17）</option>
+    <option value="region">📍 第2部 日本の諸地域（18〜24）</option>
+    <option value="skill">📐 第2部 資料の読み取り（25〜26）</option>
+    <optgroup label="第1部 世界地理">${mk("world")}</optgroup>
+    <optgroup label="第2部 第3章 日本の特色">${mk("japan")}</optgroup>
+    <optgroup label="第2部 第4章 日本の諸地域">${mk("region")}</optgroup>
+    <optgroup label="第2部 第5章 資料の読み取り">${mk("skill")}</optgroup>
+  `;
+  ["summary-filter","fc-theme-filter","quiz-theme-filter"].forEach(id => document.getElementById(id).innerHTML = html);
+}
+
+function matchThemeFilter(themeId, val) {
+  if (val === "all") return true;
+  if (val === "world") return themeId <= 11;
+  if (val === "japan") return themeId >= 12 && themeId <= 17;
+  if (val === "region") return themeId >= 18 && themeId <= 24;
+  if (val === "skill") return themeId >= 25;
+  return String(themeId) === val;
+}
+
+function updateHeaderStats() {
+  document.getElementById("stat-mastered").textContent = Object.keys(state.mastered).filter(k => state.mastered[k]).length;
+  document.getElementById("stat-total").textContent = CARDS.length;
+  document.getElementById("stat-starred").textContent = Object.keys(state.starred).filter(k => state.starred[k]).length;
+}
+
+// ==========================================
+// 8. DASHBOARD
+// ==========================================
+function renderDashboard() {
+  [["world","grid-world"],["japan","grid-japan"],["region","grid-region"],["skill","grid-skill"]].forEach(([part, gid]) => {
+    document.getElementById(gid).innerHTML = THEMES.filter(t => t.part === part).map(t => {
+      const tc = CARDS.filter(c => c.theme === t.id);
+      const done = tc.filter(c => state.mastered[c.id]).length;
+      const star = tc.filter(c => state.starred[c.id]).length;
+      const pct = tc.length ? Math.round((done / tc.length) * 100) : 0;
+      return `
+        <div class="theme-card ${part}" onclick="openThemeSummary(${t.id})">
+          <span class="ch-tag">${t.ch}</span>
+          <h3>${t.title}</h3>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="theme-meta"><span>習得 ${done}/${tc.length}問 (${pct}%)</span><span>${star>0 ? '★ '+star : '✨'}</span></div>
+        </div>
+      `;
+    }).join("");
+  });
+}
+function openThemeSummary(id) { document.getElementById("summary-filter").value = String(id); renderSummary(); switchView("summary"); }
+function startQuickQuiz(scope) { document.getElementById("quiz-theme-filter").value = scope; document.getElementById("quiz-count").value = "10"; document.getElementById("quiz-only-starred").checked = false; switchView("quiz"); startQuiz(); }
+
+// ==========================================
+// 9. INTERACTIVE MAP
+// ==========================================
+let mapScope="japan", mapMode="study", mapSelectedPinId=null, mapQuizTarget=null, mapQuizStreak=0;
+
+function setMapScope(scope) {
+  mapScope = scope;
+  document.getElementById("map-btn-jp").className = scope==="japan" ? "btn btn-jp" : "btn";
+  document.getElementById("map-btn-wd").className = scope==="world" ? "btn btn-primary" : "btn";
+  document.getElementById("map-layer-select").innerHTML = MAP_LAYERS[scope].map(l => `<option value="${l.id}">${l.name}</option>`).join("");
+  mapSelectedPinId = null; renderMap();
+}
+function setMapMode(mode) {
+  mapMode = mode;
+  document.getElementById("map-mode-study").className = mode==="study" ? "btn btn-primary" : "btn btn-outline";
+  document.getElementById("map-mode-quiz").className = mode==="quiz" ? "btn btn-primary" : "btn btn-outline";
+  mapQuizStreak = 0; if (mode==="quiz") pickNextMapQuiz(); renderMap();
+}
+function getCurrentMapLayer() { const lid = document.getElementById("map-layer-select").value; return MAP_LAYERS[mapScope].find(l => l.id === lid) || MAP_LAYERS[mapScope][0]; }
+function pickNextMapQuiz() { const l = getCurrentMapLayer(); mapQuizTarget = l.pins[Math.floor(Math.random()*l.pins.length)]; }
+
+function getJapanBaseSVG() {
+  return `
+    <text x="155" y="255" font-size="13" fill="#60a5fa" font-weight="bold" letter-spacing="4">日本海</text>
+    <text x="415" y="465" font-size="13" fill="#60a5fa" font-weight="bold" letter-spacing="4">太平洋</text>
+    <text x="455" y="34" font-size="11" fill="#60a5fa" font-weight="bold">オホーツク海</text>
+    <text x="18" y="455" font-size="11" fill="#60a5fa" font-weight="bold">東シナ海</text>
+    <path d="M 140 530 Q 250 480 450 385" fill="none" stroke="#f87171" stroke-width="2.4" stroke-dasharray="6,4" opacity="0.65"/>
+    <text x="290" y="486" font-size="9" fill="#dc2626" font-weight="bold">黒潮↗</text>
+    <path d="M 555 155 Q 500 220 455 275" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-dasharray="6,4" opacity="0.65"/>
+    <text x="485" y="218" font-size="9" fill="#1d4ed8" font-weight="bold">↙親潮</text>
+    <path d="M 422 50 L 455 82 L 502 88 L 514 116 L 478 135 L 448 148 L 420 130 L 408 160 L 385 156 L 395 128 L 415 102 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.7"/>
+    <path d="M 516 92 L 528 84 L 542 74 L 552 62" fill="none" stroke="#fda4af" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 384 170 L 424 172 L 434 225 L 418 288 L 368 296 L 372 242 L 382 195 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <path d="M 368 296 L 418 288 L 424 358 L 402 385 L 388 370 L 366 378 L 358 338 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+    <path d="M 368 296 L 358 338 L 366 378 L 320 398 L 284 388 L 282 346 L 302 308 L 326 308 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <ellipse cx="342" cy="276" rx="7" ry="11" transform="rotate(25 342 276)" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+    <path d="M 282 346 L 284 388 L 266 436 L 238 430 L 234 398 L 222 396 L 226 368 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+    <path d="M 226 368 L 222 396 L 146 420 L 136 404 L 168 376 Z" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+    <path d="M 228 424 L 224 456 L 194 454 L 166 468 L 154 440 L 185 426 Z" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+    <path d="M 134 422 L 146 464 L 128 518 L 102 518 L 94 480 L 78 468 L 86 432 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <rect x="14" y="482" width="110" height="64" rx="8" fill="#fff" opacity="0.72" stroke="#93c5fd" stroke-dasharray="4,3"/>
+    <path d="M 65 516 L 82 504 M 36 526 L 46 520" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+    <text x="20" y="497" font-size="9" fill="#475569" font-weight="bold">沖縄・南西諸島</text>
+    <rect x="442" y="482" width="144" height="64" rx="8" fill="#fff" opacity="0.72" stroke="#93c5fd" stroke-dasharray="4,3"/>
+    <text x="450" y="497" font-size="9" fill="#475569" font-weight="bold">小笠原・沖ノ鳥島・南鳥島</text>
+  `;
+}
+function getWorldBaseSVG() {
+  return `
+    <line x1="0" y1="196" x2="720" y2="196" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="6,4"/>
+    <text x="8" y="191" font-size="10" fill="#dc2626" font-weight="bold">赤道 (0°)</text>
+    <line x1="348" y1="0" x2="348" y2="360" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="352" y="14" font-size="10" fill="#2563eb" font-weight="bold">本初子午線 (0°)</text>
+    <path d="M 45 45 L 185 38 L 222 86 L 195 135 L 148 168 L 128 158 L 95 112 L 58 88 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+    <path d="M 185 182 L 245 194 L 274 235 L 235 316 L 210 318 L 195 250 L 178 212 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+    <path d="M 332 52 L 428 45 L 436 112 L 385 124 L 336 118 L 328 88 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+    <path d="M 334 134 L 414 138 L 444 192 L 412 292 L 378 296 L 352 222 L 318 184 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <path d="M 428 45 L 642 52 L 622 135 L 584 185 L 535 198 L 495 178 L 440 165 L 418 128 L 436 112 Z" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+    <path d="M 565 242 L 645 245 L 652 294 L 598 298 L 560 278 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.4"/>
+    <path d="M 140 342 L 590 342 L 610 358 L 120 358 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  `;
+}
+
+function renderMap() {
+  const layer = getCurrentMapLayer();
+  const isJp = mapScope === "japan";
+  const pinsSvg = layer.pins.map((p, idx) => {
+    const isSel = mapMode==="study" && mapSelectedPinId===p.id;
+    const r = isSel ? 11 : 8;
+    return `<g class="map-pin" onclick="onMapPinClick('${p.id}')">
+      <circle cx="${p.x}" cy="${p.y}" r="${r+4}" fill="${p.c}" opacity="${isSel?0.35:0.15}"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${p.c}" stroke="#fff" stroke-width="2"/>
+      ${mapMode==="quiz"
+        ? `<text x="${p.x}" y="${p.y+3.5}" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">${idx+1}</text>`
+        : `<text x="${p.x}" y="${p.y-11}" text-anchor="middle" class="map-pin-label">${p.label}</text>`}
+    </g>`;
+  }).join("");
+  document.getElementById("map-svg-container").innerHTML = `<svg viewBox="${isJp?'0 0 600 560':'0 0 720 360'}" width="100%" style="height:auto;display:block;">${isJp?getJapanBaseSVG():getWorldBaseSVG()}${pinsSvg}</svg>`;
+  renderMapInfoPanel();
+}
+
+function onMapPinClick(pinId) {
+  const layer = getCurrentMapLayer();
+  const pin = layer.pins.find(p => p.id === pinId);
+  if (!pin) return;
+  if (mapMode === "study") { mapSelectedPinId = pinId; renderMap(); return; }
+  const ok = pin.id === mapQuizTarget.id;
+  const panel = document.getElementById("map-info-panel");
+  if (ok) {
+    mapQuizStreak++;
+    panel.innerHTML = `<div style="background:#f0fdf4;border:1px solid #86efac;padding:14px;border-radius:12px;">
+      <strong style="color:#15803d;">⭕ 正解！（連続正解: ${mapQuizStreak}）</strong>
+      <h3 style="margin:6px 0 4px;">${pin.title}</h3><p style="font-size:0.88rem;">${pin.desc}</p>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="pickNextMapQuiz();renderMap();">次の問題へ →</button></div>`;
+  } else {
+    mapQuizStreak = 0;
+    panel.innerHTML = `<div style="background:#fff1f2;border:1px solid #fda4af;padding:14px;border-radius:12px;">
+      <strong style="color:#be123c;">❌ そこは「${pin.title}」です！</strong>
+      <p style="margin-top:6px;">探している場所：<strong>${mapQuizTarget.title}</strong></p>
+      <p style="font-size:0.84rem;color:#475569;margin-top:4px;">ヒント：${mapQuizTarget.desc}</p>
+      <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="renderMap()">もう一度探す</button></div>`;
+  }
+}
+
+function renderMapInfoPanel() {
+  const layer = getCurrentMapLayer();
+  const panel = document.getElementById("map-info-panel");
+  if (mapMode === "quiz") {
+    if (!mapQuizTarget) pickNextMapQuiz();
+    panel.innerHTML = `<span style="font-size:0.78rem;font-weight:700;color:var(--primary);background:var(--primary-light);padding:3px 10px;border-radius:99px;">🎯 場所当てクイズ（連続正解: ${mapQuizStreak}）</span>
+      <h3 style="margin:10px 0 8px;font-size:1.06rem;">地図の番号ピンから選んでください！</h3>
+      <div style="background:#f8fafc;border:2px solid var(--primary-mid);padding:12px;border-radius:12px;font-size:1.04rem;font-weight:800;color:var(--primary-dark);">📍 ${mapQuizTarget.title}</div>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;"><strong>ヒント：</strong>${mapQuizTarget.desc}</p>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="pickNextMapQuiz();renderMap();">別の問題 ↻</button>`;
+    return;
+  }
+  const sel = layer.pins.find(p => p.id === mapSelectedPinId) || layer.pins[0];
+  mapSelectedPinId = sel.id;
+  panel.innerHTML = `
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;"><span style="width:13px;height:13px;border-radius:50%;background:${sel.c};display:inline-block;"></span><span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">${layer.name}</span></div>
+    <h3 style="font-size:1.1rem;margin-bottom:8px;">${sel.title}</h3>
+    <p style="font-size:0.9rem;background:#f8fafc;padding:11px 13px;border-radius:10px;border-left:4px solid ${sel.c};">${sel.desc}</p>
+    <div style="margin-top:12px;font-size:0.78rem;font-weight:700;color:var(--text-muted);">一覧から選んで確認：</div>
+    <div class="map-legend">${layer.pins.map(p=>`<span class="map-chip ${p.id===sel.id?'active':''}" onclick="onMapPinClick('${p.id}')">${p.label}</span>`).join("")}</div>`;
+}
+
+// ==========================================
+// 10. SUMMARY / FLASHCARDS / QUIZ
+// ==========================================
+function formatKeywords(t){ return t.replace(/\{\{(.+?)\}\}/g, `<span class="kw" onclick="this.classList.toggle('revealed')">$1</span>`); }
+
+function renderSummary() {
+  const filter = document.getElementById("summary-filter").value;
+  const list = SUMMARIES.filter(s => matchThemeFilter(s.themeId, filter));
+  document.getElementById("summary-container").innerHTML = list.map(sec => {
+    const t = THEMES.find(x => x.id === sec.themeId);
+    const blocks = sec.blocks.map(b => {
+      let body = b.items ? `<ul class="summary-list">${b.items.map(i=>`<li>${formatKeywords(i)}</li>`).join("")}</ul>` : "";
+      if (b.table) {
+        body += `<div class="table-scroll"><table class="data-table"><thead><tr>${b.table.headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map(r=>`<tr>${r.map(c=>`<td>${formatKeywords(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      }
+      return `<div class="summary-block"><h4>${b.heading}</h4>${body}</div>`;
+    }).join("");
+    return `<div class="summary-section ${t.part}"><div class="summary-header"><div class="theme-num">${t.id}</div><h2>${t.title}</h2><button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="jumpToCards(${t.id})">カード演習 →</button></div>${blocks}</div>`;
+  }).join("");
+}
+function jumpToCards(id){ document.getElementById("fc-theme-filter").value=String(id); document.getElementById("fc-mode-filter").value="all"; filterFlashcards(); switchView("cards"); }
+function toggleRedSheet(){ state.redSheet=!state.redSheet; const b=document.getElementById("red-sheet-btn"); b.classList.toggle("on",state.redSheet); document.getElementById("summary-container").classList.toggle("red-sheet-active",state.redSheet); b.textContent=state.redSheet?"🟥 赤シート：ON（タップで答え）":"⬜ 赤シート：OFF"; }
+function revealAllSummary(show){ document.querySelectorAll("#summary-container .kw").forEach(el=>el.classList.toggle("revealed",show)); }
+
+// Flashcards
+let fcList=[], fcIndex=0;
+function filterFlashcards(){
+  const tv=document.getElementById("fc-theme-filter").value, mv=document.getElementById("fc-mode-filter").value;
+  fcList = CARDS.filter(c => matchThemeFilter(c.theme,tv) && !(mv==="unmastered"&&state.mastered[c.id]) && !(mv==="starred"&&!state.starred[c.id]));
+  fcIndex=0; renderFlashcard();
+}
+function shuffleFlashcards(){ for(let i=fcList.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fcList[i],fcList[j]]=[fcList[j],fcList[i]]; } fcIndex=0; renderFlashcard(); }
+function renderFlashcard(){
+  const cardEl=document.getElementById("fc-card");
+  if(!fcList.length){ cardEl.style.display="none"; document.getElementById("fc-counter").textContent="0 / 0"; document.getElementById("fc-status-label").textContent="🎉 条件に合うカードがありません"; return; }
+  cardEl.style.display="block"; cardEl.classList.remove("flipped");
+  const c=fcList[fcIndex], t=THEMES.find(x=>x.id===c.theme);
+  document.getElementById("fc-counter").textContent=`${fcIndex+1} / ${fcList.length}`;
+  document.getElementById("fc-status-label").textContent=state.mastered[c.id]?"✅ 習得済み":"📖 学習中";
+  document.getElementById("fc-badge").textContent=`テーマ${c.theme}`;
+  document.getElementById("fc-badge-back").textContent=t?t.title:`テーマ${c.theme}`;
+  document.getElementById("fc-q").textContent=c.q;
+  document.getElementById("fc-a").textContent=c.a;
+  document.getElementById("fc-e").textContent=c.e;
+  const st=!!state.starred[c.id];
+  document.getElementById("fc-star-btn").classList.toggle("active",st);
+  document.getElementById("fc-star-btn-back").classList.toggle("active",st);
+}
+function flipCard(){ if(fcList.length) document.getElementById("fc-card").classList.toggle("flipped"); }
+function toggleStarCurrent(){ if(!fcList.length) return; const c=fcList[fcIndex]; state.starred[c.id]=!state.starred[c.id]; saveState(); const st=!!state.starred[c.id]; document.getElementById("fc-star-btn").classList.toggle("active",st); document.getElementById("fc-star-btn-back").classList.toggle("active",st); }
+function markCard(ok){ if(!fcList.length) return; const c=fcList[fcIndex]; state.mastered[c.id]=ok; if(!ok) state.starred[c.id]=true; saveState(); nextCard(); }
+function nextCard(){ if(!fcList.length) return; fcIndex=(fcIndex+1)%fcList.length; renderFlashcard(); }
+function prevCard(){ if(!fcList.length) return; fcIndex=(fcIndex-1+fcList.length)%fcList.length; renderFlashcard(); }
+
+// Quiz
+let quizQueue=[], quizIdx=0, quizScore=0, quizWrong=[];
+function startQuiz(){
+  const tv=document.getElementById("quiz-theme-filter").value, cnt=parseInt(document.getElementById("quiz-count").value,10), os=document.getElementById("quiz-only-starred").checked;
+  const pool = CARDS.filter(c => matchThemeFilter(c.theme,tv) && (!os || state.starred[c.id]));
+  if(!pool.length){ document.getElementById("quiz-area").innerHTML=`<div class="quiz-box empty-state">条件に合う問題がありません。</div>`; return; }
+  quizQueue=[...pool].sort(()=>Math.random()-0.5).slice(0,cnt); quizIdx=0; quizScore=0; quizWrong=[]; renderQuizQ();
+}
+function renderQuizQ(){
+  const area=document.getElementById("quiz-area");
+  if(quizIdx>=quizQueue.length){
+    const pct=Math.round(quizScore/quizQueue.length*100);
+    const wHtml=quizWrong.length?`<div style="text-align:left;margin-top:16px;"><h4 style="color:var(--danger);margin-bottom:8px;">間違えた問題（苦手★に登録）</h4>${quizWrong.map(c=>`<div style="background:#fff1f2;padding:10px;border-radius:10px;margin-bottom:7px;font-size:0.86rem;"><strong>Q. ${c.q}</strong><br><span style="color:#be123c;font-weight:700;">A. ${c.a}</span><br><span style="color:#475569;font-size:0.8rem;">${c.e}</span></div>`).join("")}</div>`:`<p style="color:var(--accent);font-weight:700;margin-top:10px;">🎉 パーフェクト！</p>`;
+    area.innerHTML=`<div class="quiz-box" style="text-align:center;"><h2>テスト結果</h2><div style="font-size:2.1rem;font-weight:800;color:var(--primary);">${quizScore} / ${quizQueue.length} (${pct}%)</div>${wHtml}<button class="btn btn-primary" style="margin-top:16px;" onclick="startQuiz()">もう一度チャレンジ</button></div>`;
+    return;
+  }
+  const cur=quizQueue[quizIdx];
+  const same=CARDS.filter(c=>c.id!==cur.id&&c.theme===cur.theme&&c.a!==cur.a), other=CARDS.filter(c=>c.id!==cur.id&&c.theme!==cur.theme&&c.a!==cur.a);
+  const dist=[...same.sort(()=>Math.random()-0.5),...other.sort(()=>Math.random()-0.5)].slice(0,3).map(c=>c.a);
+  const choices=[cur.a,...dist].sort(()=>Math.random()-0.5), labels=["ア","イ","ウ","エ"];
+  area.innerHTML=`<div class="quiz-box"><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);font-weight:700;"><span>テーマ${cur.theme}</span><span>問題 ${quizIdx+1} / ${quizQueue.length}</span></div><div class="quiz-q">${cur.q}</div><div class="quiz-choices">${choices.map((ch,i)=>`<button class="choice-btn" onclick="answerQuiz(this,${ch===cur.a})"><span style="background:var(--primary-light);color:var(--primary-dark);padding:2px 8px;border-radius:6px;font-weight:800;">${labels[i]}</span><span>${ch}</span></button>`).join("")}</div><div id="quiz-fb" class="quiz-feedback"></div></div>`;
+}
+function answerQuiz(btn, ok){
+  const cur=quizQueue[quizIdx];
+  document.querySelectorAll("#quiz-area .choice-btn").forEach(b=>{ b.disabled=true; if(b.textContent.includes(cur.a)) b.classList.add("correct"); });
+  const fb=document.getElementById("quiz-fb");
+  if(ok){ quizScore++; state.mastered[cur.id]=true; fb.className="quiz-feedback show ok"; fb.innerHTML=`<strong>⭕ 正解！</strong><p style="margin-top:5px;font-size:0.86rem;">${cur.e}</p>`; }
+  else { btn.classList.add("wrong"); state.starred[cur.id]=true; quizWrong.push(cur); fb.className="quiz-feedback show ng"; fb.innerHTML=`<strong>❌ 不正解…</strong> 正解は「<strong>${cur.a}</strong>」<p style="margin-top:5px;font-size:0.86rem;">${cur.e}</p>`; }
+  saveState();
+  const nb=document.createElement("button"); nb.className="btn btn-primary"; nb.style.marginTop="10px"; nb.textContent=quizIdx+1<quizQueue.length?"次の問題へ →":"結果を見る"; nb.onclick=()=>{ quizIdx++; renderQuizQ(); }; fb.appendChild(nb);
+}
+
+// ==========================================
+// 11. 5 DOJO (Symbols, Scale, Climograph, Time, Antipode)
+// ==========================================
+function switchDojo(type) {
+  ["sym","scale","climo","time","anti"].forEach(k => {
+    document.getElementById("dojo-"+k).style.display = k===type ? "block" : "none";
+    document.getElementById("dojo-tab-"+k).className = k===type ? "btn btn-primary" : "btn";
+  });
+}
+
+// 1) Map Symbols
+let symStreak=0, curSym=null;
+function nextMapSymbol() {
+  const pool = [...MAP_SYMBOLS].sort(()=>Math.random()-0.5);
+  curSym = pool[0];
+  const ch = pool.slice(0,4).sort(()=>Math.random()-0.5), labels=["ア","イ","ウ","エ"];
+  document.getElementById("sym-svg-box").innerHTML = `<svg viewBox="0 0 100 100" width="96" height="96" style="background:white;border-radius:12px;border:1px solid #cbd5e1;">${curSym.svg}</svg>`;
+  document.getElementById("sym-feedback").className = "quiz-feedback";
+  document.getElementById("sym-choices").innerHTML = ch.map((s,i)=>`<button class="choice-btn" onclick="answerSym(this,'${s.name}')"><span style="background:var(--skill-light);color:var(--skill);padding:2px 8px;border-radius:6px;font-weight:800;">${labels[i]}</span><span>${s.name}</span></button>`).join("");
+}
+function answerSym(btn, name) {
+  const ok = name === curSym.name;
+  document.querySelectorAll("#sym-choices .choice-btn").forEach(b=>{ b.disabled=true; if(b.textContent.includes(curSym.name)) b.classList.add("correct"); });
+  symStreak = ok ? symStreak+1 : 0; if(!ok) btn.classList.add("wrong");
+  document.getElementById("sym-score").textContent = `連続正解: ${symStreak}`;
+  const fb = document.getElementById("sym-feedback");
+  fb.className = "quiz-feedback show " + (ok?"ok":"ng");
+  fb.innerHTML = `<strong>${ok?"⭕ 正解！":"❌ 不正解…"} 【${curSym.name}】</strong><p style="margin-top:5px;font-size:0.88rem;">${curSym.tip}</p><button class="btn btn-primary" style="margin-top:10px;" onclick="nextMapSymbol()">次の地図記号へ →</button>`;
+}
+
+// 2) Scale & Contour Drill
+let scaleStreak=0, curScale=null;
+function nextScaleProblem() {
+  const kind = Math.floor(Math.random()*3);
+  let q="", ans="", dist=[], exp="";
+  if (kind === 0) {
+    // Distance
+    const sc = Math.random()<0.5 ? 25000 : 50000;
+    const cm = [2,3,4,5,6,8,10][Math.floor(Math.random()*7)];
+    const km = (cm * sc) / 100000;
+    q = `縮尺 1：${sc} の地形図上で、A−B間の長さが ${cm}cm だった。実際の距離は何kmか？`;
+    ans = `${km} km`;
+    dist = [`${km*2} km`, `${km/2} km`, `${km*10} km`];
+    exp = `${cm}cm × ${sc} ＝ ${cm*sc}cm ＝ ${cm*sc/100}m ＝ <strong>${km}km</strong>`;
+  } else if (kind === 1) {
+    // Area
+    const sc = Math.random()<0.5 ? 25000 : 50000;
+    const cm = sc===25000 ? [4,8][Math.floor(Math.random()*2)] : [2,4,6][Math.floor(Math.random()*3)];
+    const sideKm = (cm * sc) / 100000;
+    const area = sideKm * sideKm;
+    q = `縮尺 1：${sc} の地形図上で、1辺の長さが ${cm}cm の正方形の土地がある。実際の面積は何km²か？`;
+    ans = `${area} km²`;
+    dist = [`${sideKm} km²`, `${area*2} km²`, `${area*4} km²`];
+    exp = `① まず1辺の実際の長さを求める：${cm}cm × ${sc} ＝ ${sideKm}km<br>② 面積：${sideKm}km × ${sideKm}km ＝ <strong>${area}km²</strong>`;
+  } else {
+    // Contour
+    const is25 = Math.random()<0.5;
+    const sub = is25 ? 10 : 20, main = is25 ? 50 : 100, sc = is25 ? "1：25000" : "1：50000";
+    q = `縮尺の記載がない地形図で、等高線の主曲線（細い線）が ${sub}m ごと、計曲線（太い線）が ${main}m ごとに引かれている。この地形図の縮尺は？`;
+    ans = sc;
+    dist = [is25?"1：50000":"1：25000", "1：10000", "1：100000"];
+    exp = `1：25000は主曲線10m・計曲線50m、1：50000は主曲線20m・計曲線100mごと！ → <strong>${sc}</strong>`;
+  }
+  const uniq = [ans, ...dist.filter(x=>x!==ans)].slice(0,4).sort(()=>Math.random()-0.5);
+  curScale = { ans, exp };
+  document.getElementById("scale-q-text").textContent = q;
+  document.getElementById("scale-feedback").className = "quiz-feedback";
+  const labels=["ア","イ","ウ","エ"];
+  document.getElementById("scale-choices").innerHTML = uniq.map((ch,i)=>`<button class="choice-btn" onclick="answerScale(this,'${ch}')"><span style="background:var(--skill-light);color:var(--skill);padding:2px 8px;border-radius:6px;font-weight:800;">${labels[i]}</span><span>${ch}</span></button>`).join("");
+}
+function answerScale(btn, val) {
+  const ok = val === curScale.ans;
+  document.querySelectorAll("#scale-choices .choice-btn").forEach(b=>{ b.disabled=true; if(b.textContent.includes(curScale.ans)) b.classList.add("correct"); });
+  scaleStreak = ok ? scaleStreak+1 : 0; if(!ok) btn.classList.add("wrong");
+  document.getElementById("scale-score").textContent = `連続正解: ${scaleStreak}`;
+  const fb = document.getElementById("scale-feedback");
+  fb.className = "quiz-feedback show " + (ok?"ok":"ng");
+  fb.innerHTML = `<strong>${ok?"⭕ 大正解！":"❌ 惜しい！"}</strong><div class="step-box">${curScale.exp}</div><button class="btn btn-primary" style="margin-top:10px;" onclick="nextScaleProblem()">次の問題へ →</button>`;
+}
+
+// 3) Climograph
+let climoStreak=0, currentClimo=null;
+function renderClimographSVG(data) {
+  const w=360,h=235,padL=42,padR=42,padT=20,padB=26,plotW=w-padL-padR,plotH=h-padT-padB;
+  const yTemp=t=>padT+plotH*(1-(t-(-20))/60), yRain=r=>padT+plotH*(1-Math.min(r,400)/400);
+  let grid="", bars="", pts=[];
+  for(let t=-20;t<=40;t+=10){
+    const y=yTemp(t);
+    grid+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="${t===0?'#2563eb':(t===20?'#ef4444':'#e2e8f0')}" stroke-width="${(t===0||t===20)?1.4:1}" stroke-dasharray="${t===20?'4,3':''}"/>`;
+    grid+=`<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#475569">${t}</text>`;
+  }
+  for(let r=0;r<=400;r+=100) grid+=`<text x="${w-padR+6}" y="${yRain(r)+4}" text-anchor="start" font-size="10" fill="#ea580c">${r}</text>`;
+  const step=plotW/12;
+  for(let i=0;i<12;i++){
+    const cx=padL+step*i+step/2, bw=step*0.62, ry=yRain(data.rain[i]);
+    bars+=`<rect x="${cx-bw/2}" y="${ry}" width="${bw}" height="${padT+plotH-ry}" fill="#fb923c" opacity="0.78" rx="2"/>`;
+    pts.push(`${cx},${yTemp(data.temp[i])}`);
+    if(i%2===0) grid+=`<text x="${cx}" y="${h-7}" text-anchor="middle" font-size="10" fill="#475569">${i+1}月</text>`;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:390px;height:auto;"><text x="${padL-6}" y="12" text-anchor="end" font-size="10" font-weight="bold">(℃)</text><text x="${w-padR+6}" y="12" text-anchor="start" font-size="10" font-weight="bold" fill="#ea580c">(mm)</text><rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#fff" stroke="#cbd5e1"/>${grid}${bars}<polyline fill="none" stroke="#0f172a" stroke-width="2.5" points="${pts.join(' ')}"/>${pts.map(p=>{const[x,y]=p.split(',');return`<circle cx="${x}" cy="${y}" r="3" fill="#0f172a"/>`;}).join('')}</svg>`;
+}
+function nextClimograph(){
+  const sc=document.getElementById("climo-scope").value;
+  const pool=(sc==="all"?CLIMOGRAPHS:CLIMOGRAPHS.filter(c=>c.scope===sc)).sort(()=>Math.random()-0.5);
+  currentClimo=pool[0]; const ch=pool.slice(0,4).sort(()=>Math.random()-0.5), labels=["ア","イ","ウ","エ"];
+  document.getElementById("climo-svg-wrap").innerHTML=renderClimographSVG(currentClimo);
+  document.getElementById("climo-feedback").className="quiz-feedback";
+  document.getElementById("climo-choices").innerHTML=ch.map((c,i)=>`<button class="choice-btn" onclick="answerClimo(this,'${c.name}')"><span style="background:var(--primary-light);color:var(--primary-dark);padding:2px 8px;border-radius:6px;font-weight:800;">${labels[i]}</span><span>${c.name}</span></button>`).join("");
+}
+function answerClimo(btn,name){
+  const ok=name===currentClimo.name;
+  document.querySelectorAll("#climo-choices .choice-btn").forEach(b=>{ b.disabled=true; if(b.textContent.includes(currentClimo.name)) b.classList.add("correct"); });
+  climoStreak=ok?climoStreak+1:0; if(!ok) btn.classList.add("wrong");
+  document.getElementById("climo-score").textContent=`連続正解: ${climoStreak}`;
+  const fb=document.getElementById("climo-feedback");
+  fb.className="quiz-feedback show "+(ok?"ok":"ng");
+  fb.innerHTML=`<strong>${ok?"⭕ 正解！":"❌ 不正解…"} ${currentClimo.name}</strong><p style="margin-top:5px;font-size:0.86rem;">${currentClimo.tip}</p><button class="btn btn-primary" style="margin-top:10px;" onclick="nextClimograph()">次の雨温図へ →</button>`;
+}
+
+// 4) Time Diff
+let currentTimeProb=null;
+function initTimeSelects(){
+  for(let m=1;m<=12;m++) document.getElementById("ans-month").innerHTML+=`<option value="${m}">${m}</option>`;
+  for(let d=1;d<=31;d++) document.getElementById("ans-day").innerHTML+=`<option value="${d}">${d}</option>`;
+  for(let h=0;h<=11;h++) document.getElementById("ans-hour").innerHTML+=`<option value="${h}">${h===0?"0(12)":h}</option>`;
+}
+function fmtJpTime(d){ const h=d.getUTCHours(); return `${d.getUTCMonth()+1}月${d.getUTCDate()}日 ${h<12?"午前":"午後"}${h%12}時`; }
+function generateTimeProblem(){
+  const sel=document.getElementById("time-pattern-select").value, pat=sel==="mix"?[1,2,3][Math.floor(Math.random()*3)]:parseInt(sel,10);
+  const dates=[[2025,2,28],[2025,4,30],[2025,6,30],[2025,11,30],[2025,12,16],[2025,8,15]];
+  const [yr,mo,dy]=dates[Math.floor(Math.random()*dates.length)];
+  const start=new Date(Date.UTC(yr,mo-1,dy,Math.floor(Math.random()*24),0));
+  let q="",target=null,exp="";
+  if(pat===1){ target=new Date(start.getTime()-9*3600000); q=`【パターンⅠ】日本（東経135度）が ${fmtJpTime(start)} のとき、ロンドン（経度0度）は何月何日の何時？`; exp=`135÷15＝9時間戻す → <strong>${fmtJpTime(target)}</strong>`; }
+  else if(pat===2){ const c=[{n:"ニューヨーク",l:75},{n:"ロサンゼルス",l:120},{n:"サンパウロ",l:45}][Math.floor(Math.random()*3)]; const tot=9+c.l/15; target=new Date(start.getTime()-tot*3600000); q=`【パターンⅡ】日本（東経135度）が ${fmtJpTime(start)} のとき、${c.n}（西経${c.l}度）は何月何日の何時？`; exp=`経度0度経由：9＋${c.l/15}＝${tot}時間戻す → <strong>${fmtJpTime(target)}</strong>`; }
+  else { const f=[{n:"ロサンゼルス",l:120,h:12},{n:"ニューヨーク",l:75,h:14}][Math.floor(Math.random()*2)]; const tot=9+f.l/15, arr=new Date(start.getTime()+f.h*3600000); target=new Date(arr.getTime()+tot*3600000); q=`【パターンⅢ】${f.n}（西経${f.l}度）を現地時間 ${fmtJpTime(start)} 発、${f.h}時間後に成田着。日本時間は？`; exp=`①現地到着＝${fmtJpTime(arr)} ②時差${tot}時間進める → <strong>${fmtJpTime(target)}</strong>`; }
+  currentTimeProb={target,exp};
+  document.getElementById("time-q-text").textContent=q;
+  document.getElementById("ans-month").value=target.getUTCMonth()+1;
+  document.getElementById("ans-day").value=start.getUTCDate();
+  document.getElementById("time-feedback").className="quiz-feedback";
+}
+function checkTimeAnswer(){
+  const m=parseInt(document.getElementById("ans-month").value,10), d=parseInt(document.getElementById("ans-day").value,10), h24=(document.getElementById("ans-ampm").value==="pm"?12:0)+parseInt(document.getElementById("ans-hour").value,10)%12;
+  const a=currentTimeProb.target, ok=m===a.getUTCMonth()+1&&d===a.getUTCDate()&&h24===a.getUTCHours();
+  const fb=document.getElementById("time-feedback"); fb.className="quiz-feedback show "+(ok?"ok":"ng");
+  fb.innerHTML=`<strong>${ok?"⭕ 大正解！":"❌ 惜しい！"}</strong><div class="step-box">${currentTimeProb.exp}</div>`;
+}
+
+// 5) Antipode
+let currentAnti=null;
+function generateAntiProblem(){
+  const p=[{name:"東京",ns:"北緯",lat:35,ew:"東経",lon:139},{name:"札幌",ns:"北緯",lat:43,ew:"東経",lon:141},{name:"那覇",ns:"北緯",lat:26,ew:"東経",lon:128},{name:"地点A",ns:"北緯",lat:45,ew:"東経",lon:45},{name:"地点B",ns:"南緯",lat:34,ew:"東経",lon:151},{name:"地点C",ns:"北緯",lat:40,ew:"西経",lon:74}][Math.floor(Math.random()*6)];
+  currentAnti={p, ansNS:p.ns==="北緯"?"南緯":"北緯", ansLat:p.lat, ansEW:p.ew==="東経"?"西経":"東経", ansLon:180-p.lon};
+  document.getElementById("anti-q-text").textContent=`${p.name}（${p.ns}${p.lat}度、${p.ew}${p.lon}度）の「地球の真裏」の緯度と経度は？`;
+  document.getElementById("anti-lat").value=""; document.getElementById("anti-lon").value="";
+  document.getElementById("anti-feedback").className="quiz-feedback";
+}
+function checkAntiAnswer(){
+  const c=currentAnti, ok=document.getElementById("anti-ns").value===c.ansNS && parseInt(document.getElementById("anti-lat").value,10)===c.ansLat && document.getElementById("anti-ew").value===c.ansEW && parseInt(document.getElementById("anti-lon").value,10)===c.ansLon;
+  const fb=document.getElementById("anti-feedback"); fb.className="quiz-feedback show "+(ok?"ok":"ng");
+  fb.innerHTML=`<strong>${ok?"⭕ 大正解！":"❌ 惜しい！"}</strong><div class="step-box">緯度：北南逆転 → <strong>${c.ansNS}${c.ansLat}度</strong> ／ 経度：東西逆転＆180−${c.p.lon} → <strong>${c.ansEW}${c.ansLon}度</strong></div>`;
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
+
