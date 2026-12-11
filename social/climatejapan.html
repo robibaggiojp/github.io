@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中1・中2地理「日本の気候と雨温図」マスターアプリ</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #0284c7;
+    --temp-red: #ef4444;
+    --rain-blue: #3b82f6;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    color: #fff;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+  header p { font-size: 0.85rem; opacity: 0.95; }
+
+  .container {
+    max-width: 820px;
+    margin: 16px auto;
+    padding: 0 14px;
+  }
+
+  /* ナビゲーションタブ */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 12px 6px;
+    border: none;
+    border-radius: 12px;
+    background: #cbd5e1;
+    color: #334155;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(15,118,110,0.3);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* 季節風シミュレーター */
+  .season-switch {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .season-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .season-btn.active-winter {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+  }
+  .season-btn.active-summer {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+  .monsoon-box {
+    background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+    border: 2px solid #bae6fd;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .monsoon-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: center;
+    padding: 12px 4px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .m-side { flex: 1; padding: 8px; border-radius: 8px; }
+  .m-mountain {
+    background: #65a30d;
+    color: #fff;
+    padding: 16px 10px;
+    border-radius: 12px 12px 0 0;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* 3ステップフローチャート */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-item {
+    background: #f8fafc;
+    border-left: 5px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.93rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #fff;
+    margin-right: 6px;
+  }
+
+  /* 6つの気候セレクター */
+  .climate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .c-btn {
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .c-btn.active {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  }
+
+  /* 雨温図＆解説レイアウト */
+  .uonzu-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    align-items: center;
+  }
+  .uonzu-card {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .uonzu-header {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .uonzu-meta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .info-panel {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .info-panel h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+  .point-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .point-list li {
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    font-size: 0.92rem;
+  }
+
+  /* クイズ用 */
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .choice-btn {
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .choice-btn:hover { border-color: var(--primary); background: #f0fdfa; }
+  .choice-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; }
+  .choice-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+
+  .hint-box {
+    background: #fef9c3;
+    border: 1px solid #facc15;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .exp-box {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 12px;
+    display: none;
+  }
+  .exp-box.correct { display: block; background: var(--success-light); border: 2px solid var(--success); }
+  .exp-box.wrong { display: block; background: var(--danger-light); border: 2px solid var(--danger); }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .btn-hint { background: #eab308; color: #fff; }
+  .btn-next { background: var(--primary); color: #fff; flex: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🗾 日本の気候と「雨温図」がスッキリわかるアプリ</h1>
+  <p>季節風のしくみと3つの見分け方で、6つの気候区分を完全マスター！</p>
+</header>
+
+<div class="container">
+  <!-- タブ切り替え -->
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="switchTab('learn')">① 季節風と雨温図の裏ワザ</button>
+    <button class="nav-btn" onclick="switchTab('chart')">② 6つの気候＆雨温図図鑑</button>
+    <button class="nav-btn" onclick="switchTab('quiz')">③ 実践クイズ（10問）</button>
+  </div>
+
+  <!-- ① 基本＆季節風パネル -->
+  <div id="panel-learn" class="panel active">
+    <div class="card">
+      <div class="card-title">なぜ場所によって雨や雪の季節が違うの？（季節風のしくみ）</div>
+      <p style="margin-bottom:10px; font-size:0.93rem;">
+        日本には真ん中に高い山脈（越後山脈・日本アルプス・中国山地・四国山地など）が走っています。<strong>夏と冬で「季節風（モンスーン）」が吹く向きが逆になる</strong>ため、山の手前側で雨や雪が降り、山を越えた反対側は乾燥して晴れます！
+      </p>
+
+      <div class="season-switch">
+        <button class="season-btn active-winter" id="btnWinter" onclick="setSeason('winter')">⛄ 冬の季節風を見る（北西から）</button>
+        <button class="season-btn" id="btnSummer" onclick="setSeason('summer')">🌻 夏の季節風を見る（南東から）</button>
+      </div>
+
+      <div class="monsoon-box" id="monsoonDisplay"></div>
+
+      <div class="card-title">どんな雨温図も一発で見分ける「3ステップ裏ワザ」</div>
+      <p style="margin-bottom:10px; font-size:0.9rem;">
+        雨温図では、<strong style="color:var(--temp-red);">赤い折れ線グラフ＝気温（℃）</strong>、<strong style="color:var(--rain-blue);">青い棒グラフ＝降水量（mm）</strong>を表します。次の順番で見れば絶対に迷いません！
+      </p>
+      <div class="step-list">
+        <div class="step-item">
+          <span class="badge" style="background:#ef4444;">ステップ①</span><strong>まず「冬の気温（1月・2月の折れ線）」を見る！</strong><br>
+          ・冬が<strong>0℃より大きく下がる（氷点下）</strong>＆年間降水量が少ない ⇒ <strong>北海道の気候</strong>（冷帯/亜寒帯）<br>
+          ・冬でも<strong>15℃以上</strong>あって1年中あたたかい＆雨がとても多い ⇒ <strong>南西諸島の気候</strong>（沖縄など）
+        </div>
+        <div class="step-item">
+          <span class="badge" style="background:#3b82f6;">ステップ②</span><strong>次に「一番棒が高い月（雨や雪が多い季節）」を見る！</strong><br>
+          ・<strong>冬（12月・1月）の棒が一番高い</strong> ⇒ <strong>日本海側の気候</strong>（冬に大雪！）<br>
+          ・<strong>夏（6月〜9月）の棒が高い</strong>＆冬はカラッと少ない ⇒ <strong>太平洋側の気候</strong>（梅雨と台風！）
+        </div>
+        <div class="step-item">
+          <span class="badge" style="background:#eab308;">ステップ③</span><strong>1年中「棒が低い（年間降水量が1000mm前後）」ならこの2つ！</strong><br>
+          <strong>瀬戸内の気候</strong>と<strong>中央高地の気候</strong>は、どちらも山に囲まれていて1年中雨が少なめです。<br>
+          ・見分け方は<strong>「冬の気温」</strong>！冬が<strong>0℃くらいまで下がって寒い</strong>方が<strong>中央高地（長野など）</strong>、冬が<strong>5℃くらいで暖かい</strong>方が<strong>瀬戸内（岡山・高松など）</strong>です！
+        </div>
+      </div>
+
+      <div style="margin-top:16px; text-align:center;">
+        <button class="btn btn-next" onclick="switchTab('chart')">次は「6つの気候＆雨温図図鑑」で比べてみよう！ →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 6つの気候＆雨温図図鑑パネル -->
+  <div id="panel-chart" class="panel">
+    <div class="card">
+      <div class="card-title">ボタンをタップして6つの気候の「雨温図」を比べよう！</div>
+
+      <div class="climate-grid" id="climateButtons"></div>
+
+      <div class="uonzu-layout">
+        <div class="uonzu-card">
+          <div class="uonzu-header" id="chartCityTitle"></div>
+          <div class="uonzu-meta">
+            <span style="color:var(--temp-red);" id="chartAvgTemp"></span>
+            <span style="color:var(--rain-blue);" id="chartTotalRain"></span>
+          </div>
+          <div id="svgChartContainer"></div>
+        </div>
+
+        <div class="info-panel" id="climateInfoPanel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 実践クイズパネル -->
+  <div id="panel-quiz" class="panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:bold; color:#64748b; margin-bottom:8px;">
+        <span id="qProgress">第1問 / 10</span>
+        <span id="qScore">正解: 0問</span>
+      </div>
+
+      <div class="q-text" id="qText"></div>
+
+      <!-- クイズ用の雨温図表示エリア（必要な問題のみ表示） -->
+      <div class="uonzu-card" id="quizChartBox" style="max-width:340px; margin:0 auto 14px; display:none;">
+        <div class="uonzu-header" id="quizChartTitle">この都市の雨温図</div>
+        <div class="uonzu-meta">
+          <span style="color:var(--temp-red);" id="quizAvgTemp"></span>
+          <span style="color:var(--rain-blue);" id="quizTotalRain"></span>
+        </div>
+        <div id="quizSvgContainer"></div>
+      </div>
+
+      <button class="btn btn-hint" onclick="toggleHint()" style="margin-bottom:12px;">💡 ヒントを見る</button>
+      <div class="hint-box" id="qHint"></div>
+
+      <div class="choices-grid" id="qChoices"></div>
+
+      <div class="exp-box" id="qExp"></div>
+
+      <div class="btn-row">
+        <button class="btn" style="background:#cbd5e1;" onclick="prevQuiz()">← 前の問題</button>
+        <button class="btn btn-next" onclick="nextQuiz()">次の問題へ →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 6つの気候データ（月別気温℃・月別降水量mm・特徴）
+const CLIMATE_DATA = {
+  hokkaido: {
+    name: "北海道の気候",
+    city: "札幌（北海道）",
+    color: "#2563eb",
+    avgTemp: "8.9℃",
+    totalRain: "1106mm",
+    temps: [-3.6, -3.1, 0.6, 7.1, 12.4, 16.7, 20.5, 22.3, 18.1, 11.8, 4.9, -0.9],
+    rains: [114, 94, 78, 57, 53, 47, 81, 124, 135, 109, 104, 110],
+    summary: "日本唯一の「冷帯（亜寒帯）」。冬の寒さがきびしく、梅雨や台風の影響がほとんどありません。",
+    points: [
+      "<strong>見分け方①：</strong>冬（1・2・12月）の気温が<strong>0℃未満（氷点下）</strong>まで大きく下がる！",
+      "<strong>見分け方②：</strong>梅雨がないため6月の降水量が少なく、年間降水量も約1100mmと少なめ。",
+      "<strong>暮らし：</strong>寒さを防ぐため、窓が<strong>二重サッシ</strong>になっていたり玄関に風除室があります。"
+    ]
+  },
+  nihonkai: {
+    name: "日本海側の気候",
+    city: "金沢（石川県）・新潟",
+    color: "#0284c7",
+    avgTemp: "14.6℃",
+    totalRain: "2399mm",
+    temps: [3.8, 4.2, 7.3, 12.8, 17.8, 21.6, 25.7, 27.3, 23.2, 17.4, 11.7, 6.6],
+    rains: [270, 176, 159, 145, 145, 170, 232, 179, 217, 195, 247, 264],
+    summary: "冬に大陸から吹く北西の季節風が、日本海の暖流（対馬海流）の上で水蒸気をたっぷりふくみ、山脈にぶつかって大雪を降らせます。",
+    points: [
+      "<strong>見分け方①：</strong><strong>冬（11月〜2月）の降水量の棒が一番高い</strong>！（これだけで一発確定！）",
+      "<strong>見分け方②：</strong>年間降水量が2000mmを超えてとても多い。",
+      "<strong>注意：</strong>北海道・東北の日本海側は冬が0℃以下になりますが、「冬に棒が高い」のはすべて日本海側です。"
+    ]
+  },
+  taiheiyo: {
+    name: "太平洋側の気候",
+    city: "東京・静岡・高知",
+    color: "#ea580c",
+    avgTemp: "15.8℃",
+    totalRain: "1598mm",
+    temps: [5.4, 6.1, 9.4, 14.3, 18.8, 21.9, 25.7, 26.9, 23.3, 18.0, 12.5, 7.7],
+    rains: [59, 65, 117, 134, 138, 168, 156, 155, 224, 215, 96, 61],
+    summary: "夏は太平洋から吹く南東の季節風や梅雨・台風の影響で雨が多く、冬は山脈を越えた乾燥した風が吹くため晴れの日が続きます。",
+    points: [
+      "<strong>見分け方①：</strong><strong>夏（6月の梅雨・9月の台風）に棒が高く</strong>、<strong>冬（12・1月）は棒が低い</strong>。",
+      "<strong>見分け方②：</strong>年間降水量は1500mm〜2500mm程度で比較的多い。",
+      "<strong>特徴：</strong>冬は乾燥した晴天が続き、「からっ風」と呼ばれる冷たい風が吹く地域もあります。"
+    ]
+  },
+  setouchi: {
+    name: "瀬戸内の気候",
+    city: "高松（香川県）・岡山",
+    color: "#d97706",
+    avgTemp: "16.3℃",
+    totalRain: "1124mm",
+    temps: [5.5, 5.9, 9.0, 14.2, 19.1, 22.9, 27.0, 28.1, 24.2, 18.4, 12.7, 7.8],
+    rains: [39, 48, 73, 78, 102, 150, 144, 101, 149, 108, 56, 42],
+    summary: "北の中国山地と南の四国山地に挟まれているため、夏も冬も季節風が山にさえぎられ、1年を通して雨が少なく温暖です。",
+    points: [
+      "<strong>見分け方①：</strong><strong>年間降水量が1000〜1100mm前後</strong>と少ない（棒グラフが全体的に低い）。",
+      "<strong>見分け方②（中央高地との違い）：</strong>冬の気温が<strong>5℃前後</strong>あり、氷点下にはならない！",
+      "<strong>暮らし：</strong>水不足に備えるため、古くから<strong>「ため池」</strong>が多く作られています。"
+    ]
+  },
+  chuokochi: {
+    name: "中央高地の気候",
+    city: "松本・長野（長野県）",
+    color: "#7c3aed",
+    avgTemp: "11.9℃",
+    totalRain: "933mm",
+    temps: [-0.6, 0.2, 4.1, 10.2, 15.8, 19.6, 23.6, 24.5, 20.0, 13.3, 7.1, 1.8],
+    rains: [40, 38, 64, 62, 85, 110, 125, 96, 131, 102, 50, 30],
+    summary: "周囲を高い山脈に囲まれた内陸の盆地が多く、海からの湿った風が届きにくいため降水量が少なく、夏と冬・昼と夜の気温差（寒暖差）が大きくなります。",
+    points: [
+      "<strong>見分け方①：</strong><strong>年間降水量が1000mm前後</strong>でとても少ない（瀬戸内と同じくらい棒が低い）。",
+      "<strong>見分け方②（瀬戸内との違い）：</strong>標高が高い内陸なので、冬の気温が<strong>0℃近く（氷点下）まで下がる</strong>！",
+      "<strong>農業：</strong>夏でも涼しい高地（野辺山原や嬬恋村など）では、レタスやキャベツの<strong>高原野菜の抑制栽培</strong>が盛んです。"
+    ]
+  },
+  nansei: {
+    name: "南西諸島の気候",
+    city: "那覇（沖縄県）",
+    color: "#dc2626",
+    avgTemp: "23.1℃",
+    totalRain: "2041mm",
+    temps: [17.0, 17.1, 18.9, 21.4, 24.0, 26.8, 28.9, 28.7, 27.6, 25.2, 22.1, 18.7],
+    rains: [107, 120, 161, 166, 232, 247, 141, 241, 261, 153, 110, 102],
+    summary: "亜熱帯に近い温暖な気候で、1年中気温が高く、梅雨や夏の台風によって年間2000mm以上のたくさんの雨が降ります。",
+    points: [
+      "<strong>見分け方①：</strong>折れ線グラフ（気温）が高い位置にあり、<strong>冬（1月）でも15℃以上</strong>ある！（一発確定！）",
+      "<strong>見分け方②：</strong>年平均気温が20℃を超え、年間降水量も2000mm以上と非常に多い。",
+      "<strong>農業：</strong>あたたかい気候を生かした<strong>サトウキビ</strong>やパイナップル、冬から春に出荷する<strong>促成栽培（電照菊など）</strong>が盛んです。"
+    ]
+  }
+};
+
+// SVGで雨温図を描画する関数
+function createUonzuSVG(temps, rains) {
+  const w = 310, h = 230;
+  const padL = 34, padR = 36, padT = 18, padB = 26;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  // 気温軸: -10℃ 〜 30℃ (幅40℃)
+  const tempToY = (t) => padT + plotH - ((t - (-10)) / 40) * plotH;
+  // 降水量軸: 0mm 〜 400mm
+  const rainToY = (r) => padT + plotH - (r / 400) * plotH;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" style="background:#fff; border-radius:8px;">`;
+
+  // 横グリッド線と目盛り
+  const tempTicks = [-10, 0, 10, 20, 30];
+  tempTicks.forEach((t, i) => {
+    const y = tempToY(t);
+    const rVal = i * 100; // 0, 100, 200, 300, 400
+    const isZero = t === 0;
+    svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${isZero ? '#94a3b8' : '#e2e8f0'}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? '3,2' : 'none'}"/>`;
+    svg += `<text x="${padL - 4}" y="${y + 4}" text-anchor="end" font-size="10" fill="#ef4444" font-weight="bold">${t}°</text>`;
+    svg += `<text x="${w - padR + 4}" y="${y + 4}" text-anchor="start" font-size="10" fill="#3b82f6" font-weight="bold">${rVal}</text>`;
+  });
+
+  // 棒グラフ（降水量）と月ラベル
+  const colW = plotW / 12;
+  rains.forEach((r, idx) => {
+    const x = padL + idx * colW + 3;
+    const barW = colW - 6;
+    const y = rainToY(Math.min(r, 400));
+    const barH = (padT + plotH) - y;
+    svg += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" fill="#60a5fa" rx="2"/>`;
+    if (idx % 2 === 0 || idx === 11) {
+      svg += `<text x="${padL + idx * colW + colW / 2}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#475569">${idx + 1}月</text>`;
+    }
+  });
+
+  // 折れ線グラフ（気温）
+  let points = [];
+  temps.forEach((t, idx) => {
+    const cx = padL + idx * colW + colW / 2;
+    const cy = tempToY(t);
+    points.push(`${cx},${cy}`);
+  });
+  svg += `<polyline points="${points.join(' ')}" fill="none" stroke="#ef4444" stroke-width="2.5"/>`;
+  temps.forEach((t, idx) => {
+    const cx = padL + idx * colW + colW / 2;
+    const cy = tempToY(t);
+    svg += `<circle cx="${cx}" cy="${cy}" r="3" fill="#ef4444"/>`;
+  });
+
+  // 外枠
+  svg += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd5e1" stroke-width="1"/>`;
+  svg += `</svg>`;
+  return svg;
+}
+
+// タブ切り替え
+function switchTab(tab) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+
+  const idx = tab === 'learn' ? 0 : tab === 'chart' ? 1 : 2;
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// ① 季節風の切り替え
+function setSeason(season) {
+  const btnW = document.getElementById('btnWinter');
+  const btnS = document.getElementById('btnSummer');
+  const box = document.getElementById('monsoonDisplay');
+
+  if (season === 'winter') {
+    btnW.className = 'season-btn active-winter';
+    btnS.className = 'season-btn';
+    box.innerHTML = `
+      <div class="monsoon-diagram">
+        <div class="m-side" style="background:#dbeafe; color:#1e40af;">
+          <strong>🌊 日本海側（北西）</strong><br>
+          大陸からの北西の季節風が日本海の水蒸気を吸い上げ、山にぶつかって<br>
+          <span style="background:#fef08a; padding:2px 6px; border-radius:4px; color:#b91c1c;">⛄ 大雪・雨が多くなる！</span>
+        </div>
+        <div style="font-size:1.3rem;">💨➡</div>
+        <div class="m-mountain">⛰️<br>中央の<br>山脈</div>
+        <div style="font-size:1.3rem;">💨➡</div>
+        <div class="m-side" style="background:#ffedd5; color:#9a3412;">
+          <strong>☀️ 太平洋側（南東）</strong><br>
+          山で雪を降らせた後の乾いた風（からっ風）が吹きおりるため<br>
+          <span style="background:#fef08a; padding:2px 6px; border-radius:4px;">乾燥して晴れが続く！</span>
+        </div>
+      </div>
+      <p style="font-size:0.9rem;">👉 だから<strong>日本海側の雨温図は「冬（12月・1月）の棒が一番高い」</strong>形になります！</p>
+    `;
+  } else {
+    btnW.className = 'season-btn';
+    btnS.className = 'season-btn active-summer';
+    box.innerHTML = `
+      <div class="monsoon-diagram">
+        <div class="m-side" style="background:#ffedd5; color:#9a3412;">
+          <strong>☀️ 日本海側・内陸</strong><br>
+          山を越えたあとの乾いた熱い風が吹きおりるため（フェーン現象）<br>
+          <span style="background:#fef08a; padding:2px 6px; border-radius:4px;">夏は晴れて気温が上がる！</span>
+        </div>
+        <div style="font-size:1.3rem;">⬅💨</div>
+        <div class="m-mountain">⛰️<br>中央の<br>山脈</div>
+        <div style="font-size:1.3rem;">⬅💨</div>
+        <div class="m-side" style="background:#dbeafe; color:#1e40af;">
+          <strong>🌊 太平洋側（南東）</strong><br>
+          太平洋からの湿った南東の季節風が山にぶつかり、梅雨や台風もあって<br>
+          <span style="background:#fef08a; padding:2px 6px; border-radius:4px; color:#b91c1c;">☔ 夏に雨が多くなる！</span>
+        </div>
+      </div>
+      <p style="font-size:0.9rem;">👉 だから<strong>太平洋側の雨温図は「夏（6月〜9月）の棒が高い」</strong>形になります！</p>
+    `;
+  }
+}
+
+// ② 6つの気候図鑑の初期化と描画
+let currentClimateKey = 'taiheiyo';
+
+function initClimateButtons() {
+  const container = document.getElementById('climateButtons');
+  container.innerHTML = '';
+  Object.keys(CLIMATE_DATA).forEach(key => {
+    const item = CLIMATE_DATA[key];
+    const btn = document.createElement('button');
+    btn.className = 'c-btn' + (key === currentClimateKey ? ' active' : '');
+    if (key === currentClimateKey) {
+      btn.style.background = item.color;
+      btn.style.borderColor = item.color;
+    }
+    btn.textContent = item.name;
+    btn.onclick = () => {
+      currentClimateKey = key;
+      initClimateButtons();
+      renderClimateDetail();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderClimateDetail() {
+  const data = CLIMATE_DATA[currentClimateKey];
+  document.getElementById('chartCityTitle').textContent = `📊 ${data.name}（例：${data.city}）`;
+  document.getElementById('chartAvgTemp').textContent = `平均気温: ${data.avgTemp}`;
+  document.getElementById('chartTotalRain').textContent = `年間降水量: ${data.totalRain}`;
+  document.getElementById('svgChartContainer').innerHTML = createUonzuSVG(data.temps, data.rains);
+
+  const infoPanel = document.getElementById('climateInfoPanel');
+  infoPanel.innerHTML = `
+    <h3 style="color:${data.color};">${data.name}</h3>
+    <p style="font-size:0.93rem;">${data.summary}</p>
+    <ul class="point-list">
+      ${data.points.map(p => `<li>${p}</li>`).join('')}
+    </ul>
+  `;
+}
+
+// ③ クイズデータ（全10問）
+const QUIZ_LIST = [
+  {
+    q: "次の雨温図は、冬の12月・1月の降水量（棒グラフ）が一番高くなっています。この気候区分はどれですか？",
+    chartKey: "nihonkai",
+    hint: "冬の北西の季節風によって、冬にたくさんの雪が降る地域です！",
+    choices: ["日本海側の気候", "太平洋側の気候", "瀬戸内の気候", "中央高地の気候"],
+    ans: 0,
+    exp: "<strong>冬（12月・1月）の棒が一番高い</strong>雨温図は、すべて<strong>日本海側の気候</strong>（金沢や新潟など）です！冬に吹く北西の季節風が山脈にぶつかり、大雪を降らせます。"
+  },
+  {
+    q: "次の雨温図は、1月・2月の気温（折れ線）が0℃を大きく下回り（氷点下）、梅雨がないため6月の雨も少なめです。この気候区分はどれですか？",
+    chartKey: "hokkaido",
+    hint: "日本で唯一「冷帯（亜寒帯）」に属する北の地域です！",
+    choices: ["中央高地の気候", "北海道の気候", "日本海側の気候", "太平洋側の気候"],
+    ans: 1,
+    exp: "冬の気温が<strong>氷点下（-3℃〜-4℃）まで下がり</strong>、冬の降水量も極端に多くないのは<strong>北海道の気候</strong>（札幌など）です。"
+  },
+  {
+    q: "次の雨温図は、1月でも気温が15℃以上あって1年中あたたかく、年間降水量も2000mmを超えています。この気候区分はどれですか？",
+    chartKey: "nansei",
+    hint: "折れ線グラフ（気温）の位置が全体的に一番高い、沖縄などの地域です！",
+    choices: ["太平洋側の気候", "瀬戸内の気候", "南西諸島の気候", "日本海側の気候"],
+    ans: 2,
+    exp: "冬の気温が<strong>15℃以上</strong>あり、年平均気温が20℃を超えるのは<strong>南西諸島の気候</strong>（沖縄県の那覇など）です。"
+  },
+  {
+    q: "【よく出る比較①】次の雨温図は、年間降水量が933mmと少なく、しかも冬（1月）の気温が0℃近くまで下がって寒くなっています。どの気候区分ですか？",
+    chartKey: "chuokochi",
+    hint: "雨が1000mm前後で少ないのは「瀬戸内」か「中央高地」。そのうち冬が0℃近くまで冷え込む内陸の地域はどっち？",
+    choices: ["瀬戸内の気候", "中央高地の気候", "北海道の気候", "太平洋側の気候"],
+    ans: 1,
+    exp: "年間降水量が1000mm前後と少なく、かつ<strong>冬の気温が0℃近くまで下がる（夏と冬の寒暖差が大きい）</strong>のは、長野県などの<strong>中央高地の気候</strong>です！"
+  },
+  {
+    q: "【よく出る比較②】次の雨温図は、年間降水量が1124mmと少なく、冬の気温は5℃以上あって比較的温暖です。どの気候区分ですか？",
+    chartKey: "setouchi",
+    hint: "中国山地と四国山地に挟まれて1年中雨が少なく、冬も5℃前後で温暖な地域です！",
+    choices: ["瀬戸内の気候", "中央高地の気候", "太平洋側の気候", "南西諸島の気候"],
+    ans: 0,
+    exp: "年間降水量が1000〜1100mm前後と少なく、<strong>冬の気温が5℃前後で温暖</strong>なのは、岡山や高松などの<strong>瀬戸内の気候</strong>です！"
+  },
+  {
+    q: "次の雨温図は、夏（6月の梅雨や9月の台風）に雨が多く、冬（12月・1月）は晴れて降水量が少なくなっています。どの気候区分ですか？",
+    chartKey: "taiheiyo",
+    hint: "東京・名古屋・静岡・高知など、太平洋に面した地域にみられる代表的な気候です！",
+    choices: ["日本海側の気候", "瀬戸内の気候", "太平洋側の気候", "中央高地の気候"],
+    ans: 2,
+    exp: "<strong>夏に雨が多く、冬は乾燥して雨が少なくなる</strong>のは<strong>太平洋側の気候</strong>です。"
+  },
+  {
+    q: "【理由問題】冬に日本海側で大雪が降り、太平洋側で乾燥した晴天が続く原因となる「冬の季節風」は、どの方角から吹きますか？",
+    chartKey: null,
+    hint: "ユーラシア大陸（北西）から日本列島に向かって冷たい風が吹きます！",
+    choices: ["北西から吹く季節風", "南東から吹く季節風", "北東から吹く季節風", "南西から吹く季節風"],
+    ans: 0,
+    exp: "冬は大陸から<strong>北西の季節風</strong>が吹き、日本海の上で水蒸気を含んで山脈にぶつかるため日本海側で大雪になります。逆に夏は太平洋から<strong>南東の季節風</strong>が吹きます。"
+  },
+  {
+    q: "【暮らしとのつながり】中国山地と四国山地にさえぎられて雨が少なく、水不足に備えて古くから「ため池」が多く作られてきた気候区分はどれですか？",
+    chartKey: null,
+    hint: "香川県などが有名です。2つの山地に挟まれた地域といえば？",
+    choices: ["中央高地の気候", "瀬戸内の気候", "太平洋側の気候", "日本海側の気候"],
+    ans: 1,
+    exp: "北の中国山地と南の四国山地に挟まれた<strong>瀬戸内の気候</strong>では、夏も冬も季節風が山にさえぎられて雨が少なくなるため、農業用水を蓄える<strong>ため池</strong>が多く作られました。"
+  },
+  {
+    q: "【農業とのつながり】標高が高く夏でも涼しい「中央高地の気候（長野県の野辺山原など）」を生かして盛んに行われている農業は次のうちどれですか？",
+    chartKey: null,
+    hint: "夏の涼しさを利用して、平地より出荷時期を遅らせるレタスやキャベツの栽培です！",
+    choices: ["高原野菜の抑制栽培", "サトウキビやマンゴーの栽培", "夏に早く収穫する早場米の栽培", "みかんやりんごの促成栽培"],
+    ans: 0,
+    exp: "中央高地の気候では、標高が高く夏でも涼しい気候を生かして、レタス・キャベツ・白菜などの<strong>高原野菜の抑制栽培（よくせいさいばい）</strong>が盛んです。"
+  },
+  {
+    q: "【総まとめ】「瀬戸内の気候」と「中央高地の気候」は、どちらも雨温図の棒グラフが全体的に低く（降水量が1000mm前後）、形がよく似ています。この2つを見分ける一番のポイントはどれですか？",
+    chartKey: null,
+    hint: "①のタブで学んだ「ステップ③」を思い出そう！折れ線グラフのどこを見る？",
+    choices: ["冬の気温（0℃近くまで下がるのが中央高地、5℃前後あるのが瀬戸内）", "夏の最高気温が35℃を超えるかどうか", "6月に雨がまったく降らないかどうか", "10月の降水量が一番多いかどうか"],
+    ans: 0,
+    exp: "大正解！降水量が少ない2つの雨温図が出てきたら、必ず<strong>「冬の気温（1月の折れ線）」</strong>を見ます。<strong>0℃近くまで冷え込むのが中央高地（長野など）</strong>、<strong>5℃前後で暖かいのが瀬戸内（高松・岡山など）</strong>です！"
+  }
+];
+
+let qIdx = 0;
+let qScore = 0;
+let qAnswered = false;
+
+function renderQuiz() {
+  const item = QUIZ_LIST[qIdx];
+  qAnswered = false;
+
+  document.getElementById('qProgress').textContent = `第${qIdx + 1}問 / ${QUIZ_LIST.length}`;
+  document.getElementById('qScore').textContent = `正解: ${qScore}問`;
+  document.getElementById('qText').textContent = item.q;
+
+  // 雨温図の表示切り替え
+  const chartBox = document.getElementById('quizChartBox');
+  if (item.chartKey) {
+    const cData = CLIMATE_DATA[item.chartKey];
+    chartBox.style.display = 'block';
+    document.getElementById('quizAvgTemp').textContent = `平均気温: ${cData.avgTemp}`;
+    document.getElementById('quizTotalRain').textContent = `年間降水量: ${cData.totalRain}`;
+    document.getElementById('quizSvgContainer').innerHTML = createUonzuSVG(cData.temps, cData.rains);
+  } else {
+    chartBox.style.display = 'none';
+  }
+
+  const hintBox = document.getElementById('qHint');
+  hintBox.style.display = 'none';
+  hintBox.textContent = "💡 ヒント： " + item.hint;
+
+  const expBox = document.getElementById('qExp');
+  expBox.className = 'exp-box';
+  expBox.innerHTML = '';
+
+  const choicesDiv = document.getElementById('qChoices');
+  choicesDiv.innerHTML = '';
+  item.choices.forEach((choiceText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = choiceText;
+    btn.onclick = () => checkAnswer(idx, btn);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function toggleHint() {
+  const hintBox = document.getElementById('qHint');
+  hintBox.style.display = hintBox.style.display === 'block' ? 'none' : 'block';
+}
+
+function checkAnswer(selectedIdx, btnElem) {
+  if (qAnswered) return;
+  qAnswered = true;
+
+  const item = QUIZ_LIST[qIdx];
+  const isCorrect = selectedIdx === item.ans;
+  const allBtns = document.querySelectorAll('.choice-btn');
+
+  allBtns[item.ans].classList.add('correct');
+  if (!isCorrect) {
+    btnElem.classList.add('wrong');
+  } else {
+    qScore++;
+    document.getElementById('qScore').textContent = `正解: ${qScore}問`;
+  }
+
+  const expBox = document.getElementById('qExp');
+  expBox.className = 'exp-box ' + (isCorrect ? 'correct' : 'wrong');
+  expBox.innerHTML = `
+    <div style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">
+      ${isCorrect ? '⭕ 大正解！見分け方バッチリです！' : '❌ おしい！見分けるポイントを確認しよう'}
+    </div>
+    <div style="font-size:0.95rem;">${item.exp}</div>
+  `;
+}
+
+function nextQuiz() {
+  if (qIdx < QUIZ_LIST.length - 1) {
+    qIdx++;
+    renderQuiz();
+  } else {
+    alert(`全10問終了です！（${QUIZ_LIST.length}問中 ${qScore}問正解）`);
+  }
+}
+
+function prevQuiz() {
+  if (qIdx > 0) {
+    qIdx--;
+    renderQuiz();
+  }
+}
+
+// 初期起動
+setSeason('winter');
+initClimateButtons();
+renderClimateDetail();
+renderQuiz();
+</script>
+</body>
+</html>
