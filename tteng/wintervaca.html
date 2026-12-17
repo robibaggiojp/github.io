@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Phrases Master (254–526)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f9;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --accent-red: #dc2626;
+    --accent-red-soft: #fee2e2;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: #1e3a8a;
+    --accent-red: #f87171;
+    --accent-red-soft: #450a0a;
+    --green: #4ade80;
+    --green-soft: #052e16;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .progress-bar {
+    width: 130px;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+  .prog-mastered { background: var(--green); height: 100%; transition: width 0.3s; }
+  .prog-learning { background: var(--amber); height: 100%; transition: width 0.3s; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons & Inputs */
+  button, select, input {
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-icon { padding: 6px 9px; }
+  .btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .btn-red.active {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+  }
+
+  /* Container & Navigation Tabs */
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-tab.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Filter Panel */
+  .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .filter-row + .filter-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .input, .select {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 10px;
+    border-radius: 8px;
+    outline: none;
+  }
+  .input:focus, .select:focus { border-color: var(--primary); }
+  .range-input { width: 72px; text-align: center; }
+  .search-input { flex: 1; min-width: 160px; }
+  .count-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Highlighting & Red Sheet */
+  .hl {
+    color: var(--accent-red);
+    font-weight: 800;
+    transition: all 0.15s;
+  }
+  .ul {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+  }
+  .masked .hl {
+    background: var(--accent-red);
+    color: transparent;
+    border-radius: 5px;
+    padding: 0 5px;
+    user-select: none;
+    cursor: pointer;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .masked .hl.peek {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+  }
+
+  /* List View */
+  .phrase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .phrase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .phrase-card.speaking {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .phrase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 680px) {
+    .phrase-grid { grid-template-columns: 1fr; gap: 10px; }
+  }
+  .phrase-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .phrase-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .num-badge {
+    font-weight: 800;
+    background: var(--surface-2);
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--text);
+  }
+  .cat-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .en-phrase {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .jp-phrase {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .word-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ipa { font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif; opacity: 0.85; }
+  .mean-text { font-size: 13px; color: var(--text-muted); }
+  .note-box {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text);
+    display: none;
+  }
+  .note-box.open { display: block; }
+
+  /* Status Pills */
+  .status-group {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .st-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+  .st-btn + .st-btn { border-left: 1px solid var(--border); }
+  .st-btn.active-hard { background: var(--accent-red-soft); color: var(--accent-red); }
+  .st-btn.active-learning { background: var(--amber-soft); color: var(--amber); }
+  .st-btn.active-mastered { background: var(--green-soft); color: var(--green); }
+
+  /* Flashcard Mode */
+  .fc-wrapper {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+  .fc-controls-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    min-height: 300px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s;
+  }
+  .flashcard:active { transform: scale(0.995); }
+  .fc-main {
+    text-align: center;
+    margin: auto 0;
+    padding: 16px 0;
+  }
+  .fc-prompt {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .fc-ipa {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .fc-answer {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+    animation: fadeIn 0.18s ease;
+  }
+  .fc-answer.hidden { display: none; }
+  .fc-ans-main {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .fc-ans-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .fc-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .fc-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .rate-btn {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .rate-btn span.sub { font-size: 11px; font-weight: 500; opacity: 0.75; }
+  .rate-hard:hover, .rate-hard.selected { background: var(--accent-red-soft); border-color: var(--accent-red); color: var(--accent-red); }
+  .rate-learn:hover, .rate-learn.selected { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .rate-ok:hover, .rate-ok.selected { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+  .fc-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+
+  /* Quiz Mode */
+  .quiz-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-setup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .quiz-q {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    margin: 18px 0 8px;
+  }
+  .quiz-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+  .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--accent-red); background: var(--accent-red-soft); color: var(--accent-red); }
+
+  .typing-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .typing-input {
+    width: 100%;
+    max-width: 340px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+  }
+  .typing-input:focus { border-color: var(--primary); }
+  .typing-input.correct { border-color: var(--green); background: var(--green-soft); }
+  .typing-input.wrong { border-color: var(--accent-red); background: var(--accent-red-soft); }
+
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    text-align: center;
+  }
+
+  .blank-pill {
+    display: inline-block;
+    min-width: 80px;
+    border-bottom: 3px solid var(--primary);
+    color: var(--primary);
+    padding: 0 8px;
+    margin: 0 3px;
+  }
+
+  .hidden { display: none !important; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Footer shortcuts info */
+  .shortcuts {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 24px;
+  }
+  kbd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">254–526</span>
+      <h1>Minimal Phrases</h1>
+    </div>
+
+    <div class="progress-wrap" title="習得状況">
+      <div class="progress-bar">
+        <div id="prog-mastered" class="prog-mastered" style="width:0%"></div>
+        <div id="prog-learning" class="prog-learning" style="width:0%"></div>
+      </div>
+      <span id="prog-text">0 / 273 完璧</span>
+    </div>
+
+    <div class="header-actions">
+      <select id="voice-accent" class="select btn-sm" title="発音アクセント">
+        <option value="en-US">🇺🇸 US</option>
+        <option value="en-GB">🇬🇧 UK</option>
+      </select>
+      <select id="voice-rate" class="select btn-sm" title="再生速度">
+        <option value="0.75">0.75x</option>
+        <option value="0.95" selected>1.0x</option>
+        <option value="1.2">1.2x</option>
+      </select>
+      <button id="theme-btn" class="btn btn-sm" title="ダークモード切替">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="list">📖 一覧・赤シート</button>
+    <button class="nav-tab" data-tab="flashcard">🃏 カード暗記</button>
+    <button class="nav-tab" data-tab="quiz">✍️ クイズ・テスト</button>
+  </div>
+
+  <!-- Filter Bar -->
+  <section class="filter-panel">
+    <div class="filter-row">
+      <select id="filter-cat" class="select">
+        <option value="all">すべての品詞 (254–526)</option>
+        <option value="adj">(3) 形容詞 (254–310)</option>
+        <option value="adv">(4) 副詞・その他 (311–331)</option>
+        <option value="verb">(5) 動詞 (332–395)</option>
+        <option value="noun">(6) 名詞 (396–526)</option>
+      </select>
+
+      <div style="display:flex;align-items:center;gap:4px;">
+        <input id="range-start" type="number" class="input range-input" min="254" max="526" value="254">
+        <span>〜</span>
+        <input id="range-end" type="number" class="input range-input" min="254" max="526" value="526">
+      </div>
+
+      <select id="filter-status" class="select">
+        <option value="all">全ステータス</option>
+        <option value="unmastered">「完璧」以外</option>
+        <option value="hard">「苦手」のみ</option>
+        <option value="learning">「あやふや」のみ</option>
+        <option value="new">「未学習」のみ</option>
+        <option value="mastered">「完璧」のみ</option>
+      </select>
+
+      <input id="filter-search" type="search" class="input search-input" placeholder="単語・意味を検索...">
+      <span id="match-count" class="count-pill">273 語</span>
+    </div>
+
+    <div class="filter-row" id="list-toolbar">
+      <span style="font-size:12px;font-weight:700;color:var(--text-muted);">赤シート:</span>
+      <button class="btn btn-sm btn-red" data-mask="none" id="mask-none">OFF</button>
+      <button class="btn btn-sm btn-red" data-mask="jp" id="mask-jp">日本語を隠す</button>
+      <button class="btn btn-sm btn-red" data-mask="en" id="mask-en">英語を隠す</button>
+      <button class="btn btn-sm btn-red" data-mask="both" id="mask-both">両方隠す</button>
+
+      <div style="flex:1"></div>
+
+      <button id="shuffle-btn" class="btn btn-sm">🔀 シャッフル</button>
+      <button id="autoplay-btn" class="btn btn-sm">▶️ 連続聞き流し</button>
+      <button id="reset-progress-btn" class="btn btn-sm" title="学習記録をリセット">🗑️</button>
+    </div>
+  </section>
+
+  <!-- VIEW 1: LIST -->
+  <section id="view-list">
+    <div id="phrase-list" class="phrase-list"></div>
+  </section>
+
+  <!-- VIEW 2: FLASHCARD -->
+  <section id="view-flashcard" class="hidden">
+    <div class="fc-wrapper">
+      <div class="fc-controls-top">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="fc-dir-btn" class="btn btn-sm">🇺🇸 英 → 日 🇯🇵</button>
+          <button id="fc-blank-btn" class="btn btn-sm">🕳️ ターゲット穴埋め</button>
+          <button id="fc-auto-speak-btn" class="btn btn-sm active">🔊 自動発音 ON</button>
+        </div>
+        <span id="fc-counter" style="font-weight:700;font-size:14px;">1 / 273</span>
+      </div>
+
+      <div id="flashcard" class="flashcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="phrase-meta">
+            <span id="fc-num" class="num-badge">254</span>
+            <span id="fc-cat" class="cat-badge">形容詞</span>
+          </div>
+          <button id="fc-speak-btn" class="btn btn-sm" onclick="event.stopPropagation(); speakCurrentFC();">🔊 発音</button>
+        </div>
+
+        <div class="fc-main">
+          <div id="fc-prompt" class="fc-prompt"></div>
+          <div id="fc-ipa" class="fc-ipa"></div>
+          <div id="fc-answer" class="fc-answer hidden">
+            <div id="fc-ans-main" class="fc-ans-main"></div>
+            <div id="fc-ans-sub" class="fc-ans-sub"></div>
+            <div id="fc-note" style="margin-top:10px;font-size:13px;color:var(--text-muted);"></div>
+          </div>
+        </div>
+
+        <div class="fc-hint">カードをクリック / Spaceキーで答えを表示</div>
+      </div>
+
+      <div class="fc-actions">
+        <button class="rate-btn rate-hard" onclick="rateFC('hard')">
+          <span>😣 苦手</span>
+          <span class="sub">キー: 1</span>
+        </button>
+        <button class="rate-btn rate-learn" onclick="rateFC('learning')">
+          <span>🤔 あやふや</span>
+          <span class="sub">キー: 2</span>
+        </button>
+        <button class="rate-btn rate-ok" onclick="rateFC('mastered')">
+          <span>😄 完璧！</span>
+          <span class="sub">キー: 3</span>
+        </button>
+      </div>
+
+      <div class="fc-nav">
+        <button id="fc-prev" class="btn">← 前へ</button>
+        <button id="fc-shuffle" class="btn btn-sm">🔀 順番シャッフル</button>
+        <button id="fc-next" class="btn">次へ →</button>
+      </div>
+
+      <div class="shortcuts">
+        ショートカット: <kbd>Space</kbd> めくる / <kbd>←</kbd><kbd>→</kbd> 移動 / <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 評価 / <kbd>R</kbd> 発音
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: QUIZ -->
+  <section id="view-quiz" class="hidden">
+    <div class="quiz-box">
+      <div id="quiz-setup" class="quiz-setup">
+        <h2 style="margin:0;font-size:20px;">テスト設定</h2>
+        <p style="margin:0;font-size:14px;color:var(--text-muted);">
+          上のフィルターで選んだ範囲（現在 <strong id="quiz-pool-count">273</strong> 語）から出題します。
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="flex:1;min-width:160px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">出題形式</div>
+            <select id="quiz-type" class="select" style="width:100%;">
+              <option value="blank-mc">フレーズ穴埋め（4択）</option>
+              <option value="jp-mc">英語フレーズ → 日本語（4択）</option>
+              <option value="typing">フレーズ穴埋め（スペル入力）</option>
+            </select>
+          </label>
+          <label style="width:140px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">出題数</div>
+            <select id="quiz-count" class="select" style="width:100%;">
+              <option value="10">10問</option>
+              <option value="20" selected>20問</option>
+              <option value="30">30問</option>
+              <option value="50">50問</option>
+              <option value="999">すべて</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="start-quiz-btn" class="btn btn-primary" style="justify-content:center;padding:12px;">
+          🚀 テストを開始する
+        </button>
+      </div>
+
+      <div id="quiz-play" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="q-progress" style="font-weight:700;font-size:14px;">問 1 / 20</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="q-score" style="font-size:13px;color:var(--green);font-weight:700;">正解: 0</span>
+            <button id="quit-quiz-btn" class="btn btn-sm">中止</button>
+          </div>
+        </div>
+
+        <div id="q-prompt" class="quiz-q"></div>
+        <div id="q-sub" class="quiz-sub"></div>
+
+        <div id="q-mc-area" class="quiz-options"></div>
+
+        <div id="q-typing-area" class="typing-wrap hidden">
+          <input id="q-type-input" type="text" class="typing-input" placeholder="英単語を入力..." autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div style="display:flex;gap:8px;">
+            <button id="q-type-hint" class="btn btn-sm">💡 ヒント</button>
+            <button id="q-type-submit" class="btn btn-primary">回答する (Enter)</button>
+          </div>
+        </div>
+
+        <div id="q-feedback" class="quiz-feedback hidden">
+          <div id="q-fb-title" style="font-weight:800;font-size:16px;margin-bottom:4px;"></div>
+          <div id="q-fb-detail" style="font-size:14px;margin-bottom:10px;"></div>
+          <div style="display:flex;justify-content:center;gap:8px;">
+            <button id="q-speak-btn" class="btn btn-sm">🔊 発音</button>
+            <button id="q-next-btn" class="btn btn-primary btn-sm">次の問題へ →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="hidden" style="text-align:center;">
+        <h2 style="margin:0 0 8px;">テスト完了！</h2>
+        <div id="qr-score" style="font-size:36px;font-weight:800;color:var(--primary);margin-bottom:6px;"></div>
+        <p id="qr-msg" style="color:var(--text-muted);margin:0 0 18px;"></p>
+        <div id="qr-wrong-list" style="text-align:left;margin-bottom:18px;display:flex;flex-direction:column;gap:8px;"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="qr-retry-wrong" class="btn btn-primary hidden">間違えた問題だけ再テスト</button>
+          <button id="qr-mark-hard" class="btn hidden">間違えた問題を「苦手」に登録</button>
+          <button id="qr-back" class="btn">設定に戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// === DATASET (254 - 526: 273 Minimal Phrases) ===
+const DATA = [
+  // (3) Adjectives (254-310)
+  {id:254,c:"adj",w:"common",ipa:"kάmən",en:"a [common] language",jp:"[共通]の言語",m:"①共通の，公共の ②普通の，ありふれた",n:"◆have A in common (with B) / common sense（常識）"},
+  {id:255,c:"adj",w:"rough",ipa:"rʌ́f",en:"a [rough] sketch",jp:"[大ざっぱな]スケッチ",m:"①荒い；手荒い ②大ざっぱな ③つらい，厳しい",n:"⇔ smooth（なめらかな）"},
+  {id:256,c:"adj",w:"likely",ipa:"láikli",en:"He _is_ [likely] _to_ win.",jp:"彼が勝つ[可能性が高い]",m:"ありそうな，～する可能性が高い (副)たぶん",n:"◆be likely to V / It is likely that～"},
+  {id:257,c:"adj",w:"serious",ipa:"síəriəs",en:"[serious] social problems",jp:"[深刻な]社会問題",m:"①深刻な，重大な ②真剣な，まじめな",n:"★「重病」は serious illness（heavyとは言わない）"},
+  {id:258,c:"adj",w:"particular",ipa:"pərtíkjulər",en:"a [particular] character",jp:"[特有の]性質",m:"①ある特定の；特有の ②好みのやかましい (+ about)",n:"◆in particular「特に」= particularly"},
+  {id:259,c:"adj",w:"available",ipa:"əvéiləbl",en:"information [available] _to_ everyone",jp:"みんなが[利用できる]情報",m:"①手に入る，利用できる ②手が空いている (= free)",n:"★名詞を後ろから修飾することも多い / be available to A"},
+  {id:260,c:"adj",w:"bilingual",ipa:"bailíŋgwl",en:"[bilingual] children",jp:"[二言語使用の]子どもたち",m:"二言語使用の (名)二言語使用者",n:"◇monolingual / multilingual"},
+  {id:261,c:"adj",w:"ready",ipa:"rédi",en:"I _am_ [ready] _to_ start.",jp:"出発の[用意ができている]",m:"①用意ができた ②(be ready to V)進んでVする",n:"◆get ready for A / ◇readily / ready-made"},
+  {id:262,c:"adj",w:"correct",ipa:"kərékt",en:"the [correct] answer",jp:"[正しい]答え",m:"正しい，適切な (= right) (動)～を訂正する",n:"⇔ incorrect（まちがった）"},
+  {id:263,c:"adj",w:"familiar",ipa:"fəmíljər",en:"be [familiar] _with_ Japanese culture",jp:"日本の文化に[くわしい]",m:"①熟知している，くわしい ②よく知られた，親しい",n:"◆A be familiar with B / B be familiar to A"},
+  {id:264,c:"adj",w:"physical",ipa:"fízikəl",en:"[physical] beauty",jp:"[肉体]美",m:"①身体の，肉体の (⇔ spiritual) ②物理的な；物質の",n:"◇physics（物理学）/ physicist（物理学者）"},
+  {id:265,c:"adj",w:"worth",ipa:"wə́ːrθ",en:"The book is [worth] read_ing_.",jp:"その本は読む[価値がある]",m:"(be worth A) Aの価値がある / (be worth Ving) Vする価値がある",n:"◆be worthy of A / be worth (A's) while"},
+  {id:266,c:"adj",w:"involved",ipa:"invάlvd",en:"be [involved] _in_ the accident",jp:"事故に[巻き込まれている]",m:"(be involved in A) Aに関係している，参加している",n:"例: the people involved（関係する人々）/ ◇involve"},
+  {id:267,c:"adj",w:"fantastic",ipa:"fæntǽstik",en:"I had a [fantastic] time.",jp:"私は[すばらしい]時をすごした",m:"すばらしい，空想の (= unreal)",n:"◇fantasy（幻想）"},
+  {id:268,c:"adj",w:"private",ipa:"práivit",en:"her [private] life",jp:"彼女の[私]生活",m:"個人の，私有の；私的な，秘密の",n:"⇔ public / ◆in private（内密に）/ ◇privacy"},
+  {id:269,c:"adj",w:"obvious",ipa:"άbviəs",en:"an [obvious] mistake",jp:"[明白な]まちがい",m:"明白な",n:"★It is obvious that～も多い / ◇obviously"},
+  {id:270,c:"adj",w:"native",ipa:"néitiv",en:"a [native] language",jp:"[母]語",m:"母国の，原住民の；生まれ故郷の (名)生まれの人",n:"◆Native American（アメリカ先住民）"},
+  {id:271,c:"adj",w:"complex",ipa:"kampléks",en:"a [complex] system",jp:"[複雑な]システム",m:"複雑な (名)[kάmpleks] ①建物の集合体 ②強迫観念",n:"◇complexity（複雑さ）"},
+  {id:272,c:"adj",w:"willing",ipa:"wíliŋ",en:"I'_m_ [willing] _to_ pay for good food.",jp:"おいしいものにお金を払っ[てもかまわない]",m:"①(be willing to V) Vする気がある，Vしてもかまわない ②積極的な",n:"★readyは「準備ができている」/ ◇willingly"},
+  {id:273,c:"adj",w:"current",ipa:"kə́ːrənt",en:"the [current] international situation",jp:"[今日の]国際状況",m:"最新の，現時点の；広く世に行われる (名)流れ，風潮",n:"◆current events（時事問題）/ ◇currency（通貨）"},
+  {id:274,c:"adj",w:"male",ipa:"méil",en:"[male] workers",jp:"[男性]の労働者",m:"男の，雄の (名)男，雄",n:"⇔ female（女の，雌の）"},
+  {id:275,c:"adj",w:"proper",ipa:"prάpər",en:"the [proper] use of words",jp:"言葉の[適切な]使い方",m:"適切な，ふさわしい；礼儀正しい",n:"⇔ improper（ふさわしくない，無作法な）"},
+  {id:276,c:"adj",w:"capable",ipa:"kéipəbl",en:"He is [capable] _of_ doing the job.",jp:"彼はその仕事をする[能力がある]",m:"①～する能力がある，～する可能性がある ②有能な",n:"◆be capable of Ving / ⇔ incapable"},
+  {id:277,c:"adj",w:"independent",ipa:"ìndipéndənt",en:"He is [independent] _of_ his parents.",jp:"彼は親から[独立している]",m:"独立した (⇔ dependent)",n:"◆be independent of A / ◇independence (+ from)"},
+  {id:278,c:"adj",w:"positive",ipa:"pάzitiv",en:"[positive] thinking",jp:"[積極的な]考え方",m:"①積極的な，前向きの；肯定的な ②明確な；確信している",n:"⇔ negative / ◇positively"},
+  {id:279,c:"adj",w:"pleasant",ipa:"plézənt",en:"a [pleasant] experience",jp:"[楽しい]経験",m:"(人にとって)楽しい，愉快な；心地よい",n:"◇pleased（人が喜んでいる）/ please / pleasure"},
+  {id:280,c:"adj",w:"significant",ipa:"signífikənt",en:"a [significant] difference",jp:"[重要な]違い",m:"①重要な，意味のある ②かなり多くの",n:"◇significance（重要性）/ signify（意味する）"},
+  {id:281,c:"adj",w:"former",ipa:"fɔ́ːrmər",en:"the [former] president",jp:"[前]大統領",m:"前の，昔の (名)(the former)前者",n:"⇔ the latter（後者）/ ◇formerly（以前は）"},
+  {id:282,c:"adj",w:"chemical",ipa:"kémikəl",en:"a [chemical] reaction",jp:"[化学]反応",m:"化学的な (名)化学物質",n:"◇chemistry（化学）/ chemist（化学者）"},
+  {id:283,c:"adj",w:"upset",ipa:"ʌpsét",en:"be [upset] by the accident",jp:"事故で[動揺している]",m:"(人が)動揺している，取り乱している (動)心を乱す",n:"(動)②計画などを駄目にする"},
+  {id:284,c:"adj",w:"previous",ipa:"príːviəs",en:"from the [previous] year",jp:"[前の]年から",m:"(時間・順序で)前の，以前の",n:"⇔ following / ★the previous night「前日の夜」"},
+  {id:285,c:"adj",w:"calm",ipa:"kάːm",en:"keep [calm]",jp:"[冷静]でいる",m:"冷静な，静かな (動)静まる；～を静める (名)静けさ",n:"[kάːm] lは発音しない"},
+  {id:286,c:"adj",w:"specific",ipa:"spəsífik",en:"a [specific] individual",jp:"[特定の]個人",m:"①特定の；特有の ②明確な，具体的な",n:"⇔ general（一般的な）/ ◇specifically"},
+  {id:287,c:"adj",w:"conscious",ipa:"kάnʃəs",en:"health-[conscious] Americans",jp:"健康を[意識する]アメリカ人",m:"意識している；意識的な",n:"= aware / ◆be conscious of A / self-conscious"},
+  {id:288,c:"adj",w:"superior",ipa:"supíəriər",en:"be [superior] _to_ others",jp:"他の人より[すぐれている]",m:"よりすぐれている，まさっている (名)上役，上司",n:"⇔ inferior / ◆be superior to A"},
+  {id:289,c:"adj",w:"efficient",ipa:"ifíʃənt",en:"an [efficient] use of energy",jp:"[効率のよい]エネルギーの使い方",m:"効率がいい，能率的な；(人が)有能な",n:"◇efficiency（能率）"},
+  {id:290,c:"adj",w:"fundamental",ipa:"fʌ̀ndəméntəl",en:"[fundamental] human rights",jp:"[基本的]人権",m:"基本的な，初歩の；根本的な (名)(～s)基本事項，原則",n:""},
+  {id:291,c:"adj",w:"narrow",ipa:"nǽrou",en:"a [narrow] street",jp:"[狭い]通り",m:"狭い，細い (⇔ broad; wide) (動)～を狭くする",n:"★「狭い部屋」は a small room / a narrow escape"},
+  {id:292,c:"adj",w:"reasonable",ipa:"ríːznəbl",en:"a [reasonable] explanation",jp:"[理にかなった]説明",m:"①理にかなった，適切な ②(値段が)手ごろな，安い",n:"例: at reasonable prices（手ごろな価格で）"},
+  {id:293,c:"adj",w:"nervous",ipa:"nə́ːrvəs",en:"feel [nervous] about the future",jp:"将来のことで[不安になる]",m:"神経質な，不安な；神経の",n:"◇nerve（神経）/ get on A's nerves"},
+  {id:294,c:"adj",w:"alike",ipa:"əláik",en:"The brothers look [alike].",jp:"その兄弟は[似ている]",m:"似ている，同様な (副)同様に",n:"◆A and B alike / ◇likewise (= similarly)"},
+  {id:295,c:"adj",w:"domestic",ipa:"dəméstik",en:"[domestic] violence",jp:"[家庭内]暴力",m:"①家庭の，家庭的な ②国内の (⇔ foreign)",n:"a domestic animal（家畜）/ the domestic market"},
+  {id:296,c:"adj",w:"negative",ipa:"négətiv",en:"a [negative] answer",jp:"[否定的な]答え",m:"①否定の，拒否の ②消極的な",n:"⇔ positive"},
+  {id:297,c:"adj",w:"moral",ipa:"mɔ́(ː)rəl",en:"make a [moral] judgment",jp:"[道徳的な]判断をする",m:"道徳的な，道徳の (名)(～s)道徳",n:"◇morality（道徳性）"},
+  {id:298,c:"adj",w:"eager",ipa:"íːgər",en:"be [eager] _to_ study in the US",jp:"アメリカ留学を[熱望する]",m:"熱望している；熱心な",n:"◆be eager to V「強くVしたがる」"},
+  {id:299,c:"adj",w:"remarkable",ipa:"rimάːrkəbl",en:"the brain's [remarkable] ability",jp:"脳の[すばらしい]能力",m:"すばらしい，すぐれた，注目すべき",n:"◇remark（述べる）/ remarkably"},
+  {id:300,c:"adj",w:"evil",ipa:"íːvəl",en:"drive away [evil] spirits",jp:"[悪い]霊を追い払う",m:"(道徳的に)悪い，邪悪な (名)悪，悪事",n:""},
+  {id:301,c:"adj",w:"awake",ipa:"əwéik",en:"stay [awake] all night",jp:"夜通し[目が覚めている]",m:"目を覚まして (⇔ asleep) (動)目覚める；～を目覚めさせる",n:"★awake, asleepは補語として用いる / ◇awaken"},
+  {id:302,c:"adj",w:"aged",ipa:"éidʒid",en:"his [aged] parents",jp:"彼の[年老いた]父母",m:"①年老いた，老齢の ②[éidʒd] ～歳の",n:"◆the aged（高齢者）/ aging population"},
+  {id:303,c:"adj",w:"anxious",ipa:"ǽŋkʃəs",en:"I am [anxious] _about_ your health.",jp:"君の健康が[心配だ]",m:"①心配して，不安な ②切望して",n:"◆be anxious about A / be anxious to V / ◇anxiety"},
+  {id:304,c:"adj",w:"tough",ipa:"tʌ́f",en:"a [tough] boxer",jp:"[たくましい]ボクサー",m:"①たくましい ②骨の折れる，難しい ③厳しい",n:""},
+  {id:305,c:"adj",w:"nuclear",ipa:"njúːkliər",en:"[nuclear] energy",jp:"[原子力]エネルギー",m:"核の，原子力の",n:"nuclear weapon / nuclear family / nuclear power plant"},
+  {id:306,c:"adj",w:"legal",ipa:"líːgəl",en:"the British [legal] system",jp:"イギリスの[法律の]制度",m:"合法の，法律の，法的な",n:"⇔ illegal（違法の）"},
+  {id:307,c:"adj",w:"curious",ipa:"kjúəriəs",en:"be [curious] _about_ everything",jp:"何にでも[好奇心を持つ]",m:"①好奇心が強い，知りたがる (+ about) ②奇妙な",n:"◇curiosity（好奇心；珍奇なもの）"},
+  {id:308,c:"adj",w:"civil",ipa:"sívl",en:"[civil] rights",jp:"[市民]権",m:"一般市民の；国内の",n:"the Civil War（南北戦争）/ civil war（内戦）/ ◇civilian"},
+  {id:309,c:"adj",w:"recent",ipa:"ríːsnt",en:"according to a [recent] study",jp:"[最近の]研究によると",m:"最近の，近ごろの",n:"◇recently（過去・現在完了と共に）/ nowadays"},
+  {id:310,c:"adj",w:"senior",ipa:"síːnjər",en:"a [senior] member of the club",jp:"クラブの[先輩]の部員",m:"(役職などが)上級の；先輩の (名)最上級生，上役",n:"◆senior citizens（高齢者）/ ⇔ junior"},
+
+  // (4) Adverbs etc. (311-331)
+  {id:311,c:"adv",w:"afterward",ipa:"ǽftərwərd",en:"Soon [afterward], he left.",jp:"[その後]すぐ彼は去った",m:"その後，のちに",n:"★(英)は afterwards"},
+  {id:312,c:"adv",w:"nearly",ipa:"níərli",en:"[nearly] 30 years ago",jp:"30年[近く]前に",m:"①ほとんど，ほぼ (= almost) ②危うく～しかける",n:"◆not nearly = not at all / He nearly fell into the river."},
+  {id:313,c:"adv",w:"therefore",ipa:"ðéərfɔːr",en:"The car is small and [therefore] cheap.",jp:"その車は小さい。[それゆえ]安い。",m:"それゆえに，従って (= and so)",n:"★thusの方が堅く，soの方がくだけた表現"},
+  {id:314,c:"adv",w:"exactly",ipa:"igzǽktli",en:"at [exactly] _the same_ time",jp:"[ぴったり]同時に",m:"正確に，完全に；(強い肯定)全くそのとおりです",n:"★Not exactly.は「ちょっと違います」/ ◇exact"},
+  {id:315,c:"adv",w:"possibly",ipa:"pάsəbli",en:"He will [possibly] come.",jp:"[ひょっとすると]彼は来るかもしれない",m:"①ひょっとすると ②(cannot possibly V)どうしてもVできない",n:"◆He can't possibly come.（どうしても来られない）"},
+  {id:316,c:"adv",w:"contrary",ipa:"kάntrəri",en:"[contrary] _to_ expectations",jp:"予想に[反して]",m:"反対に，逆に (形)反対の",n:"◆on the contrary（それどころか）/ contrary to A"},
+  {id:317,c:"adv",w:"occasionally",ipa:"əkéiʒənəli",en:"I [occasionally] go to the theater.",jp:"私は[たまに]劇場に行く",m:"時々，たまに (= on occasion)",n:"★sometimesより低い頻度 / ◇occasional"},
+  {id:318,c:"adv",w:"somehow",ipa:"sʌ́mhau",en:"[Somehow] I feel lonely.",jp:"[なぜか]寂しい",m:"①どういうわけか，なぜか ②何とかして，何らかの方法で",n:""},
+  {id:319,c:"adv",w:"seldom",ipa:"séldəm",en:"I [seldom] see him.",jp:"彼に会うことは[めったにない]",m:"めったに～ない (= hardly ever)",n:"★助動詞・be動詞の直後に置く"},
+  {id:320,c:"adv",w:"thus",ipa:"ðʌ́s",en:"This is smaller and [thus] cheaper.",jp:"この方が小さく，[したがって]安い",m:"①それゆえ，したがって ②そのように ③これほど",n:"★thus = so と考えればどの意味もわかる"},
+  {id:321,c:"adv",w:"throughout",ipa:"θru(ː)áut",en:"people [throughout] the world",jp:"[世界中]の人々",m:"(前)いたる所に，～を通して (副)始めから終わりまで，ずっと",n:""},
+  {id:322,c:"adv",w:"unlike",ipa:"ʌnláik",en:"[Unlike] my wife, I get up early.",jp:"妻[と違って]私は早起きだ",m:"(前)～と違って，～に似ず",n:"例: unlike in Japan（日本でとは異なり）"},
+  {id:323,c:"adv",w:"besides",ipa:"bisáidz",en:"[Besides] being rich, he is kind.",jp:"彼は金持ち[の上に]やさしい",m:"(前)～に加えて，～の上に (副)その上に",n:"★beside（～の横に）と混同しないように"},
+  {id:324,c:"adv",w:"beyond",ipa:"bijάnd",en:"It's [beyond] my understanding.",jp:"私の理解を[こえて]いる",m:"(前)～の向こうに，～をこえて；～できる範囲をこえて",n:"◆beyond A's control / beyond doubt"},
+  {id:325,c:"adv",w:"within",ipa:"wiðín",en:"[within] a mile _of_ the station",jp:"駅から1マイル[以内で]",m:"(前)<時間・距離>以内で；～の内部に；～の範囲内で",n:"◆from within / within A of B"},
+  {id:326,c:"adv",w:"nor",ipa:"nɔ́ːr",en:"have _neither_ time [nor] money",jp:"時間もお金[もない]",m:"(接)①～もない ②～もまた(…し)ない (= neither)",n:"★②は nor + (助)動詞 + 主語 の語順"},
+  {id:327,c:"adv",w:"unless",ipa:"ənlés",en:"I'll leave tomorrow [unless] it rains.",jp:"明日雨が降ら[ない限り]出発する",m:"(接)～しない限り，～する場合を除いて",n:"★唯一例外の条件（except ifに近い）"},
+  {id:328,c:"adv",w:"except",ipa:"iksépt",en:"work _every_ day [except] Sunday",jp:"日曜[以外]毎日働く",m:"(前)(接)～を除いて，～以外は",n:"◆except for A / ⇔ besides"},
+  {id:329,c:"adv",w:"ought",ipa:"ɔ́ːt",en:"You [ought] _to_ see a doctor.",jp:"君は医者に診てもらう[べきだ]",m:"(助)(+ to V) Vすべきである",n:"(ought to have Ved) Vすべきだったのにしなかった"},
+  {id:330,c:"adv",w:"in spite of",ipa:"spáit",en:"[in spite of] difficulties",jp:"困難[にもかかわらず]",m:"(前)～にもかかわらず",n:"★in spite of で1つの前置詞と考えてよい"},
+  {id:331,c:"adv",w:"whether",ipa:"hwéðər",en:"I don't know [whether] it is true _or not_.",jp:"本当[かどうか]わからない",m:"(接)①～かどうか ②～であろうと(なかろうと)",n:"★whether + to Vも可"},
+
+  // (5) Verbs (332-395)
+  {id:332,c:"verb",w:"explain",ipa:"ikspléin",en:"[explain] _why_ he was late",jp:"彼がなぜ遅れたかを[説明する]",m:"～を説明する",n:"★SVOOの文型がない。explain the answer to me. が正しい"},
+  {id:333,c:"verb",w:"accept",ipa:"əksépt",en:"[accept] the truth as it is",jp:"ありのまま真実を[受け入れる]",m:"～を受け入れる",n:"⇔ reject, refuse / ◇acceptable / acceptance"},
+  {id:334,c:"verb",w:"produce",ipa:"prədjúːs",en:"[produce] enough food",jp:"十分な食料を[生産する]",m:"～を生産する，～を作る (名)農産物",n:"◇product / production / productive / productivity"},
+  {id:335,c:"verb",w:"exist",ipa:"igzíst",en:"Does God really [exist]?",jp:"神は本当に[存在する]のか",m:"存在する",n:"◇existence（存在；生活）/ existing / coexist"},
+  {id:336,c:"verb",w:"express",ipa:"iksprés",en:"[express] my feelings",jp:"私の気持ちを[表現する]",m:"～を表現する (名)急行",n:"◇expression（表現；表情）/ expressive"},
+  {id:337,c:"verb",w:"add",ipa:"ǽd",en:"[add] some milk _to_ the soup",jp:"スープにミルクを[加える]",m:"～を加える，(言葉を)つけ加える",n:"◆add to A（Aを増やす）/ add up to A / in addition (to A)"},
+  {id:338,c:"verb",w:"avoid",ipa:"əvɔ́id",en:"[avoid] mak_ing_ mistakes",jp:"まちがいを犯すのを[避ける]",m:"～を避ける",n:"★avoid + Ving が頻出！ / ◇unavoidable"},
+  {id:339,c:"verb",w:"marry",ipa:"mǽri",en:"[marry] Mary",jp:"メアリと[結婚する]",m:"～と結婚する",n:"★marryは他動詞（with不要）/ be [get] married to A"},
+  {id:340,c:"verb",w:"protect",ipa:"prətékt",en:"[protect] children _from_ danger",jp:"危険から子供たちを[守る]",m:"～を守る (protect A from B)",n:"◇protective / protection"},
+  {id:341,c:"verb",w:"affect",ipa:"əfékt",en:"Alcohol [affect]s the brain.",jp:"アルコールは脳に[影響する]",m:"～に影響する (= influence)；～に作用する",n:""},
+  {id:342,c:"verb",w:"determine",ipa:"ditə́ːrmin",en:"[determine] your future",jp:"君の未来を[決定する]",m:"～を決定する，決心する (= decide)",n:"◆be determined to V / ◇determination"},
+  {id:343,c:"verb",w:"solve",ipa:"sάlv",en:"[solve] the problem",jp:"問題を[解決する]",m:"～を解決する",n:"◇solution（解決(策)；溶解）"},
+  {id:344,c:"verb",w:"contain",ipa:"kəntéin",en:"Vegetables [contain] a lot of water.",jp:"野菜はたくさんの水を[含んでいる]",m:"～を含んでいる",n:"◇container（容器）"},
+  {id:345,c:"verb",w:"discuss",ipa:"diskʌ́s",en:"[discuss] the problem with him",jp:"彼とその問題を[議論する]",m:"～を議論する (= talk about)",n:"★discussは他動詞（about不要）/ ◇discussion"},
+  {id:346,c:"verb",w:"ignore",ipa:"ignɔ́ːr",en:"[ignore] the doctor's advice",jp:"医者の忠告を[無視する]",m:"～を無視する",n:""},
+  {id:347,c:"verb",w:"guess",ipa:"gés",en:"[guess] how old she is",jp:"彼女の年を[推測する]",m:"～を推測する，～と考える (= suppose) (名)推測",n:""},
+  {id:348,c:"verb",w:"exchange",ipa:"ikstʃéindʒ",en:"[exchange] yen _for_ dollars",jp:"円をドルに[交換する]",m:"～を交換する",n:"◆exchange A for B「AをBに交換する」"},
+  {id:349,c:"verb",w:"satisfy",ipa:"sǽtisfai",en:"[satisfy] the needs of students",jp:"学生の要求を[満たす]",m:"～を満たす，～を満足させる",n:"◆be satisfied with A / ◇satisfaction / satisfactory"},
+  {id:350,c:"verb",w:"complain",ipa:"kəmpléin",en:"[complain] _about_ the noise",jp:"騒音のことで[苦情を言う]",m:"苦情を言う",n:"◆complain (to A) about [of] B / ◇complaint"},
+  {id:351,c:"verb",w:"achieve",ipa:"ətʃíːv",en:"finally [achieve] the goal",jp:"ついに目標を[達成する]",m:"～を達成する，～を完成する",n:"◇achievement（達成；業績）"},
+  {id:352,c:"verb",w:"enable",ipa:"inéibl",en:"[enable] people _to_ live longer",jp:"人々の長寿を[可能にする]",m:"可能にする",n:"◆enable A to V「AがVすることを可能にする」"},
+  {id:353,c:"verb",w:"intend",ipa:"inténd",en:"[intend] _to_ live in America",jp:"アメリカに住む[つもりだ]",m:"～するつもりだ，～を意図する",n:"◇intention（意図）/ intentional（意図的な）"},
+  {id:354,c:"verb",w:"obtain",ipa:"əbtéin",en:"[obtain] information about him",jp:"彼に関する情報を[得る]",m:"～を得る",n:"★getより堅い語"},
+  {id:355,c:"verb",w:"divide",ipa:"diváid",en:"[divide] the cake _into_ six pieces",jp:"ケーキを6個に[分割する]",m:"～を分割する (名)格差，分離",n:"◇division / ◆digital divide（情報格差）"},
+  {id:356,c:"verb",w:"annoy",ipa:"ənɔ́i",en:"The noise [annoy]s me.",jp:"その音が私を[いらだたせる]",m:"～をいらだたせる",n:"◇annoyed (+ by, with, at) / annoying / annoyance"},
+  {id:357,c:"verb",w:"differ",ipa:"dífər",en:"My opinion [differ]s _from_ hers.",jp:"私の考えは彼女と[異なる]",m:"異なる",n:"◆differ from A（Aと違う）/ differ in A（Aの点で違う）"},
+  {id:358,c:"verb",w:"educate",ipa:"édʒukeit",en:"how to [educate] children",jp:"子供を[教育する]方法",m:"～を教育する",n:"◇education / educational / educated"},
+  {id:359,c:"verb",w:"borrow",ipa:"bάrou",en:"[borrow] a book _from_ a friend",jp:"友達から本を[借りる]",m:"～を借りる (⇔ lend)",n:"★無料で借りて持っていく（動かせない物はuse）"},
+  {id:360,c:"verb",w:"invent",ipa:"invént",en:"[invent] a time machine",jp:"タイムマシンを[発明する]",m:"～を発明する，～を作り出す (= make up)",n:"◇invention / inventor / inventive"},
+  {id:361,c:"verb",w:"promote",ipa:"prəmóut",en:"[promote] economic growth",jp:"経済成長を[促進する]",m:"～を促進する",n:"◆be promoted（昇進する）/ ◇promotion"},
+  {id:362,c:"verb",w:"advise",ipa:"ədváiz",en:"[advise] him _to_ eat vegetables",jp:"野菜を食べるよう彼に[忠告する]",m:"～に忠告する，～に助言する",n:"◇advice（不可算名詞：a lot of advice）"},
+  {id:363,c:"verb",w:"retire",ipa:"ritáiər",en:"[retire] _from_ work at sixty",jp:"60で仕事を[辞める]",m:"退職する，引退する",n:"★定年で退職するときに使う / ◇retirement"},
+  {id:364,c:"verb",w:"permit",ipa:"pərmít",en:"[permit] him _to_ go out",jp:"彼に外出することを[許す]",m:"～を許可する",n:"◆permit A to V = allow A to V / ◇permission"},
+  {id:365,c:"verb",w:"recommend",ipa:"rekəménd",en:"[recommend] this book _to_ you",jp:"あなたにこの本を[勧める]",m:"～を勧める",n:"◆recommend that S + (should) 原形V / ◇recommendation"},
+  {id:366,c:"verb",w:"apologize",ipa:"əpάlədʒaiz",en:"[apologize] _to_ him _for_ being late",jp:"遅れたことを彼に[謝る]",m:"謝る",n:"◆apologize (to A) for B / ◇apology"},
+  {id:367,c:"verb",w:"inform",ipa:"infɔ́ːrm",en:"[inform] him _of_ his son's success",jp:"息子の成功を彼に[知らせる]",m:"～に知らせる",n:"◆inform A of [about] B / ◇information（不可算）"},
+  {id:368,c:"verb",w:"oppose",ipa:"əpóuz",en:"[oppose] their marriage",jp:"彼らの結婚に[反対する]",m:"～に反対する (= object to A)",n:"◆be opposed to A / ◇opposite / opposition"},
+  {id:369,c:"verb",w:"trust",ipa:"trʌ́st",en:"[trust] an old friend",jp:"古い友達を[信用する]",m:"～を信用する (名)信用，信頼",n:"◇distrust（～を疑う；不信）"},
+  {id:370,c:"verb",w:"select",ipa:"səlékt",en:"[select] the best answer",jp:"最良の答えを[選ぶ]",m:"～を選ぶ",n:"◇selection / selective"},
+  {id:371,c:"verb",w:"praise",ipa:"préiz",en:"[praise] him _for_ his work",jp:"仕事のことで彼を[ほめる]",m:"～をほめる (名)ほめること，賞賛",n:""},
+  {id:372,c:"verb",w:"handle",ipa:"hǽndl",en:"how to [handle] problems",jp:"どう問題に[対処する]べきか",m:"～に対処する，～にさわる (名)取っ手",n:""},
+  {id:373,c:"verb",w:"propose",ipa:"prəpóuz",en:"[propose] a new way",jp:"新しいやり方を[提案する]",m:"～を提案する",n:"◆propose (to A) that S + (should) 原形V / ◇proposal"},
+  {id:374,c:"verb",w:"breathe",ipa:"bríːð",en:"[breathe] fresh air",jp:"新鮮な空気を[呼吸する]",m:"～を呼吸する",n:"◇breath [breθ]（息，呼吸）"},
+  {id:375,c:"verb",w:"criticize",ipa:"krítəsaiz",en:"[criticize] him _for_ being late",jp:"遅刻したことで彼を[非難する]",m:"～を非難する，～を批判する (= find fault with)",n:"◇criticism（批判）/ critic（批評家）"},
+  {id:376,c:"verb",w:"overcome",ipa:"òuvərkʌ́m",en:"[overcome] difficulties",jp:"困難に[打ち勝つ]",m:"～に打ち勝つ，～を克服する",n:""},
+  {id:377,c:"verb",w:"possess",ipa:"pəzés",en:"[possess] great power",jp:"大きな力を[持っている]",m:"～を持っている (= have, own)",n:"★進行形にならない / ◇possession"},
+  {id:378,c:"verb",w:"predict",ipa:"pridíkt",en:"[predict] the future",jp:"未来を[予言する]",m:"～を予言する，～を予測する",n:"◇prediction（予言，予測）"},
+  {id:379,c:"verb",w:"publish",ipa:"pʌ́bliʃ",en:"[publish] a book",jp:"本を[出版する]",m:"～を出版する，～を発表する",n:"◇publication（出版(物)，発表）"},
+  {id:380,c:"verb",w:"float",ipa:"flóut",en:"leaves [float]ing on the river",jp:"川面に[浮かぶ]木の葉",m:"浮かぶ，～を浮かべる",n:""},
+  {id:381,c:"verb",w:"recall",ipa:"rikɔ́ːl",en:"[recall] the good old days",jp:"古き良き時代を[思い出す]",m:"～を思い出す (= remember)",n:""},
+  {id:382,c:"verb",w:"explore",ipa:"iksplɔ́ːr",en:"[explore] the Amazon River",jp:"アマゾン川を[探検する]",m:"～を探検する，～を探究する",n:"◇exploration（探検，探究）"},
+  {id:383,c:"verb",w:"pretend",ipa:"priténd",en:"[pretend] _to_ be asleep",jp:"眠っている[ふりをする]",m:"～のふりをする (= make believe)",n:"★+ to Vが50%。+ Vingは不可"},
+  {id:384,c:"verb",w:"absorb",ipa:"əbzɔ́ːrb",en:"[absorb] a lot of water",jp:"大量の水を[吸収する]",m:"～を吸収する",n:"◆be absorbed in A（Aに没頭する）/ ◇absorption"},
+  {id:385,c:"verb",w:"resemble",ipa:"rizémbl",en:"He [resemble]s his father.",jp:"彼は父親に[似ている]",m:"～に似ている",n:"★進行形にならない。前置詞は不要 / ◇resemblance"},
+  {id:386,c:"verb",w:"tear",ipa:"téər",en:"[tear] the letter to pieces",jp:"ずたずたに手紙を[引き裂く]",m:"～を引き裂く，裂ける (tear; tore; torn)",n:"同つづり語 tear [tíər]（涙）"},
+  {id:387,c:"verb",w:"consume",ipa:"kənsjúːm",en:"[consume] a lot of energy",jp:"多量のエネルギーを[消費する]",m:"～を消費する",n:"◇consumption / consumer / time-consuming"},
+  {id:388,c:"verb",w:"compete",ipa:"kəmpíːt",en:"[compete] _with_ him _for_ the gold medal",jp:"金メダルを目指して彼と[競争する]",m:"競争する，匹敵する",n:"◇competition / competitive / competitor"},
+  {id:389,c:"verb",w:"quit",ipa:"kwít",en:"[quit] smok_ing_",jp:"タバコを[やめる]",m:"～をやめる (= give up, stop)",n:"★stopと同じく動名詞を目的語にとる (quit + Ving)"},
+  {id:390,c:"verb",w:"announce",ipa:"ənáuns",en:"[announce] a new plan",jp:"新しい計画を[発表する]",m:"～を発表する，～を知らせる",n:"◇announcement（発表，通知）"},
+  {id:391,c:"verb",w:"react",ipa:"ri(ː)ǽkt",en:"[react] quickly _to_ light",jp:"光にすばやく[反応する]",m:"反応する，反発する",n:"◇reaction（反応，反作用）"},
+  {id:392,c:"verb",w:"wander",ipa:"wάndər",en:"[wander] around the streets",jp:"街を[歩き回る]",m:"歩き回る，ぶらつく",n:""},
+  {id:393,c:"verb",w:"text",ipa:"tékst",en:"Don't [text] while driving.",jp:"運転中に[メールを送る]な",m:"メールを送る (名)テキスト，文章",n:"◆text message「(携帯電話の)メール」"},
+  {id:394,c:"verb",w:"generate",ipa:"dʒénəreit",en:"[generate] electricity",jp:"電力を[生み出す]",m:"～を生み出す",n:"◇generation（①世代 ②発生）"},
+  {id:395,c:"verb",w:"score",ipa:"skɔ́ːr",en:"[score] 10 goals",jp:"10点を[取る]",m:"～を取る，～を得点する (名)得点",n:"◆scores of A「たくさんのA」(score=20より)"},
+
+  // (6) Nouns (396-526)
+  {id:396,c:"noun",w:"government",ipa:"gʌ́vərnmənt",en:"the Japanese [government]",jp:"日本[政府]",m:"政府，政治",n:"◇govern（統治する）/ governor（州知事）"},
+  {id:397,c:"noun",w:"knowledge",ipa:"nάlidʒ",en:"have little [knowledge] of English",jp:"英語の[知識]がほとんどない",m:"知識",n:"◆to (the best of) A's knowledge「Aの知る限りでは」"},
+  {id:398,c:"noun",w:"nation",ipa:"néiʃən",en:"the Asian [nation]s",jp:"アジアの諸[国]",m:"国家；国民",n:"◇national / nationality / nationalism / nationwide"},
+  {id:399,c:"noun",w:"effort",ipa:"éfərt",en:"_make_ an [effort] _to_ help him",jp:"彼を助けようと[努力]する",m:"努力",n:"★約20%がmakeを，30%がto Vを伴う"},
+  {id:400,c:"noun",w:"period",ipa:"píəriəd",en:"the Cold War [period]",jp:"冷戦[時代]",m:"時代，期間",n:""},
+  {id:401,c:"noun",w:"population",ipa:"pὰpjuléiʃən",en:"[population] growth",jp:"[人口]の増加",m:"人口；住民，(動物の)個体数",n:"★「人口が多い」= have a large population (many不可)"},
+  {id:402,c:"noun",w:"purpose",ipa:"pə́ːrpəs",en:"_for_ peaceful [purpose]s",jp:"平和的な[目的]で",m:"目的 (= object)",n:"◆for the purpose of A / on purpose（わざと）"},
+  {id:403,c:"noun",w:"behavior",ipa:"bihéivjər",en:"study human [behavior]",jp:"人間の[行動]を研究する",m:"行動",n:"★(英)はbehaviour / ◇behave / behave oneself"},
+  {id:404,c:"noun",w:"lack",ipa:"lǽk",en:"[lack] of food",jp:"食糧[不足]",m:"不足 (動)～を欠いている",n:"◆for lack of A / be lacking in A = lack A"},
+  {id:405,c:"noun",w:"skill",ipa:"skíl",en:"learn basic [skill]s",jp:"基本的な[技術]を学ぶ",m:"技術",n:"◇skilled（熟練した）/ skillful（上手な）"},
+  {id:406,c:"noun",w:"quality",ipa:"kwάləti",en:"the sound [quality] of the CD",jp:"CDの音[質]",m:"質，性質 (形)良質の",n:""},
+  {id:407,c:"noun",w:"environment",ipa:"inváiərənmənt",en:"_the_ natural [environment]",jp:"自然[環境]",m:"環境",n:"◇environmental / environmentalist"},
+  {id:408,c:"noun",w:"role",ipa:"róul",en:"_play_ an important [role]",jp:"重要な[役割]を果たす",m:"役割 (= part)",n:"◆play a role in A / 同音語: roll（転がる）"},
+  {id:409,c:"noun",w:"attitude",ipa:"ǽtitjuːd",en:"a positive [attitude] _toward_ life",jp:"人生に対する前向きな[態度]",m:"態度，考え方，姿勢",n:""},
+  {id:410,c:"noun",w:"author",ipa:"ɔ́ːθər",en:"the [author] of this passage",jp:"この文章の[筆者]",m:"筆者，著者 (= writer)",n:""},
+  {id:411,c:"noun",w:"research",ipa:"rísəːrtʃ",en:"scientific [research]",jp:"科学的な[研究]",m:"研究，調査 (動)(～を)研究[調査]する",n:""},
+  {id:412,c:"noun",w:"opportunity",ipa:"ὰpərtjúːnəti",en:"an [opportunity] _to_ talk to her",jp:"彼女と話す[機会]",m:"機会",n:"★+ to Vが多い"},
+  {id:413,c:"noun",w:"source",ipa:"sɔ́ːrs",en:"a [source] of information",jp:"情報[源]",m:"源，出所",n:""},
+  {id:414,c:"noun",w:"carbon",ipa:"kάːrbən",en:"[carbon] dioxide",jp:"二酸化[炭素]",m:"炭素",n:""},
+  {id:415,c:"noun",w:"shape",ipa:"ʃéip",en:"the [shape] of her nose",jp:"彼女の鼻の[形]",m:"形 (動)～を形作る",n:"◆be in (good) shape「体調がよい，よい状態だ」"},
+  {id:416,c:"noun",w:"advantage",ipa:"ədvǽntidʒ",en:"the [advantage] _of_ membership",jp:"会員の[利点]",m:"利点，有利",n:"⇔ disadvantage / ◆take advantage of A（Aを利用する）"},
+  {id:417,c:"noun",w:"method",ipa:"méθəd",en:"a [method] of teaching English",jp:"英語を教える[方法]",m:"方法",n:"★wayよりも堅い言葉"},
+  {id:418,c:"noun",w:"habit",ipa:"hǽbit",en:"be in the [habit] of reading in bed",jp:"ベッドで本を読む[習慣]がある",m:"習慣，くせ",n:"★+ to Vは不可 / ◇habitual"},
+  {id:419,c:"noun",w:"detail",ipa:"díːteil",en:"remember the [detail]s of the story",jp:"話を[細部]まで覚えている",m:"細部，詳細",n:"◇detailed（くわしい）/ ◆in detail（くわしく）"},
+  {id:420,c:"noun",w:"distance",ipa:"dístəns",en:"within walking [distance] of my house",jp:"私の家から歩ける[距離]で",m:"距離",n:"◇distant（遠い）/ ◆in the distance（遠くで）"},
+  {id:421,c:"noun",w:"crowd",ipa:"kráud",en:"A large [crowd] gathered.",jp:"大[群衆]が集まった",m:"群衆 (動)群がる",n:"◇crowded（混み合った，満員の）"},
+  {id:422,c:"noun",w:"instance",ipa:"ínstəns",en:"the best known [instance]",jp:"最もよく知られた[例]",m:"例 (= example)；場合 (= case)",n:"◆for instance「たとえば」"},
+  {id:423,c:"noun",w:"desire",ipa:"dizáiər",en:"a strong [desire] _to_ be a singer",jp:"歌手になりたいという強い[願望]",m:"願望，欲望 (動)～を望む",n:"★過半数がto Vを伴う / ◇desirable"},
+  {id:424,c:"noun",w:"standard",ipa:"stǽndərd",en:"the [standard] of living",jp:"生活[水準]",m:"水準，基準，標準 (形)標準の",n:""},
+  {id:425,c:"noun",w:"task",ipa:"tǽsk",en:"a difficult [task]",jp:"難しい[仕事]",m:"仕事",n:"★大きなプロジェクトの一部や，苦労する仕事が多い"},
+  {id:426,c:"noun",w:"generation",ipa:"dʒènəréiʃən",en:"for future [generation]s",jp:"未来の[世代]のために",m:"世代",n:""},
+  {id:427,c:"noun",w:"responsibility",ipa:"rispὰnsəbíləti",en:"_take_ [responsibility] _for_ the accident",jp:"事故の[責任]をとる",m:"責任",n:"◇responsible / ⇔ irresponsible"},
+  {id:428,c:"noun",w:"experiment",ipa:"ikspérimənt",en:"[experiment]s with animals",jp:"動物を用いる[実験]",m:"実験 (動)実験する",n:"◇experimental（実験的な）"},
+  {id:429,c:"noun",w:"athlete",ipa:"ǽθliːt",en:"a professional [athlete]",jp:"プロの[運動選手]",m:"運動選手，運動の得意な人",n:"◇athletic / athletics（運動競技）"},
+  {id:430,c:"noun",w:"decade",ipa:"dékeid",en:"only a [decade] ago",jp:"ほんの[10年]前に",m:"10年",n:"語源 dec(10)"},
+  {id:431,c:"noun",w:"loss",ipa:"lɔ́(ː)s",en:"a [loss] of $5,000",jp:"5,000ドルの[損失]",m:"損失",n:"◆be at a loss（途方に暮れる）/ ◇lose / lost"},
+  {id:432,c:"noun",w:"fever",ipa:"fíːvər",en:"have a high [fever]",jp:"高[熱]を出している",m:"熱，熱病，熱狂",n:""},
+  {id:433,c:"noun",w:"theory",ipa:"θíəri",en:"the [theory] of relativity",jp:"相対性[理論]",m:"理論",n:"◆in theory ⇔ in practice / ◇theoretical"},
+  {id:434,c:"noun",w:"statement",ipa:"stéitmənt",en:"read the following [statement]",jp:"次の[記述]を読む",m:"記述，言葉；声明",n:"◇state（～を述べる，言う）"},
+  {id:435,c:"noun",w:"professor",ipa:"prəfésər",en:"a [professor] at Boston University",jp:"ボストン大学の[教授]",m:"教授",n:"◇tutor（チューター，家庭教師）"},
+  {id:436,c:"noun",w:"function",ipa:"fʌ́ŋkʃən",en:"the basic [function]s of a computer",jp:"コンピュータの基本的[機能]",m:"機能，役割 (動)機能する，働く",n:""},
+  {id:437,c:"noun",w:"surface",ipa:"sə́ːrfis",en:"the [surface] of the earth",jp:"地球の[表面]",m:"表面 (形)表面の，うわべの",n:"語源 sur(上の) + face(顔)"},
+  {id:438,c:"noun",w:"envelope",ipa:"énvəloup",en:"put the letter in a pink [envelope]",jp:"ピンクの[封筒]に手紙を入れる",m:"封筒",n:""},
+  {id:439,c:"noun",w:"organization",ipa:"ɔ̀ːrgənizéiʃən",en:"an international [organization]",jp:"国際的な[組織]",m:"組織，機関，団体",n:"WHO (World Health Organization) / ◇organize"},
+  {id:440,c:"noun",w:"policy",ipa:"pάlisi",en:"Japan's foreign [policy]",jp:"日本の外交[政策]",m:"政策，方針",n:""},
+  {id:441,c:"noun",w:"resource",ipa:"ríːsɔːrs",en:"natural [resource]s",jp:"天然[資源]",m:"資源，財源；手段",n:"★複数形が80%を超える"},
+  {id:442,c:"noun",w:"contrast",ipa:"kάntræst",en:"the [contrast] between light and shadow",jp:"光と影の[対比]",m:"対比，差異 (動)[kəntrǽst]対照をなす",n:"◆in contrast to [with] A / in [by] contrast"},
+  {id:443,c:"noun",w:"flood",ipa:"flʌ́d",en:"a [flood] of information",jp:"情報の[洪水]",m:"洪水，殺到",n:""},
+  {id:444,c:"noun",w:"mate",ipa:"méit",en:"look for a [mate]",jp:"[連れ合い]を探す",m:"連れ合い，つがい (動)つがう",n:""},
+  {id:445,c:"noun",w:"goods",ipa:"gúdz",en:"buying and selling [goods]",jp:"[商品]の売り買い",m:"商品，品物 (= merchandise, commodity)",n:"★複数扱い"},
+  {id:446,c:"noun",w:"creature",ipa:"kríːtʃər",en:"humans and other [creature]s",jp:"人間と他の[動物]",m:"動物 (= animal)",n:"◇create（～を作り出す）"},
+  {id:447,c:"noun",w:"structure",ipa:"strʌ́ktʃər",en:"changes in social [structure]",jp:"社会[構造]の変化",m:"構造",n:"◇restructure / restructuring / infrastructure"},
+  {id:448,c:"noun",w:"tradition",ipa:"trədíʃən",en:"history and [tradition]",jp:"歴史と[伝統]",m:"伝統，慣習；言い伝え",n:"◇traditional（伝統的な）"},
+  {id:449,c:"noun",w:"weight",ipa:"wéit",en:"lose [weight]",jp:"[体重]を減らす",m:"体重，重さ",n:"◆put on weight = gain weight / ◇length, width, depth"},
+  {id:450,c:"noun",w:"charity",ipa:"tʃǽrəti",en:"give money to [charity]",jp:"[慈善]のために寄付する",m:"慈善",n:"◇charitable（寛容な，情け深い）"},
+  {id:451,c:"noun",w:"citizen",ipa:"sítizn",en:"the average American [citizen]",jp:"平均的アメリカ[市民]",m:"市民，国民",n:"◇citizenship（市民権）"},
+  {id:452,c:"noun",w:"impression",ipa:"impréʃən",en:"_make_ a good [impression] _on_ him",jp:"彼によい[印象]を与える",m:"印象",n:"◇impress / impressive"},
+  {id:453,c:"noun",w:"cartoon",ipa:"kaːrtúːn",en:"a popular [cartoon] character",jp:"人気[マンガ]のキャラクター",m:"マンガ",n:""},
+  {id:454,c:"noun",w:"career",ipa:"kəríər",en:"a long [career] as an actress",jp:"女優としての長い[経歴]",m:"経歴，(専門的な)職業",n:""},
+  {id:455,c:"noun",w:"site",ipa:"sáit",en:"a [site] for a new hotel",jp:"新しいホテルの[用地]",m:"用地，場所，位置",n:"◇Website（ウェブサイト）"},
+  {id:456,c:"noun",w:"passenger",ipa:"pǽsendʒər",en:"train [passenger]s",jp:"列車の[乗客]",m:"乗客",n:""},
+  {id:457,c:"noun",w:"violence",ipa:"váiələns",en:"[violence] on TV",jp:"テレビにおける[暴力]",m:"暴力，激しさ",n:"◇violent（乱暴な，暴力的な；激しい）"},
+  {id:458,c:"noun",w:"income",ipa:"ínkʌm",en:"low-[income] families",jp:"低[所得]の家族",m:"所得，収入",n:"★「多い収入」high [large] income，「少ない」low [small] income"},
+  {id:459,c:"noun",w:"temperature",ipa:"témpərətʃər",en:"the average [temperature] in Paris",jp:"パリの平均[気温]",m:"気温，温度，体温",n:""},
+  {id:460,c:"noun",w:"majority",ipa:"mədʒɔ́(ː)rəti",en:"_the_ [majority] _of_ students",jp:"[大多数]の学生",m:"大多数",n:"⇔ minority（少数派）/ ◇major"},
+  {id:461,c:"noun",w:"origin",ipa:"ɔ́(ː)ridʒin",en:"the [origin] of language",jp:"言語の[起源]",m:"起源，生まれ，出身",n:"◇original / originate / originality"},
+  {id:462,c:"noun",w:"literature",ipa:"lítərətʃər",en:"study English [literature]",jp:"英[文学]を研究する",m:"文学，文献，論文",n:"例: scientific literature（科学文献）"},
+  {id:463,c:"noun",w:"equipment",ipa:"ikwípmənt",en:"office [equipment]",jp:"オフィスの[設備]",m:"設備，用具，機器",n:"★不可算名詞 / ◇equip（装備させる）"},
+  {id:464,c:"noun",w:"stranger",ipa:"stréindʒər",en:"talk to a [stranger]",jp:"[見知らぬ人]に話しかける",m:"見知らぬ人，(場所に)不案内な人",n:"I'm a stranger around here.（この辺はよく知らないんです）"},
+  {id:465,c:"noun",w:"strength",ipa:"stréŋkθ",en:"[strength] and weakness",jp:"[強さ]と弱さ",m:"強さ",n:"★strongの名詞形 / ◇strengthen (⇔ weaken)"},
+  {id:466,c:"noun",w:"planet",ipa:"plǽnit",en:"the [planet] Earth",jp:"地球という[惑星]",m:"惑星",n:"Mercury(水星), Venus(金星), Mars(火星), Jupiter(木星), Saturn(土星)"},
+  {id:467,c:"noun",w:"fiction",ipa:"fíkʃən",en:"Truth is stranger than [fiction].",jp:"事実は[小説]よりも奇なり",m:"小説，虚構",n:"◇fictional（架空の，虚構の）"},
+  {id:468,c:"noun",w:"religion",ipa:"rilídʒən",en:"science and [religion]",jp:"科学と[宗教]",m:"宗教",n:"◇religious（宗教の，信心深い）"},
+  {id:469,c:"noun",w:"pollution",ipa:"pəljúːʃən",en:"environmental [pollution]",jp:"環境[汚染]",m:"汚染",n:"◇pollute（汚染する）/ pollutant（汚染物質）"},
+  {id:470,c:"noun",w:"wealth",ipa:"wélθ",en:"[wealth] and power",jp:"[富]と権力",m:"富，財産 (= riches)",n:"◇wealthy（裕福な，豊富な）"},
+  {id:471,c:"noun",w:"document",ipa:"dάkjumənt",en:"sign an official [document]",jp:"公[文書]にサインする",m:"文書，書類",n:""},
+  {id:472,c:"noun",w:"profit",ipa:"prάfit",en:"make a $2 million [profit]",jp:"200万ドルの[もうけ]を得る",m:"もうけ，利益",n:"★主に金銭的な利益 / ◇profitable（有益な，もうかる）"},
+  {id:473,c:"noun",w:"technique",ipa:"tekníːk",en:"the [technique] of film-making",jp:"映画作りの[技術]",m:"技術",n:"◇technical / ◆technical term（専門用語）"},
+  {id:474,c:"noun",w:"emotion",ipa:"imóuʃən",en:"express [emotion]s",jp:"[感情]を表現する",m:"感情",n:"◇emotional（感情的な，感動的な）"},
+  {id:475,c:"noun",w:"phenomenon",ipa:"finάmənən",en:"a natural [phenomenon]",jp:"自然[現象]",m:"現象",n:"★複数形 phenomena [finάmənə]"},
+  {id:476,c:"noun",w:"horror",ipa:"hɔ́(ː)rər",en:"a [horror] movie",jp:"[恐怖]映画",m:"恐怖，嫌悪感",n:"◇horrible（ひどい）/ horrify（ぞっとさせる）"},
+  {id:477,c:"noun",w:"ladder",ipa:"lǽdər",en:"climb a [ladder]",jp:"[はしご]を登る",m:"はしご",n:"★walk under a ladderは不吉とされる"},
+  {id:478,c:"noun",w:"billion",ipa:"bíljən",en:"8 [billion] people",jp:"八[十億]の人々",m:"十億",n:"◇million（100万）"},
+  {id:479,c:"noun",w:"status",ipa:"stéitəs",en:"the social [status] of women",jp:"女性の社会的[地位]",m:"地位，身分",n:"例: a status symbol（ステイタスシンボル）"},
+  {id:480,c:"noun",w:"youth",ipa:"júːθ",en:"modern [youth]",jp:"現代の[若者]",m:"若者，青年期；若さ",n:"◇youthful（若々しい，若い，若者の）"},
+  {id:481,c:"noun",w:"confidence",ipa:"kάnfidəns",en:"have [confidence] _in_ my ability",jp:"自分の能力に[自信]がある",m:"自信，信頼",n:"◇self-confidence / confident / confidential（秘密の）"},
+  {id:482,c:"noun",w:"edge",ipa:"édʒ",en:"the [edge] of the Pacific Ocean",jp:"太平洋の[周辺]",m:"周辺，縁；(町などの)はずれ",n:"◆be on the edge of A「Aのせとぎわにある」"},
+  {id:483,c:"noun",w:"household",ipa:"háushould",en:"[household] goods",jp:"[家庭]用品",m:"家庭",n:""},
+  {id:484,c:"noun",w:"scholar",ipa:"skάlər",en:"a great [scholar]",jp:"偉大な[学者]",m:"学者",n:"◇scholarship（奨学金）"},
+  {id:485,c:"noun",w:"survey",ipa:"sə́ːrvei",en:"according to a new [survey]",jp:"新しい[調査]によると",m:"調査 (動)[sərvéi]～を調査する",n:"★アクセントは名詞が前，動詞が後ろ"},
+  {id:486,c:"noun",w:"vocabulary",ipa:"voukǽbjəleri",en:"a [vocabulary] of 5,000 words",jp:"5,000語の[語彙]",m:"語彙",n:""},
+  {id:487,c:"noun",w:"enemy",ipa:"énəmi",en:"a natural [enemy]",jp:"天[敵]",m:"敵",n:""},
+  {id:488,c:"noun",w:"construction",ipa:"kənstrʌ́kʃən",en:"a bridge _under_ [construction]",jp:"[建設]中の橋",m:"建設",n:"◇construct（建設する，構築する）/ constructive"},
+  {id:489,c:"noun",w:"lecture",ipa:"léktʃər",en:"a [lecture] _on_ history",jp:"歴史に関する[講義]",m:"講義 (動)(～に)講義をする",n:""},
+  {id:490,c:"noun",w:"instruction",ipa:"instrʌ́kʃən",en:"follow his [instruction]s",jp:"彼の[指示]に従う",m:"指示，教育",n:"◇instruct / instructor / instructive"},
+  {id:491,c:"noun",w:"crisis",ipa:"kráisis",en:"get over the economic [crisis]",jp:"経済[危機]を乗り越える",m:"危機",n:"★複数形 crises [kráisiːz] / ◇critical"},
+  {id:492,c:"noun",w:"instrument",ipa:"ínstrəmənt",en:"a dentist's [instrument]",jp:"歯医者の[道具]",m:"道具，器具；楽器",n:"◆musical instrument「楽器」"},
+  {id:493,c:"noun",w:"crop",ipa:"krάp",en:"grow various [crop]s",jp:"さまざまな[作物]を育てる",m:"作物，収穫(量)",n:""},
+  {id:494,c:"noun",w:"weapon",ipa:"wépən",en:"a laser [weapon]",jp:"レーザー[兵器]",m:"兵器，武器",n:""},
+  {id:495,c:"noun",w:"device",ipa:"diváis",en:"an electronic [device]",jp:"電子[装置]",m:"装置，手段，工夫",n:"◇devise（工夫する，考案する）/ appliance"},
+  {id:496,c:"noun",w:"path",ipa:"pǽθ",en:"the [path] _to_ victory",jp:"勝利への[道]",m:"道，進路；軌道",n:"◇avenue（大通り，…街）"},
+  {id:497,c:"noun",w:"earthquake",ipa:"ə́ːrθkweik",en:"predict [earthquake]s",jp:"[地震]を予知する",m:"地震",n:"◇quake（地震；揺れ；ふるえる）"},
+  {id:498,c:"noun",w:"stream",ipa:"stríːm",en:"a clear mountain [stream]",jp:"きれいな山の[小川]",m:"小川，流れ (動)流れる",n:""},
+  {id:499,c:"noun",w:"notion",ipa:"nóuʃən",en:"the [notion] of freedom",jp:"自由の[概念]",m:"概念，考え (= idea)",n:""},
+  {id:500,c:"noun",w:"yard",ipa:"jάːrd",en:"a tree in the [yard]",jp:"[庭]の木",m:"庭，ヤード(長さの単位≒0.91m)",n:"★a yard = three feet"},
+  {id:501,c:"noun",w:"victim",ipa:"víktim",en:"[victim]s of the war",jp:"戦争の[犠牲者]",m:"犠牲者，被害者；いけにえ",n:""},
+  {id:502,c:"noun",w:"fuel",ipa:"fjú(ː)əl",en:"run out of [fuel]",jp:"[燃料]を使い果たす",m:"燃料",n:""},
+  {id:503,c:"noun",w:"ancestor",ipa:"ǽnsestər",en:"the common [ancestor]s of all humans",jp:"すべての人類の共通の[祖先]",m:"祖先",n:"⇔ descendant（子孫）/ ◇ancient / ancestry"},
+  {id:504,c:"noun",w:"soil",ipa:"sɔ́il",en:"the rich [soil] of the Nile River",jp:"ナイル川の豊かな[土壌]",m:"土壌，土，土地",n:""},
+  {id:505,c:"noun",w:"debate",ipa:"dibéit",en:"a [debate] on education",jp:"教育についての[討論]",m:"討論 (動)(～を)討論する",n:""},
+  {id:506,c:"noun",w:"crime",ipa:"kráim",en:"a violent [crime]",jp:"凶悪[犯罪]",m:"犯罪",n:"◇criminal（犯罪者；犯罪の）"},
+  {id:507,c:"noun",w:"colleague",ipa:"kάliːg",en:"my friends and [colleague]s",jp:"私の友人と[同僚]",m:"同僚",n:"★主に知的専門職に使う"},
+  {id:508,c:"noun",w:"shelf",ipa:"ʃélf",en:"take a book from the [shelf]",jp:"[たな]から本を取る",m:"たな",n:"★複数形 shelves"},
+  {id:509,c:"noun",w:"analysis",ipa:"ənǽlisis",en:"[analysis] _of_ DNA",jp:"DNAの[分析]",m:"分析",n:"★普通不可算名詞。複数形は analyses / ◇analyze / analyst"},
+  {id:510,c:"noun",w:"universe",ipa:"júːnəvəːrs",en:"stars in the [universe]",jp:"[宇宙]の星",m:"宇宙，世界",n:"◇universal（普遍的な，全世界の）"},
+  {id:511,c:"noun",w:"electricity",ipa:"ìlektrísəti",en:"a machine run by [electricity]",jp:"[電気]で動く機械",m:"電気",n:"◇electric / electronic / electrical"},
+  {id:512,c:"noun",w:"insect",ipa:"ínsekt",en:"social [insect]s like ants",jp:"アリのような社会性[昆虫]",m:"昆虫",n:"語源「体が節に分かれた」の意味（sectionと同語源）"},
+  {id:513,c:"noun",w:"web",ipa:"wéb",en:"be caught in a spider's [web]",jp:"クモの[巣]にかかる",m:"(クモの)巣，網",n:"◆the World Wide Web / ◇nest（鳥・虫などの巣）"},
+  {id:514,c:"noun",w:"storm",ipa:"stɔ́ːrm",en:"a heavy [storm]",jp:"激しい[嵐]",m:"嵐",n:""},
+  {id:515,c:"noun",w:"plenty",ipa:"plénti",en:"have [plenty] _of_ time",jp:"[十分な]時間がある",m:"十分な，(肯定文で)たくさん，多数，多量",n:"★80%以上が plenty of A の形（可算・不可算どちらも可）"},
+  {id:516,c:"noun",w:"agriculture",ipa:"ǽgrikʌltʃər",en:"land suitable for [agriculture]",jp:"[農業]に向いた土地",m:"農業",n:"◇agricultural（農業の）"},
+  {id:517,c:"noun",w:"gene",ipa:"dʒíːn",en:"the [gene] for eye color",jp:"目の色を決める[遺伝子]",m:"遺伝子",n:"◇genetic / genetics（遺伝学）/ genetic engineering"},
+  {id:518,c:"noun",w:"evidence",ipa:"évidəns",en:"[evidence] of life on Mars",jp:"火星に生物がいるという[証拠]",m:"証拠",n:"★不可算名詞 (+ of, that～) / ◇evident（明らかな）"},
+  {id:519,c:"noun",w:"consequence",ipa:"kάnsikwens",en:"_have_ serious [consequence]s",jp:"重大な[結果]をまねく",m:"結果 (= result)",n:"★しばしば良くない結果を暗示 / ◇consequently"},
+  {id:520,c:"noun",w:"infant",ipa:"ínfənt",en:"the mother-[infant] relationship",jp:"母親と[幼児]の関係",m:"幼児",n:"◇infancy（幼年時代）"},
+  {id:521,c:"noun",w:"leisure",ipa:"líːʒər",en:"have no [leisure] time for sports",jp:"スポーツをする[暇]がない",m:"暇",n:"★「娯楽」の意味はない / ◇pastime（娯楽，気晴らし）"},
+  {id:522,c:"noun",w:"cell",ipa:"sél",en:"the gray [cell]s of the brain",jp:"灰色の脳[細胞]",m:"細胞，電池",n:"◆fuel cell（燃料電池）/ cell phone"},
+  {id:523,c:"noun",w:"talent",ipa:"tǽlənt",en:"have musical [talent]",jp:"音楽の[才能]がある",m:"才能，才能のある人",n:"★テレビタレントはpersonality / ◇talented"},
+  {id:524,c:"noun",w:"advertising",ipa:"ǽdvərtaiziŋ",en:"newspaper [advertising]",jp:"新聞[広告]",m:"広告，宣伝活動",n:"◇advertisement（短縮形 ad）/ advertise / propaganda"},
+  {id:525,c:"noun",w:"extent",ipa:"ikstént",en:"increase _to_ some [extent]",jp:"ある[程度]まで増える",m:"程度，範囲，限度",n:"◆the extent to which～ / to the extent that～"},
+  {id:526,c:"noun",w:"garbage",ipa:"gάːrbidʒ",en:"take out the [garbage]",jp:"[ゴミ]を出す",m:"ゴミ，生ゴミ，がらくた",n:""}
+];
+
+const CAT_LABELS = {
+  adj: "形容詞", adv: "副詞・他", verb: "動詞", noun: "名詞"
+};
+
+// === STATE & STORAGE ===
+const STORAGE_KEY = "mp_progress_v1";
+const THEME_KEY = "mp_theme_v1";
+let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let currentTab = "list";
+let maskMode = "none";
+let filteredData = [...DATA];
+let isShuffled = false;
+
+// Flashcard state
+let fcIndex = 0;
+let fcRevealed = false;
+let fcDir = "en2jp";
+let fcBlank = false;
+let fcAutoSpeak = true;
+
+// Autoplay state
+let autoPlayTimer = null;
+let autoPlayIndex = 0;
+
+// Quiz state
+let quizPool = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizWrong = [];
+let quizType = "blank-mc";
+let quizAnswered = false;
+
+// === HELPERS ===
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  updateHeaderProgress();
+}
+
+function setItemStatus(id, st) {
+  if (progress[id] === st) delete progress[id];
+  else progress[id] = st;
+  saveProgress();
+}
+
+function cleanText(str) {
+  return str.replace(/[\[\]_]/g, "");
+}
+
+function extractTarget(str) {
+  const m = str.match(/\[([^\]]+)\]/);
+  return m ? m[1] : "";
+}
+
+function renderMarkup(str, blankTarget = false) {
+  return str
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\[([^\]]+)\]/g, (_, p1) => {
+      if (blankTarget) return `<span class="blank-pill">____</span>`;
+      return `<span class="hl" onclick="this.classList.toggle('peek')">${p1}</span>`;
+    })
+    .replace(/_([^_]+)_/g, `<span class="ul">$1</span>`);
+}
+
+function speak(text, onEnd) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = document.getElementById("voice-accent").value;
+  utt.rate = parseFloat(document.getElementById("voice-rate").value);
+  if (onEnd) utt.onend = onEnd;
+  window.speechSynthesis.speak(utt);
+}
+
+// === FILTERING ===
+function applyFilters() {
+  const cat = document.getElementById("filter-cat").value;
+  const rStart = parseInt(document.getElementById("range-start").value) || 254;
+  const rEnd = parseInt(document.getElementById("range-end").value) || 526;
+  const stFilter = document.getElementById("filter-status").value;
+  const q = document.getElementById("filter-search").value.trim().toLowerCase();
+
+  let list = DATA.filter(item => {
+    if (cat !== "all" && item.c !== cat) return false;
+    if (item.id < rStart || item.id > rEnd) return false;
+    const st = progress[item.id] || "new";
+    if (stFilter === "unmastered" && st === "mastered") return false;
+    if (stFilter !== "all" && stFilter !== "unmastered" && st !== stFilter) return false;
+    if (q) {
+      const hay = `${item.id} ${item.w} ${cleanText(item.en)} ${cleanText(item.jp)} ${item.m} ${item.n}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (isShuffled) list = shuffleArray(list);
+  filteredData = list;
+  document.getElementById("match-count").textContent = `${filteredData.length} 語`;
+  document.getElementById("quiz-pool-count").textContent = filteredData.length;
+
+  if (fcIndex >= filteredData.length) fcIndex = 0;
+  renderList();
+  renderFC();
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateHeaderProgress() {
+  let mastered = 0, learning = 0;
+  DATA.forEach(d => {
+    if (progress[d.id] === "mastered") mastered++;
+    else if (progress[d.id] === "learning" || progress[d.id] === "hard") learning++;
+  });
+  const total = DATA.length;
+  document.getElementById("prog-mastered").style.width = `${(mastered / total) * 100}%`;
+  document.getElementById("prog-learning").style.width = `${(learning / total) * 100}%`;
+  document.getElementById("prog-text").textContent = `${mastered} / ${total} 完璧`;
+}
+
+// === VIEW 1: LIST ===
+function renderList() {
+  const container = document.getElementById("phrase-list");
+  if (filteredData.length === 0) {
+    container.innerHTML = `<div class="phrase-card" style="text-align:center;color:var(--text-muted);padding:32px;">条件に一致するフレーズがありません。</div>`;
+    return;
+  }
+
+  const maskEn = maskMode === "en" || maskMode === "both";
+  const maskJp = maskMode === "jp" || maskMode === "both";
+
+  container.innerHTML = filteredData.map(item => {
+    const st = progress[item.id] || "";
+    return `
+      <div class="phrase-card" id="card-${item.id}">
+        <div class="phrase-top">
+          <div class="phrase-meta">
+            <span class="num-badge">${item.id}</span>
+            <span class="cat-badge">${CAT_LABELS[item.c]}</span>
+            <button class="btn btn-sm btn-icon" onclick="speak('${cleanText(item.en).replace(/'/g, "\\'")}')" title="フレーズ発音">🔊</button>
+            ${item.n ? `<button class="btn btn-sm" onclick="toggleNote(${item.id})">📝 メモ</button>` : ""}
+          </div>
+          <div class="status-group">
+            <button class="st-btn ${st==='hard'?'active-hard':''}" onclick="clickStatus(${item.id}, 'hard')">苦手</button>
+            <button class="st-btn ${st==='learning'?'active-learning':''}" onclick="clickStatus(${item.id}, 'learning')">あやふや</button>
+            <button class="st-btn ${st==='mastered'?'active-mastered':''}" onclick="clickStatus(${item.id}, 'mastered')">完璧</button>
+          </div>
+        </div>
+        <div class="phrase-grid">
+          <div class="${maskEn ? 'masked' : ''}">
+            <div class="en-phrase">${renderMarkup(item.en)}</div>
+            <div class="word-sub">
+              <strong>${item.w}</strong>
+              <span class="ipa">[${item.ipa}]</span>
+            </div>
+          </div>
+          <div class="${maskJp ? 'masked' : ''}">
+            <div class="jp-phrase">${renderMarkup(item.jp)}</div>
+            <div class="mean-text">${item.m}</div>
+          </div>
+        </div>
+        ${item.n ? `<div class="note-box" id="note-${item.id}">${item.n}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+window.toggleNote = function(id) {
+  document.getElementById(`note-${id}`).classList.toggle("open");
+};
+
+window.clickStatus = function(id, st) {
+  setItemStatus(id, st);
+  renderList();
+  renderFC();
+};
+
+// Mask buttons
+document.querySelectorAll("[data-mask]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    maskMode = btn.dataset.mask;
+    document.querySelectorAll("[data-mask]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderList();
+  });
+});
+document.getElementById("mask-none").classList.add("active");
+
+// Autoplay
+document.getElementById("autoplay-btn").addEventListener("click", function() {
+  if (autoPlayTimer) {
+    stopAutoPlay();
+  } else {
+    if (filteredData.length === 0) return;
+    this.classList.add("active");
+    this.textContent = "⏹️ 停止";
+    autoPlayIndex = 0;
+    playNextAuto();
+  }
+});
+
+function stopAutoPlay() {
+  clearTimeout(autoPlayTimer);
+  autoPlayTimer = null;
+  window.speechSynthesis.cancel();
+  const btn = document.getElementById("autoplay-btn");
+  btn.classList.remove("active");
+  btn.textContent = "▶️ 連続聞き流し";
+  document.querySelectorAll(".phrase-card.speaking").forEach(el => el.classList.remove("speaking"));
+}
+
+function playNextAuto() {
+  if (autoPlayIndex >= filteredData.length) {
+    stopAutoPlay();
+    return;
+  }
+  const item = filteredData[autoPlayIndex];
+  document.querySelectorAll(".phrase-card.speaking").forEach(el => el.classList.remove("speaking"));
+  const card = document.getElementById(`card-${item.id}`);
+  if (card) {
+    card.classList.add("speaking");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  speak(cleanText(item.en), () => {
+    autoPlayTimer = setTimeout(() => {
+      autoPlayIndex++;
+      playNextAuto();
+    }, 1100);
+  });
+}
+
+// === VIEW 2: FLASHCARD ===
+function renderFC() {
+  if (filteredData.length === 0) {
+    document.getElementById("fc-counter").textContent = "0 / 0";
+    document.getElementById("fc-prompt").innerHTML = "該当データなし";
+    document.getElementById("fc-ipa").textContent = "";
+    document.getElementById("fc-answer").classList.add("hidden");
+    return;
+  }
+
+  const item = filteredData[fcIndex];
+  document.getElementById("fc-counter").textContent = `${fcIndex + 1} / ${filteredData.length}`;
+  document.getElementById("fc-num").textContent = item.id;
+  document.getElementById("fc-cat").textContent = CAT_LABELS[item.c];
+
+  if (fcDir === "en2jp") {
+    document.getElementById("fc-prompt").innerHTML = renderMarkup(item.en, fcBlank);
+    document.getElementById("fc-ipa").textContent = fcBlank ? `[${item.ipa}]` : `${item.w} [${item.ipa}]`;
+    document.getElementById("fc-ans-main").innerHTML = fcBlank
+      ? `${renderMarkup(item.en)}<br>${renderMarkup(item.jp)}`
+      : renderMarkup(item.jp);
+    document.getElementById("fc-ans-sub").textContent = item.m;
+  } else {
+    document.getElementById("fc-prompt").innerHTML = renderMarkup(item.jp);
+    document.getElementById("fc-ipa").textContent = item.m;
+    document.getElementById("fc-ans-main").innerHTML = renderMarkup(item.en);
+    document.getElementById("fc-ans-sub").textContent = `${item.w} [${item.ipa}]`;
+  }
+
+  document.getElementById("fc-note").textContent = item.n || "";
+  document.getElementById("fc-answer").classList.toggle("hidden", !fcRevealed);
+
+  const st = progress[item.id];
+  document.querySelector(".rate-hard").classList.toggle("selected", st === "hard");
+  document.querySelector(".rate-learn").classList.toggle("selected", st === "learning");
+  document.querySelector(".rate-ok").classList.toggle("selected", st === "mastered");
+}
+
+function flipFC() {
+  if (filteredData.length === 0) return;
+  fcRevealed = !fcRevealed;
+  renderFC();
+  if (fcRevealed && fcAutoSpeak && fcDir === "jp2en") speakCurrentFC();
+}
+
+function moveFC(delta) {
+  if (filteredData.length === 0) return;
+  fcIndex = (fcIndex + delta + filteredData.length) % filteredData.length;
+  fcRevealed = false;
+  renderFC();
+  if (fcAutoSpeak && fcDir === "en2jp" && !fcBlank) speakCurrentFC();
+}
+
+window.speakCurrentFC = function() {
+  if (filteredData.length === 0) return;
+  speak(cleanText(filteredData[fcIndex].en));
+};
+
+window.rateFC = function(st) {
+  if (filteredData.length === 0) return;
+  const id = filteredData[fcIndex].id;
+  progress[id] = st;
+  saveProgress();
+  moveFC(1);
+};
+
+document.getElementById("flashcard").addEventListener("click", flipFC);
+document.getElementById("fc-prev").addEventListener("click", () => moveFC(-1));
+document.getElementById("fc-next").addEventListener("click", () => moveFC(1));
+document.getElementById("fc-dir-btn").addEventListener("click", function() {
+  fcDir = fcDir === "en2jp" ? "jp2en" : "en2jp";
+  this.textContent = fcDir === "en2jp" ? "🇺🇸 英 → 日 🇯🇵" : "🇯🇵 日 → 英 🇺🇸";
+  fcRevealed = false;
+  renderFC();
+});
+document.getElementById("fc-blank-btn").addEventListener("click", function() {
+  fcBlank = !fcBlank;
+  this.classList.toggle("active", fcBlank);
+  renderFC();
+});
+document.getElementById("fc-auto-speak-btn").addEventListener("click", function() {
+  fcAutoSpeak = !fcAutoSpeak;
+  this.classList.toggle("active", fcAutoSpeak);
+  this.textContent = fcAutoSpeak ? "🔊 自動発音 ON" : "🔇 自動発音 OFF";
+});
+document.getElementById("fc-shuffle").addEventListener("click", () => {
+  filteredData = shuffleArray(filteredData);
+  fcIndex = 0;
+  fcRevealed = false;
+  renderFC();
+});
+
+// === VIEW 3: QUIZ ===
+document.getElementById("start-quiz-btn").addEventListener("click", () => {
+  if (filteredData.length < 4 && document.getElementById("quiz-type").value !== "typing") {
+    alert("4択クイズには最低4語以上の範囲が必要です。フィルターを広げてください。");
+    return;
+  }
+  if (filteredData.length === 0) {
+    alert("出題できるフレーズがありません。");
+    return;
+  }
+  quizType = document.getElementById("quiz-type").value;
+  const count = parseInt(document.getElementById("quiz-count").value);
+  startQuiz(shuffleArray(filteredData).slice(0, count));
+});
+
+function startQuiz(pool) {
+  quizPool = pool;
+  quizIdx = 0;
+  quizScore = 0;
+  quizWrong = [];
+  document.getElementById("quiz-setup").classList.add("hidden");
+  document.getElementById("quiz-result").classList.add("hidden");
+  document.getElementById("quiz-play").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  quizAnswered = false;
+  const item = quizPool[quizIdx];
+  document.getElementById("q-progress").textContent = `問 ${quizIdx + 1} / ${quizPool.length}`;
+  document.getElementById("q-score").textContent = `正解: ${quizScore}`;
+  document.getElementById("q-feedback").classList.add("hidden");
+
+  const mcArea = document.getElementById("q-mc-area");
+  const typeArea = document.getElementById("q-typing-area");
+
+  if (quizType === "blank-mc") {
+    mcArea.classList.remove("hidden");
+    typeArea.classList.add("hidden");
+    document.getElementById("q-prompt").innerHTML = renderMarkup(item.en, true);
+    document.getElementById("q-sub").innerHTML = renderMarkup(item.jp);
+
+    const correctTarget = extractTarget(item.en);
+    const sameCat = DATA.filter(d => d.id !== item.id && d.c === item.c);
+    const source = sameCat.length >= 3 ? sameCat : DATA.filter(d => d.id !== item.id);
+    const distractors = shuffleArray(source).slice(0, 3).map(d => extractTarget(d.en));
+    const options = shuffleArray([
+      { label: correctTarget, ok: true },
+      ...distractors.map(t => ({ label: t, ok: false }))
+    ]);
+
+    mcArea.innerHTML = options.map((opt, idx) =>
+      `<button class="quiz-opt" data-ok="${opt.ok}" onclick="answerMC(this)">${idx + 1}. ${opt.label}</button>`
+    ).join("");
+  }
+  else if (quizType === "jp-mc") {
+    mcArea.classList.remove("hidden");
+    typeArea.classList.add("hidden");
+    document.getElementById("q-prompt").innerHTML = renderMarkup(item.en);
+    document.getElementById("q-sub").textContent = `${item.w} [${item.ipa}]`;
+    speak(cleanText(item.en));
+
+    const distractors = shuffleArray(DATA.filter(d => d.id !== item.id)).slice(0, 3).map(d => cleanText(d.jp));
+    const options = shuffleArray([
+      { label: cleanText(item.jp), ok: true },
+      ...distractors.map(t => ({ label: t, ok: false }))
+    ]);
+
+    mcArea.innerHTML = options.map((opt, idx) =>
+      `<button class="quiz-opt" data-ok="${opt.ok}" onclick="answerMC(this)">${idx + 1}. ${opt.label}</button>`
+    ).join("");
+  }
+  else if (quizType === "typing") {
+    mcArea.classList.add("hidden");
+    typeArea.classList.remove("hidden");
+    document.getElementById("q-prompt").innerHTML = renderMarkup(item.en, true);
+    document.getElementById("q-sub").innerHTML = `${renderMarkup(item.jp)} （${item.m}）`;
+    const inp = document.getElementById("q-type-input");
+    inp.value = "";
+    inp.className = "typing-input";
+    inp.disabled = false;
+    setTimeout(() => inp.focus(), 50);
+  }
+}
+
+window.answerMC = function(btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const isOk = btn.dataset.ok === "true";
+  document.querySelectorAll(".quiz-opt").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === "true") b.classList.add("correct");
+  });
+  if (!isOk) btn.classList.add("wrong");
+  showQuizFeedback(isOk);
+};
+
+function submitTyping() {
+  if (quizAnswered) return;
+  const item = quizPool[quizIdx];
+  const inp = document.getElementById("q-type-input");
+  const val = inp.value.trim().toLowerCase();
+  if (!val) return;
+  quizAnswered = true;
+  inp.disabled = true;
+
+  const target = extractTarget(item.en).toLowerCase();
+  const baseWord = item.w.toLowerCase();
+  const isOk = (val === target || val === baseWord);
+  inp.classList.add(isOk ? "correct" : "wrong");
+  showQuizFeedback(isOk);
+}
+
+document.getElementById("q-type-submit").addEventListener("click", submitTyping);
+document.getElementById("q-type-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    if (!quizAnswered) submitTyping();
+    else nextQuizQuestion();
+  }
+});
+document.getElementById("q-type-hint").addEventListener("click", () => {
+  const item = quizPool[quizIdx];
+  const target = extractTarget(item.en);
+  const inp = document.getElementById("q-type-input");
+  inp.value = target.slice(0, Math.min(2, target.length));
+  inp.focus();
+});
+
+function showQuizFeedback(isOk) {
+  const item = quizPool[quizIdx];
+  if (isOk) {
+    quizScore++;
+  } else {
+    quizWrong.push(item);
+  }
+  document.getElementById("q-score").textContent = `正解: ${quizScore}`;
+  const fb = document.getElementById("q-feedback");
+  fb.classList.remove("hidden");
+  document.getElementById("q-fb-title").textContent = isOk ? "⭕ 正解！" : "❌ 不正解…";
+  document.getElementById("q-fb-title").style.color = isOk ? "var(--green)" : "var(--accent-red)";
+  document.getElementById("q-fb-detail").innerHTML =
+    `<strong>${renderMarkup(item.en)}</strong> — ${renderMarkup(item.jp)}<br><span style="font-size:12px;color:var(--text-muted);">${item.w} [${item.ipa}] / ${item.m}</span>`;
+  speak(cleanText(item.en));
+}
+
+function nextQuizQuestion() {
+  quizIdx++;
+  if (quizIdx >= quizPool.length) {
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+document.getElementById("q-next-btn").addEventListener("click", nextQuizQuestion);
+document.getElementById("q-speak-btn").addEventListener("click", () => {
+  speak(cleanText(quizPool[quizIdx].en));
+});
+document.getElementById("quit-quiz-btn").addEventListener("click", () => {
+  document.getElementById("quiz-play").classList.add("hidden");
+  document.getElementById("quiz-setup").classList.remove("hidden");
+});
+
+function finishQuiz() {
+  document.getElementById("quiz-play").classList.add("hidden");
+  document.getElementById("quiz-result").classList.remove("hidden");
+  const pct = Math.round((quizScore / quizPool.length) * 100);
+  document.getElementById("qr-score").textContent = `${quizScore} / ${quizPool.length} (${pct}%)`;
+  document.getElementById("qr-msg").textContent =
+    pct === 100 ? "パーフェクト！素晴らしい定着度です！" :
+    pct >= 80 ? "かなり覚えています！間違えた箇所だけ復習しましょう。" :
+    "反復が定着のカギです。間違えた問題を見直しましょう！";
+
+  const wrongListEl = document.getElementById("qr-wrong-list");
+  if (quizWrong.length > 0) {
+    wrongListEl.innerHTML = `<div style="font-weight:700;font-size:14px;">間違えたフレーズ (${quizWrong.length}件):</div>` +
+      quizWrong.map(w => `
+        <div style="padding:10px 12px;background:var(--surface-2);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-weight:700;">${w.id}. ${renderMarkup(w.en)}</div>
+            <div style="font-size:13px;color:var(--text-muted);">${cleanText(w.jp)}</div>
+          </div>
+          <button class="btn btn-sm" onclick="speak('${cleanText(w.en).replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+      `).join("");
+    document.getElementById("qr-retry-wrong").classList.remove("hidden");
+    document.getElementById("qr-mark-hard").classList.remove("hidden");
+  } else {
+    wrongListEl.innerHTML = "";
+    document.getElementById("qr-retry-wrong").classList.add("hidden");
+    document.getElementById("qr-mark-hard").classList.add("hidden");
+  }
+}
+
+document.getElementById("qr-retry-wrong").addEventListener("click", () => {
+  startQuiz(shuffleArray(quizWrong));
+});
+document.getElementById("qr-mark-hard").addEventListener("click", function() {
+  quizWrong.forEach(w => { progress[w.id] = "hard"; });
+  saveProgress();
+  this.textContent = "✅ 「苦手」に登録しました";
+  this.disabled = true;
+});
+document.getElementById("qr-back").addEventListener("click", () => {
+  document.getElementById("quiz-result").classList.add("hidden");
+  document.getElementById("quiz-setup").classList.remove("hidden");
+});
+
+// === NAVIGATION & EVENTS ===
+document.querySelectorAll(".nav-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    stopAutoPlay();
+    currentTab = tab.dataset.tab;
+    document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("view-list").classList.toggle("hidden", currentTab !== "list");
+    document.getElementById("view-flashcard").classList.toggle("hidden", currentTab !== "flashcard");
+    document.getElementById("view-quiz").classList.toggle("hidden", currentTab !== "quiz");
+    document.getElementById("list-toolbar").classList.toggle("hidden", currentTab !== "list");
+    if (currentTab === "flashcard") renderFC();
+  });
+});
+
+document.getElementById("filter-cat").addEventListener("change", function() {
+  const ranges = { all:[254,526], adj:[254,310], adv:[311,331], verb:[332,395], noun:[396,526] };
+  const [s, e] = ranges[this.value];
+  document.getElementById("range-start").value = s;
+  document.getElementById("range-end").value = e;
+  applyFilters();
+});
+["range-start", "range-end", "filter-status"].forEach(id => {
+  document.getElementById(id).addEventListener("change", applyFilters);
+});
+document.getElementById("filter-search").addEventListener("input", applyFilters);
+
+document.getElementById("shuffle-btn").addEventListener("click", function() {
+  isShuffled = !isShuffled;
+  this.classList.toggle("active", isShuffled);
+  applyFilters();
+});
+
+document.getElementById("reset-progress-btn").addEventListener("click", () => {
+  if (confirm("習得状況（「完璧」「あやふや」「苦手」）をすべてリセットしますか？")) {
+    progress = {};
+    saveProgress();
+    applyFilters();
+  }
+});
+
+// Theme toggle
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("theme-btn").textContent = theme === "dark" ? "☀️" : "🌙";
+  localStorage.setItem(THEME_KEY, theme);
+}
+document.getElementById("theme-btn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+if (localStorage.getItem(THEME_KEY) === "dark") applyTheme("dark");
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (currentTab === "flashcard") {
+    if (e.code === "Space") { e.preventDefault(); flipFC(); }
+    else if (e.code === "ArrowRight") moveFC(1);
+    else if (e.code === "ArrowLeft") moveFC(-1);
+    else if (e.key === "1") rateFC("hard");
+    else if (e.key === "2") rateFC("learning");
+    else if (e.key === "3") rateFC("mastered");
+    else if (e.key.toLowerCase() === "r") speakCurrentFC();
+  }
+});
+
+// Init
+updateHeaderProgress();
+applyFilters();
+</script>
+</body>
+</html>
