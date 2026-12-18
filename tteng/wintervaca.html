@@ -256,6 +256,30 @@
     background: var(--accent-red-soft);
     color: var(--accent-red);
   }
+  .masked .word-sub,
+  .masked .mean-text {
+    background: var(--accent-red);
+    color: transparent;
+    border-radius: 5px;
+    padding: 1px 6px;
+    user-select: none;
+    cursor: pointer;
+    width: fit-content;
+    transition: all 0.15s;
+  }
+  .masked .word-sub *,
+  .masked .mean-text * {
+    color: transparent;
+  }
+  .masked .word-sub.peek,
+  .masked .mean-text.peek {
+    background: var(--accent-red-soft);
+    color: var(--text-muted);
+  }
+  .masked .word-sub.peek *,
+  .masked .mean-text.peek * {
+    color: inherit;
+  }
 
   /* List View */
   .phrase-list {
@@ -326,13 +350,13 @@
   .word-sub {
     font-size: 13px;
     color: var(--text-muted);
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
   .ipa { font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif; opacity: 0.85; }
-  .mean-text { font-size: 13px; color: var(--text-muted); }
+  .mean-text { font-size: 13px; color: var(--text-muted); display: inline-block; }
   .note-box {
     margin-top: 8px;
     padding: 8px 12px;
@@ -1142,7 +1166,7 @@ function renderMarkup(str, blankTarget = false) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/\[([^\]]+)\]/g, (_, p1) => {
       if (blankTarget) return `<span class="blank-pill">____</span>`;
-      return `<span class="hl" onclick="this.classList.toggle('peek')">${p1}</span>`;
+      return `<span class="hl" onclick="if(this.closest('.masked')) this.classList.toggle('peek')">${p1}</span>`;
     })
     .replace(/_([^_]+)_/g, `<span class="ul">$1</span>`);
 }
@@ -1240,14 +1264,14 @@ function renderList() {
         <div class="phrase-grid">
           <div class="${maskEn ? 'masked' : ''}">
             <div class="en-phrase">${renderMarkup(item.en)}</div>
-            <div class="word-sub">
+            <div class="word-sub" onclick="if(this.parentElement.classList.contains('masked')) this.classList.toggle('peek')">
               <strong>${item.w}</strong>
               <span class="ipa">[${item.ipa}]</span>
             </div>
           </div>
           <div class="${maskJp ? 'masked' : ''}">
             <div class="jp-phrase">${renderMarkup(item.jp)}</div>
-            <div class="mean-text">${item.m}</div>
+            <div class="mean-text" onclick="if(this.parentElement.classList.contains('masked')) this.classList.toggle('peek')">${item.m}</div>
           </div>
         </div>
         ${item.n ? `<div class="note-box" id="note-${item.id}">${item.n}</div>` : ""}
