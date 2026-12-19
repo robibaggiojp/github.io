@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>積分マスター Pro | 例題193〜216</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@13.0.3/lib/browser/math.js"></script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #be123c;
+      --accent-soft: #fff1f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* トップバー */
+    header.topbar {
+      height: 52px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1rem; }
+    .prog-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .top-tools { display: flex; gap: 8px; }
+    .tool-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: rgba(255,255,255,0.26); }
+    .tool-btn.active { background: #fff; color: var(--primary); }
+
+    /* レイアウト本体 */
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* サイドバー */
+    aside {
+      width: 270px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .filter-bar {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 4px;
+    }
+    .filter-btn {
+      flex: 1;
+      font-size: 0.72rem;
+      padding: 5px 2px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .problem-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 8px;
+    }
+    .chapter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 6px 4px;
+    }
+    .prob-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .prob-item:hover { background: #f8fafc; }
+    .prob-item.active {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .badge-基本 { background: #dbeafe; color: #1e40af; }
+    .badge-標準 { background: #fef3c7; color: #92400e; }
+    .badge-発展 { background: #fce7f3; color: #9d174d; }
+    .rating-mark { margin-left: auto; font-weight: 700; font-size: 0.85rem; }
+    .mark-A { color: var(--success); }
+    .mark-B { color: var(--warn); }
+    .mark-C { color: var(--accent); }
+
+    /* メインパネル */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 28px 48px;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .problem-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .prereq-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .prereq-link {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .prereq-link:hover { background: var(--primary-soft); }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: #9f1239; }
+
+    .grid-prob {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    .statement-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      line-height: 1.85;
+      font-size: 1.03rem;
+    }
+    canvas.graph {
+      width: 100%;
+      max-width: 290px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+    }
+    .slider-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+    .slider-box input[type=range] { width: 100%; margin: 4px 0; }
+
+    /* タブナビ */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border: none;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .hidden { display: none !important; }
+
+    /* 自分で解くタブ */
+    .answer-item {
+      margin-bottom: 12px;
+    }
+    .answer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .answer-label { font-weight: 700; min-width: 48px; font-size: 0.92rem; }
+    input.math-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    input.math-input:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
+    .preview-chip {
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .fb-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .fb-ok { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .fb-ng { background: var(--accent-soft); color: var(--accent); border: 1px solid #fecdd3; }
+
+    /* 数式パレット（フォーカス時のみ表示） */
+    .keypad {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 10px 0 14px;
+    }
+    .key-btn {
+      padding: 5px 10px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .key-btn:hover { background: var(--primary-soft); border-color: #93c5fd; }
+
+    /* 答え合わせ後の自己評価 */
+    .self-rate-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+    .rate-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .rate-btn:hover { background: #f1f5f9; }
+    .rate-btn.sel-A { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .rate-btn.sel-B { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    .rate-btn.sel-C { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* 穴埋めお助けタブ */
+    .fill-step {
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .fill-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .choice-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .choice-btn:hover { background: var(--primary-soft); }
+    .choice-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .choice-btn.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* ヒント・解説ボックス */
+    .hint-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      line-height: 1.7;
+      font-size: 0.92rem;
+    }
+    .lecture-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .step-line {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      line-height: 1.75;
+    }
+    .step-line:last-child { border-bottom: none; }
+
+    /* モーダル（公式ポケット） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .formula-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    /* 手書きメモドロワー */
+    .scratch-drawer {
+      width: 340px;
+      background: #fff;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+    .scratch-toolbar {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .pen-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .pen-dot.active { border-color: #0f172a; transform: scale(1.1); }
+    #scratch-canvas {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      background: #fff;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { flex-direction: column; overflow-y: auto; }
+      body { height: auto; overflow: auto; }
+      aside { width: 100%; height: 200px; }
+      .grid-prob { grid-template-columns: 1fr; }
+      .scratch-drawer { width: 100%; height: 300px; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span>積分マスター Pro</span>
+    <span class="prog-pill" id="progress-pill">0 / 24 習得</span>
+  </div>
+  <div class="top-tools">
+    <button class="tool-btn" id="btn-open-formula">📖 公式・定理</button>
+    <button class="tool-btn" id="btn-toggle-scratch">✏️ 計算メモ</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- 左：問題リスト -->
+  <aside>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="todo">未・×復習</button>
+      <button class="filter-btn" data-filter="A">◎習得</button>
+    </div>
+    <div class="problem-list" id="problem-list"></div>
+  </aside>
+
+  <!-- 中央：問題＆演習 -->
+  <main>
+    <div class="container">
+      <!-- 問題カード -->
+      <div class="card">
+        <div class="problem-head">
+          <div>
+            <div>
+              <span class="badge" id="p-badge"></span>
+              <span style="font-size:0.8rem; color:var(--muted); margin-left:6px;" id="p-chapter"></span>
+              <span style="font-size:0.78rem; color:var(--primary); font-weight:700; margin-left:8px;" id="mode-tag"></span>
+            </div>
+            <h2 style="margin:4px 0 0; font-size:1.18rem;" id="p-title"></h2>
+            <div class="prereq-row" id="prereq-row"></div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" id="btn-original">例題</button>
+            <button class="btn btn-accent" id="btn-variant">類題を生成</button>
+          </div>
+        </div>
+
+        <div class="grid-prob" id="grid-prob">
+          <div class="statement-box" id="p-statement"></div>
+          <div id="graph-wrap" class="hidden">
+            <canvas id="plot-canvas" class="graph" width="290" height="240"></canvas>
+            <div id="slider-container" class="slider-box hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 演習・解説カード（3タブでスッキリ） -->
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="solve">自分で解く</button>
+          <button class="tab-btn" data-tab="fill">穴埋めお助け</button>
+          <button class="tab-btn" data-tab="explain">解説・Lecture</button>
+        </div>
+
+        <!-- Tab 1: 自分で解く -->
+        <div id="tab-solve">
+          <div id="inputs-container"></div>
+
+          <!-- フォーカス時だけ開く数式パレット -->
+          <div id="keypad" class="keypad hidden">
+            <button class="key-btn" data-ins="^2">x² (^2)</button>
+            <button class="key-btn" data-ins="^3">x³ (^3)</button>
+            <button class="key-btn" data-ins="/">分数 (/)</button>
+            <button class="key-btn" data-ins=" + C">+ C</button>
+            <button class="key-btn" data-ins="sqrt()">√ (sqrt)</button>
+            <button class="key-btn" data-ins="cbrt()">∛ (cbrt)</button>
+            <button class="key-btn" data-ins="pi">π (pi)</button>
+            <button class="key-btn" data-ins=", ">, (複数解)</button>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-check">答え合わせ</button>
+            <button class="btn" id="btn-step-hint">💡 ヒントを見る (0/2)</button>
+            <span id="overall-msg" style="font-size:0.88rem; font-weight:700;"></span>
+          </div>
+
+          <div id="hint-area" class="hint-box hidden"></div>
+
+          <!-- 答え合わせ直後に出る自己評価 -->
+          <div id="self-rate-bar" class="self-rate-bar hidden">
+            <span>手応えを記録：</span>
+            <button class="rate-btn" data-rate="A">◎ 自力で解けた</button>
+            <button class="rate-btn" data-rate="B">○ ヒントを見て解けた</button>
+            <button class="rate-btn" data-rate="C">× わからなかった</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: 穴埋めお助け -->
+        <div id="tab-fill" class="hidden">
+          <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">
+            まったくわからないときは、式の流れを選択式で確認してみましょう（例題ベース）。
+          </p>
+          <div id="fill-container"></div>
+        </div>
+
+        <!-- Tab 3: 解説・Lecture -->
+        <div id="tab-explain" class="hidden">
+          <div id="solution-steps"></div>
+          <div id="lecture-area" class="lecture-box"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 右：手書き計算メモドロワー（普段は非表示） -->
+  <div class="scratch-drawer hidden" id="scratch-drawer">
+    <div class="scratch-toolbar">
+      <button class="pen-dot active" style="background:#0f172a;" data-color="#0f172a" data-size="2" title="黒ペン"></button>
+      <button class="pen-dot" style="background:#be123c;" data-color="#be123c" data-size="2" title="赤ペン"></button>
+      <button class="pen-dot" style="background:#1e40af;" data-color="#1e40af" data-size="2" title="青ペン"></button>
+      <button class="btn" id="btn-eraser" style="padding:3px 8px; font-size:0.75rem;">消しゴム</button>
+      <button class="btn" id="btn-clear-scratch" style="padding:3px 8px; font-size:0.75rem; margin-left:auto;">全消し</button>
+    </div>
+    <canvas id="scratch-canvas"></canvas>
+  </div>
+</div>
+
+<!-- 公式・定理モーダル -->
+<div class="modal-backdrop hidden" id="formula-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0;">📖 積分の公式・定理ポケット</h3>
+      <button class="btn" id="btn-close-formula">閉じる</button>
+    </div>
+    <div class="formula-block">
+      <strong>1. 不定積分の基本公式（$C$ は積分定数）</strong><br>
+      $\displaystyle\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$　（特に $\int 1\,dx = x + C$）<br>
+      $\displaystyle\int (x-\alpha)^n\,dx = \frac{1}{n+1}(x-\alpha)^{n+1} + C$
+    </div>
+    <div class="formula-block">
+      <strong>2. 定積分の性質</strong><br>
+      ・$\int_a^a f(x)\,dx = 0$　　・$\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$<br>
+      ・区間の連結：$\int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx$<br>
+      ・偶関数・奇関数：$\int_{-a}^a x^{2n}\,dx = 2\int_0^a x^{2n}\,dx$，$\int_{-a}^a x^{2n+1}\,dx = 0$<br>
+      ・微分との関係：$\displaystyle\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$
+    </div>
+    <div class="formula-block">
+      <strong>3. 図形の面積と 1/6 公式</strong><br>
+      ・$a\leqq x\leqq b$ で $f(x)\geqq g(x)$ のとき：$S = \int_a^b \{f(x) - g(x)\}\,dx$<br>
+      ・<strong>1/6 公式</strong>：$\displaystyle\int_\alpha^\beta (x-\alpha)(x-\beta)\,dx = -\frac{1}{6}(\beta-\alpha)^3$
+    </div>
+  </div>
+</div>
+
+<script>
+const R = String.raw;
+
+// ==========================================
+// 1. グラフ描画
+// ==========================================
+function drawGraph(canvas, cfg) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const { xMin, xMax, yMin, yMax, curves = [], fill = null, vLines = [], points = [] } = cfg;
+  const toX = x => ((x - xMin) / (xMax - xMin)) * W;
+  const toY = y => H - ((y - yMin) / (yMax - yMin)) * H;
+
+  ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+    ctx.beginPath(); ctx.moveTo(toX(x), 0); ctx.lineTo(toX(x), H); ctx.stroke();
+  }
+  for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+    ctx.beginPath(); ctx.moveTo(0, toY(y)); ctx.lineTo(W, toY(y)); ctx.stroke();
+  }
+
+  if (fill) {
+    (Array.isArray(fill) ? fill : [fill]).forEach(f => {
+      const steps = 140;
+      ctx.fillStyle = f.color || 'rgba(244, 63, 94, 0.24)';
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const x = f.a + (f.b - f.a) * (i / steps);
+        const y = f.top(x);
+        if (i === 0) ctx.moveTo(toX(x), toY(y)); else ctx.lineTo(toX(x), toY(y));
+      }
+      for (let i = steps; i >= 0; i--) {
+        const x = f.a + (f.b - f.a) * (i / steps);
+        ctx.lineTo(toX(x), toY(f.bottom(x)));
+      }
+      ctx.closePath(); ctx.fill();
+    });
+  }
+
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+  if (yMin <= 0 && yMax >= 0) { ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke(); }
+  if (xMin <= 0 && xMax >= 0) { ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke(); }
+
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#94a3b8';
+  vLines.forEach(xv => { ctx.beginPath(); ctx.moveTo(toX(xv), 0); ctx.lineTo(toX(xv), H); ctx.stroke(); });
+  ctx.setLineDash([]);
+
+  curves.forEach(c => {
+    ctx.strokeStyle = c.color || '#1e293b'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 220; i++) {
+      const x = xMin + (xMax - xMin) * (i / 220);
+      const y = c.fn(x);
+      if (!Number.isFinite(y) || y < yMin - 15 || y > yMax + 15) { started = false; continue; }
+      if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; } else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+  });
+
+  points.forEach(pt => {
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(toX(pt.x), toY(pt.y), 3.2, 0, Math.PI * 2); ctx.fill();
+    if (pt.label) {
+      ctx.font = '11px sans-serif';
+      ctx.fillText(pt.label, toX(pt.x) + 4, toY(pt.y) - 4);
+    }
+  });
+}
+
+// ==========================================
+// 2. 数式前処理・プレビュー・診断付き採点
+// ==========================================
+function preprocessExpr(str) {
+  return str
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .replace(/＋/g, '+').replace(/－/g, '-').replace(/＊/g, '*').replace(/／/g, '/')
+    .replace(/\s+/g, '')
+    .replace(/(\d+\/\d+)([a-zA-Z(])/g, '($1)*$2')
+    .replace(/α/g, 'a').replace(/π/g, 'pi');
+}
+
+function renderPreviewTex(raw) {
+  const s = preprocessExpr(raw);
+  if (!s) return '';
+  try {
+    return `$${math.parse(s).toTex()}$`;
+  } catch {
+    return '';
+  }
+}
+
+function checkAnswer(userRaw, spec) {
+  const user = preprocessExpr(userRaw);
+  if (!user) return { ok: false, msg: '未入力です' };
+
+  try {
+    if (spec.type === 'indef') {
+      if (!/c/i.test(user)) return { ok: false, msg: '積分定数 + C を忘れています' };
+      const uNorm = user.replace(/c/gi, '0');
+      const eNorm = spec.expr.replace(/c/gi, '0');
+      const pts = [{x:0.7,a:1.3}, {x:1.4,a:2.1}, {x:-0.9,a:0.5}];
+      let d0 = null;
+      for (const sc of pts) {
+        const d = math.evaluate(uNorm, sc) - math.evaluate(eNorm, sc);
+        if (d0 === null) d0 = d;
+        else if (Math.abs(d - d0) > 1e-5) return { ok: false, msg: '式の計算を見直そう' };
+      }
+      return { ok: true, msg: '正解！' };
+    }
+
+    if (spec.type === 'number') {
+      if (/c/i.test(user) && !/cbrt/i.test(user)) return { ok: false, msg: '定積分に定数 C は不要です' };
+      const uVal = math.evaluate(user);
+      const eVal = math.evaluate(spec.expr);
+      if (Math.abs(uVal - eVal) < 1e-5) return { ok: true, msg: '正解！' };
+      if (Math.abs(uVal + eVal) < 1e-5 && eVal !== 0) {
+        return { ok: false, msg: '符号が逆です！上下関係や F(b)-F(a) の引き算を確認しよう' };
+      }
+      return { ok: false, msg: '計算を見直してみよう' };
+    }
+
+    if (spec.type === 'expr' || spec.type === 'line') {
+      const cu = user.replace(/^y=/i, ''), ce = spec.expr.replace(/^y=/i, '');
+      for (const sc of [{x:0.7,m:0.4,a:1.3}, {x:1.8,m:0.6,a:2.1}, {x:-1.1,m:0.8,a:-0.4}]) {
+        if (Math.abs(math.evaluate(cu, sc) - math.evaluate(ce, sc)) > 1e-5) {
+          return { ok: false, msg: '式が一致しません' };
+        }
+      }
+      return { ok: true, msg: '正解！' };
+    }
+
+    if (spec.type === 'list') {
+      const uParts = user.split(',').map(s => math.evaluate(s)).sort((a,b) => a - b);
+      const eParts = spec.expr.split(',').map(s => math.evaluate(s)).sort((a,b) => a - b);
+      if (uParts.length !== eParts.length) return { ok: false, msg: '解の個数が違います' };
+      for (let i = 0; i < uParts.length; i++) {
+        if (Math.abs(uParts[i] - eParts[i]) > 1e-5) return { ok: false, msg: '値が一致しません' };
+      }
+      return { ok: true, msg: '正解！' };
+    }
+  } catch {
+    return { ok: false, msg: '式の書き方を確認してください' };
+  }
+  return { ok: false, msg: '不正解' };
+}
+
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
+function fracTex(num, den) {
+  if (den < 0) { num = -num; den = -den; }
+  const g = gcd(num, den); num /= g; den /= g;
+  if (den === 1) return `${num}`;
+  return num < 0 ? `-\\frac{${-num}}{${den}}` : `\\frac{${num}}{${den}}`;
+}
+
+// ==========================================
+// 3. 全24問データ（前提リンク・ヒント・穴埋め・Lecture付き）
+// ==========================================
+const PROBLEMS = [
+  {
+    id: 193, chapter: "38 不定積分", level: "基本", prereq: [],
+    title: "不定積分の計算 (1) …… 基本",
+    guide: [R`公式 $\displaystyle\int x^n\,dx = \frac{x^{n+1}}{n+1}+C$ をそのまま使います。`, R`定数 $1$ は $x^0$ とみなします。`],
+    lecture: R`不定積分は「微分の逆演算」です。答えが出たら必ず微分して元の式に戻るか検算しましょう（例：$(x^3/3 + C)' = x^2$）。`,
+    fillIn: [
+      { prompt: R`$\int x^2\,dx$ を計算するとき，指数 $2$ はいくつになりますか？`, choices: [R`$x^1$`, R`$x^3$`, R`$2x$`], ans: 1 },
+      { prompt: R`最後に必ず書き添えるものは？`, choices: [R`$=0$`, R`$+C$ （積分定数）`, R`$dx$`], ans: 1 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`次の不定積分を求めよ。<br>(1) $\displaystyle\int 1\,dx$　　(2) $\displaystyle\int x\,dx$　　(3) $\displaystyle\int x^2\,dx$`,
+        inputs: [
+          { label: "(1)", type: "indef", expr: "x", placeholder: "x + C" },
+          { label: "(2)", type: "indef", expr: "x^2/2", placeholder: "x^2/2 + C" },
+          { label: "(3)", type: "indef", expr: "x^3/3", placeholder: "x^3/3 + C" }
+        ],
+        steps: [R`(1) $x+C$`, R`(2) $\frac{x^2}{2}+C$`, R`(3) $\frac{x^3}{3}+C$ （$C$ は積分定数）`]
+      };
+      const n1 = randInt(3, 5), n2 = randInt(6, 8);
+      return {
+        statement: R`次の不定積分を求めよ。<br>(1) $\displaystyle\int x^{${n1}}\,dx$　　(2) $\displaystyle\int x^{${n2}}\,dx$`,
+        inputs: [
+          { label: "(1)", type: "indef", expr: `x^${n1+1}/${n1+1}`, placeholder: `x^${n1+1}/${n1+1} + C` },
+          { label: "(2)", type: "indef", expr: `x^${n2+1}/${n2+1}`, placeholder: `x^${n2+1}/${n2+1} + C` }
+        ],
+        steps: [R`(1) $\frac{x^{${n1+1}}}{${n1+1}}+C$`, R`(2) $\frac{x^{${n2+1}}}{${n2+1}}+C$`]
+      };
+    }
+  },
+  {
+    id: 194, chapter: "38 不定積分", level: "基本", prereq: [193],
+    title: "不定積分の計算 (2) …… 定数倍・和・差",
+    guide: [R`積の形 $(3x+1)(3x-1)$ や $(x-\alpha)^2$ は，まず展開してから各項を積分します。`, R`定数倍は $\int$ の前に出し，積分定数 $C$ は1つにまとめます。`],
+    lecture: R`本来は各項ごとに $C_1, C_2, C_3$ が付きますが、それらをまとめた任意の定数もやはり1つの文字 $C$ で表せます。`,
+    fillIn: [
+      { prompt: R`(2) $\int (3x+1)(3x-1)\,dx$ の最初の1手は？`, choices: [R`そのまま公式に当てはめる`, R`展開して $\int (9x^2-1)\,dx$ にする`], ans: 1 },
+      { prompt: R`(3) $\int (x-\alpha)^2\,dx$ は公式 $\int (x-\alpha)^n\,dx = \frac{1}{n+1}(x-\alpha)^{n+1}+C$ でも解けます。結果は？`, choices: [R`$\frac{1}{3}(x-\alpha)^3 + C$`, R`$2(x-\alpha) + C$`], ans: 0 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`次の不定積分を求めよ。（$\alpha$ は定数）<br>(1) $\displaystyle\int (3x^2-4x+5)\,dx$　(2) $\displaystyle\int (3x+1)(3x-1)\,dx$　(3) $\displaystyle\int (x-\alpha)^2\,dx$`,
+        inputs: [
+          { label: "(1)", type: "indef", expr: "x^3-2*x^2+5*x", placeholder: "x^3-2x^2+5x+C" },
+          { label: "(2)", type: "indef", expr: "3*x^3-x", placeholder: "3x^3-x+C" },
+          { label: "(3)", type: "indef", expr: "x^3/3-a*x^2+a^2*x", placeholder: "(x-a)^3/3 + C" }
+        ],
+        steps: [R`(1) $x^3-2x^2+5x+C$`, R`(2) $\int(9x^2-1)\,dx = 3x^3-x+C$`, R`(3) $\frac{x^3}{3}-\alpha x^2+\alpha^2 x+C$`]
+      };
+      const a = pick([3, 6]), b = pick([2, 4]), c = randInt(1, 4);
+      return {
+        statement: R`次の不定積分を求めよ。<br>$\displaystyle\int (${a}x^2 - ${b}x + ${c})\,dx$`,
+        inputs: [{ label: "答え", type: "indef", expr: `${a/3}*x^3 - ${b/2}*x^2 + ${c}*x`, placeholder: "多項式 + C" }],
+        steps: [R`$${a/3===1?'':a/3}x^3 - ${b/2===1?'':b/2}x^2 + ${c}x + C$`]
+      };
+    }
+  },
+  {
+    id: 195, chapter: "38 不定積分", level: "標準", prereq: [194],
+    title: R`$F'(x)$ の条件から $F(x)$ を求める`,
+    guide: [R`まず $F(x) = \int F'(x)\,dx$ で定数 $C$ を含む式を作ります。`, R`$F(1)=-1$ の条件（初期条件）を代入して $C$ を決定します。`],
+    lecture: R`「点 $(1, -1)$ を通る曲線で、接線の傾きが $3x^2-4x$ である曲線の方程式を求めよ」という形で出題されることもあります。`,
+    fillIn: [
+      { prompt: R`$F'(x)=3x^2-4x$ を積分すると？`, choices: [R`$x^3-2x^2+C$`, R`$6x-4+C$`], ans: 0 },
+      { prompt: R`$F(1)=-1$ より $1^3-2(1)^2+C = -1$。$C$ の値は？`, choices: [R`$C = 1$`, R`$C = 0$`, R`$C = -2$`], ans: 1 }
+    ],
+    generate(orig) {
+      const k = orig ? 2 : pick([1, 3]), y0 = orig ? -1 : randInt(-2, 2);
+      const C = y0 - (1 - k);
+      return {
+        statement: R`$F'(x) = 3x^2 - ${2*k}x,\quad F(1) = ${y0}$ を満たす関数 $F(x)$ を求めよ。`,
+        inputs: [{ label: "F(x)=", type: "expr", expr: `x^3 - ${k}*x^2 + ${C}`, placeholder: "x^3 - 2x^2" }],
+        steps: [R`$F(x) = x^3 - ${k}x^2 + C$`, R`$F(1)=${y0} \implies 1-${k}+C=${y0} \implies C=${C}$`, R`$F(x)=x^3-${k}x^2${C===0?'':(C>0?'+'+C:C)}`],
+        graph: {
+          xMin: -1.5, xMax: 3, yMin: -3, yMax: 4,
+          curves: [{ fn: x => x**3 - k*x*x + C, color: '#1e40af' }],
+          points: [{ x: 1, y: y0, label: `(1, ${y0})` }]
+        }
+      };
+    }
+  },
+  {
+    id: 196, chapter: "39 定積分", level: "基本", prereq: [194],
+    title: "定積分の計算 (1) …… 基本",
+    guide: [R`不定積分 $F(x)$ を求め，$\Big[F(x)\Big]_a^b = F(\text{上端}) - F(\text{下端})$ を計算します。`, R`定積分では積分定数 $C$ は引き算で消えるため書きません。`],
+    lecture: R`不定積分の答えは「関数（$+C$ がつく）」ですが、定積分の答えは「数値」になるという違いを意識しましょう。`,
+    fillIn: [
+      { prompt: R`$\int_{-1}^2 2x^2\,dx = \left[\frac{2}{3}x^3\right]_{-1}^2$ の正しい計算式は？`, choices: [R`$\frac{2}{3}\cdot 2^3 + \frac{2}{3}\cdot (-1)^3$`, R`$\frac{2}{3}\cdot 2^3 - \frac{2}{3}\cdot (-1)^3$`], ans: 1 },
+      { prompt: R`(2) $\int_1^3 (x+1)(3x-2)\,dx$ の最初のステップは？`, choices: [R`展開して $\int_1^3 (3x^2+x-2)\,dx$ にする`, R`$(x+1)$ と $(3x-2)$ を別々に積分して掛ける`], ans: 0 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`次の定積分を求めよ。<br>(1) $\displaystyle\int_{-1}^2 2x^2\,dx$　　(2) $\displaystyle\int_1^3 (x+1)(3x-2)\,dx$`,
+        inputs: [
+          { label: "(1)", type: "number", expr: "6", placeholder: "数値" },
+          { label: "(2)", type: "number", expr: "26", placeholder: "数値" }
+        ],
+        steps: [R`(1) $\left[\frac{2}{3}x^3\right]_{-1}^2 = \frac{2}{3}(8-(-1)) = 6$`, R`(2) $\left[x^3+\frac{x^2}{2}-2x\right]_1^3 = (27+\frac{9}{2}-6)-(1+\frac{1}{2}-2) = 26$`]
+      };
+      const a = pick([3, 6]), q = randInt(2, 3);
+      return {
+        statement: R`次の定積分を求めよ。<br>$\displaystyle\int_{-1}^{${q}} ${a}x^2\,dx$`,
+        inputs: [{ label: "値", type: "number", expr: `${(a/3)*(q**3 + 1)}`, placeholder: "数値" }],
+        steps: [R`$\left[${a/3===1?'':a/3}x^3\right]_{-1}^{${q}} = ${a/3}(${q}^3 - (-1)^3) = ${(a/3)*(q**3 + 1)}$`]
+      };
+    }
+  },
+  {
+    id: 197, chapter: "39 定積分", level: "基本", prereq: [196],
+    title: "定積分の計算 (2) …… 性質の利用",
+    guide: [R`項別に $\left[\frac{x^3}{3}\right]_a^b$ のように計算すると分数計算が楽になることがあります。`, R`積分区間が同じときは1つの $\int$ にまとめると式が劇的に簡単になります。`],
+    lecture: R`別々に定積分してから引くよりも、先に被積分関数どうしを引き算すると $x$ の項や定数項が打ち消し合うことがよくあります。`,
+    fillIn: [
+      { prompt: R`(2) $\int_{-2}^1 4(x^2-x+1)\,dx - \int_{-2}^1 (x-2)^2\,dx$。まずどうする？`, choices: [R`積分区間が同じなので $\{4(x^2-x+1)-(x-2)^2\}$ を1つにまとめる`, R`2つの定積分を別々に計算する`], ans: 0 },
+      { prompt: R`まとめると被積分関数はどうなる？`, choices: [R`$3x^2$`, R`$3x^2 - 8x + 8$`], ans: 0 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`(1) $\displaystyle\int_2^5 (x^2-3x-2)\,dx$　　(2) $\displaystyle\int_{-2}^1 4(x^2-x+1)\,dx - \int_{-2}^1 (x-2)^2\,dx$`,
+        inputs: [
+          { label: "(1)", type: "number", expr: "3/2", placeholder: "3/2" },
+          { label: "(2)", type: "number", expr: "9", placeholder: "数値" }
+        ],
+        steps: [R`(1) $\frac{5^3-2^3}{3}-3\cdot\frac{5^2-2^2}{2}-2(5-2)=\frac{3}{2}$`, R`(2) $\int_{-2}^1 3x^2\,dx = [x^3]_{-2}^1 = 9$`]
+      };
+      const b = pick([1, 2]);
+      return {
+        statement: R`$\displaystyle\int_{-2}^{${b}} (4x^2-2x+1)\,dx - \int_{-2}^{${b}} (x^2-2x+1)\,dx$`,
+        inputs: [{ label: "値", type: "number", expr: `${b**3 + 8}`, placeholder: "数値" }],
+        steps: [R`$\int_{-2}^{${b}} 3x^2\,dx = ${b}^3 - (-2)^3 = ${b**3 + 8}$`]
+      };
+    }
+  },
+  {
+    id: 198, chapter: "39 定積分", level: "基本", prereq: [196, 197],
+    title: "定積分の計算 (3) …… 積分区間に注目",
+    guide: [R`上端と下端が同じなら $0$。`, R`「しりとり」のように積分区間を連結 $\int_a^c + \int_c^b = \int_a^b$ します。符号や上下の入れ替えにも注意。`],
+    lecture: R`上端と下端の大小関係（$a < b$ か $a > b$ か）にかかわらず、$\int_a^c + \int_c^b = \int_a^b$ は常に成り立ちます。`,
+    fillIn: [
+      { prompt: R`(2) $\int_1^{-13} x^2\,dx + \int_{-13}^2 x^2\,dx$ を1つに連結すると？`, choices: [R`$\int_1^2 x^2\,dx$`, R`$\int_{-13}^2 x^2\,dx$`], ans: 0 },
+      { prompt: R`(3) $+\int_3^2 (2x-x^2)\,dx$ を被積分関数 $(x^2-2x)$ にそろえて上端下端を入れ替えると？`, choices: [R`$-\int_2^3 (x^2-2x)\,dx$`, R`$+\int_2^3 (x^2-2x)\,dx$`], ans: 1 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`(1) $\displaystyle\int_1^1 (15x^2-4x)\,dx$　(2) $\displaystyle\int_1^{-13} x^2\,dx + \int_{-13}^2 x^2\,dx$　(3) $\displaystyle\int_0^2 (x^2-2x)\,dx + \int_3^2 (2x-x^2)\,dx$`,
+        inputs: [
+          { label: "(1)", type: "number", expr: "0", placeholder: "0" },
+          { label: "(2)", type: "number", expr: "7/3", placeholder: "7/3" },
+          { label: "(3)", type: "number", expr: "0", placeholder: "0" }
+        ],
+        steps: [R`(1) $0$`, R`(2) $\int_1^2 x^2\,dx = \frac{7}{3}$`, R`(3) $\int_0^3 (x^2-2x)\,dx = 0$`]
+      };
+      const m = randInt(-9, -4), b = randInt(2, 3);
+      return {
+        statement: R`$\displaystyle\int_1^{${m}} x^2\,dx + \int_{${m}}^{${b}} x^2\,dx$ を求めよ。`,
+        inputs: [{ label: "値", type: "number", expr: `${b**3 - 1}/3`, placeholder: "分数" }],
+        steps: [R`$\int_1^{${b}} x^2\,dx = ${fracTex(b**3 - 1, 3)}$`]
+      };
+    }
+  },
+  {
+    id: 199, chapter: "39 定積分", level: "標準", prereq: [196, 197],
+    title: "定積分の計算 (4) …… 偶関数・奇関数",
+    guide: [R`積分区間が $[-a, a]$ と対称な形に注目します。`, R`偶数乗と定数項は $2\int_0^a$ にし，奇数乗は $0$ として消去します。`],
+    lecture: R`定数項（例：$-3$）は $x^0$ の項なので「偶数次」です！奇関数と間違えて消さないよう注意しましょう。`,
+    fillIn: [
+      { prompt: R`$\int_{-2}^2 (6x^2 - 7x - 3)\,dx$ で $0$ になって消える項はどれ？`, choices: [R`$-7x$ のみ`, R`$-7x$ と $-3$`], ans: 0 },
+      { prompt: R`残った項の計算はどれと同じ？`, choices: [R`$\int_0^2 (6x^2-3)\,dx$`, R`$2\int_0^2 (6x^2-3)\,dx$`], ans: 1 }
+    ],
+    generate(orig) {
+      const a = orig ? 2 : pick([1, 3]), p = orig ? 6 : 3, q = orig ? 7 : randInt(2, 8), r = orig ? 3 : randInt(1, 3);
+      const ans = 2 * ((p/3)*(a**3) - r*a);
+      return {
+        statement: R`定積分 $\displaystyle\int_{${-a}}^{${a}} (${p}x^2 - ${q}x - ${r})\,dx$ を求めよ。`,
+        inputs: [{ label: "値", type: "number", expr: `${ans}`, placeholder: "数値" }],
+        steps: [R`奇関数 $-${q}x$ は $0$。偶関数のみ残し $2\int_0^{${a}}(${p}x^2-${r})\,dx = ${ans}$`]
+      };
+    }
+  },
+  {
+    id: 200, chapter: "39 定積分", level: "標準", prereq: [196],
+    title: "定積分と微分法",
+    guide: [R`$\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$ を用いて両辺を $x$ で微分します。`, R`元の等式に $x=a$ を代入すると左辺が $\int_a^a f(t)\,dt = 0$ になります。`],
+    lecture: R`実際に積分を計算してから微分しなくても、上端が $x$、下端が定数なら、中の変数を $t$ から $x$ に書き換えるだけで導関数が求まります。`,
+    fillIn: [
+      { prompt: R`(2) $\int_a^x f(t)\,dt = x^2+2x-3$ の両辺を $x$ で微分すると左辺はどうなる？`, choices: [R`$f(x)$`, R`$f(x) - f(a)$`], ans: 0 },
+      { prompt: R`定数 $a$ を求めるために，元の等式に何を代入する？`, choices: [R`$x = 0$`, R`$x = a$`], ans: 1 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`(1) $g(x)=\displaystyle\int_3^x (t^2-2t+5)\,dt$ を微分せよ。<br>(2) $\displaystyle\int_a^x f(t)\,dt = x^2+2x-3$ を満たす $f(x)$ と $a$ を求めよ。`,
+        inputs: [
+          { label: "(1) g'(x)=", type: "expr", expr: "x^2-2*x+5", placeholder: "x^2-2x+5" },
+          { label: "(2) f(x)=", type: "expr", expr: "2*x+2", placeholder: "2x+2" },
+          { label: "(2) a=", type: "list", expr: "1, -3", placeholder: "1, -3" }
+        ],
+        steps: [R`(1) $g'(x)=x^2-2x+5$`, R`(2) 両辺微分より $f(x)=2x+2$`, R`$x=a$ 代入より $0=a^2+2a-3 \implies a=1, -3$`]
+      };
+      const r1 = randInt(1, 2), r2 = -randInt(1, 3), b = -(r1+r2), c = r1*r2;
+      return {
+        statement: R`$\displaystyle\int_a^x f(t)\,dt = x^2 ${b>=0?'+ '+b+'x':'- '+(-b)+'x'} ${c<0?'- '+(-c):'+ '+c}$ を満たす $f(x)$ と $a$ を求めよ。`,
+        inputs: [
+          { label: "f(x)=", type: "expr", expr: `2*x+${b}`, placeholder: "2x+..." },
+          { label: "a=", type: "list", expr: `${r1}, ${r2}`, placeholder: "カンマ区切り" }
+        ],
+        steps: [R`$f(x)=2x${b>=0?'+'+b:b}$`, R`$a^2${b>=0?'+'+b+'a':b+'a'}${c<0?c:'+'+c}=0 \implies a=${r1}, ${r2}$`]
+      };
+    }
+  },
+  {
+    id: 201, chapter: "40 定積分と図形の面積", level: "基本", prereq: [196, 197],
+    title: "放物線と $x$ 軸の間の面積 (1) …… 基本",
+    guide: [R`まずグラフをかき，指定区間で $x$ 軸の上側か下側かを調べます。`, R`下側 ($y<0$) ならマイナスを付けて積分 $\int_a^b \{-f(x)\}\,dx$ します。`],
+    lecture: R`面積は必ずプラスの値になります。もし定積分の結果がマイナスになったら、上下関係（符号）を間違えています。`,
+    fillIn: [
+      { prompt: R`(2) $y=-2x^2-1$ は $-2\leqq x\leqq 1$ で $x$ 軸のどちら側にある？`, choices: [R`上側 ($y>0$)`, R`下側 ($y<0$)`], ans: 1 },
+      { prompt: R`面積を求める正しい式は？`, choices: [R`$\int_{-2}^1 (-2x^2-1)\,dx$`, R`$\int_{-2}^1 (2x^2+1)\,dx$`], ans: 1 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`次の曲線と2直線および $x$ 軸で囲まれた面積 $S$ を求めよ。<br>(1) $y=x^2+2x+2,\ x=0,\ x=1$　　(2) $y=-2x^2-1,\ x=-2,\ x=1$`,
+        inputs: [
+          { label: "(1) S=", type: "number", expr: "10/3", placeholder: "10/3" },
+          { label: "(2) S=", type: "number", expr: "9", placeholder: "9" }
+        ],
+        steps: [R`(1) $\int_0^1 (x^2+2x+2)\,dx = \frac{10}{3}$`, R`(2) $\int_{-2}^1 (2x^2+1)\,dx = 9$`],
+        graph: {
+          xMin: -2, xMax: 2, yMin: -1, yMax: 6,
+          curves: [{ fn: x => x*x+2*x+2, color: '#1e40af' }],
+          fill: { a: 0, b: 1, top: x => x*x+2*x+2, bottom: () => 0 }, vLines: [0, 1]
+        }
+      };
+      const k = randInt(1, 3), b = randInt(1, 2);
+      return {
+        statement: R`$y=x^2+${k}x+1,\ x=0,\ x=${b}$ および $x$ 軸で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: `${b}^3/3+${k}*${b}^2/2+${b}`, placeholder: "分数" }],
+        steps: [R`$\int_0^{${b}}(x^2+${k}x+1)\,dx = ${fracTex(2*(b**3)+3*k*(b**2)+6*b, 6)}$`],
+        graph: {
+          xMin: -1, xMax: 3, yMin: -1, yMax: 8,
+          curves: [{ fn: x => x*x+k*x+1, color: '#1e40af' }],
+          fill: { a: 0, b, top: x => x*x+k*x+1, bottom: () => 0 }, vLines: [0, b]
+        }
+      };
+    }
+  },
+  {
+    id: 202, chapter: "40 定積分と図形の面積", level: "基本", prereq: [201],
+    title: "放物線と $x$ 軸の間の面積 (2) …… 交点を調べて計算",
+    guide: [R`方程式 $y=0$ を解いて $x$ 軸との交点の $x$ 座標（積分区間）を求めます。`, R`交点が分かれば 1/6 公式も使えます。`],
+    lecture: R`1/6公式 $\int_\alpha^\beta (x-\alpha)(x-\beta)\,dx = -\frac{1}{6}(\beta-\alpha)^3$ を使うと、分数計算のミスを大幅に減らせます。`,
+    fillIn: [
+      { prompt: R`(1) $y=x^2+2x-3$ と $x$ 軸の交点の $x$ 座標は？`, choices: [R`$x = -3, 1$`, R`$x = -1, 3$`], ans: 0 },
+      { prompt: R`$-3\leqq x\leqq 1$ で放物線は $x$ 軸の下側にあるので，面積は？`, choices: [R`$\frac{1}{6}(1-(-3))^3 = \frac{32}{3}$`, R`$-\frac{1}{6}(1-(-3))^3$`], ans: 0 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`次の放物線と $x$ 軸で囲まれた部分の面積 $S$ を求めよ。<br>(1) $y = x^2+2x-3$　　(2) $y = 4-x^2$`,
+        inputs: [
+          { label: "(1) S=", type: "number", expr: "32/3", placeholder: "32/3" },
+          { label: "(2) S=", type: "number", expr: "32/3", placeholder: "32/3" }
+        ],
+        steps: [R`(1) $x=-3, 1$ より $\frac{1}{6}(1-(-3))^3 = \frac{32}{3}$`, R`(2) $x=\pm 2$ より $2\int_0^2(4-x^2)\,dx = \frac{32}{3}$`],
+        graph: {
+          xMin: -4, xMax: 2.5, yMin: -5, yMax: 3,
+          curves: [{ fn: x => x*x+2*x-3, color: '#1e40af' }],
+          fill: { a: -3, b: 1, top: () => 0, bottom: x => x*x+2*x-3 }
+        }
+      };
+      const a = pick([1, 3, 4]);
+      return {
+        statement: R`放物線 $y = ${a*a} - x^2$ と $x$ 軸で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: `4*${a}^3/3`, placeholder: "分数" }],
+        steps: [R`$x=\pm ${a}$ より $S = \frac{1}{6}(${2*a})^3 = ${fracTex(4*(a**3), 3)}$`],
+        graph: {
+          xMin: -a-1, xMax: a+1, yMin: -2, yMax: a*a+2,
+          curves: [{ fn: x => a*a-x*x, color: '#1e40af' }],
+          fill: { a: -a, b: a, top: x => a*a-x*x, bottom: () => 0 }
+        }
+      };
+    }
+  },
+  {
+    id: 203, chapter: "40 定積分と図形の面積", level: "標準", prereq: [201, 202],
+    title: "放物線と $x$ 軸の間の面積 (3) …… 上下入替",
+    guide: [R`区間内で $x$ 軸をまたぐ場合，交点で積分区間を分割し，$y\geqq 0$ と $y\leqq 0$ を別々に積分します。`],
+    lecture: R`面積を求めるときのグラフは、頂点まで正確に描く必要はありません。「$x$ 軸との交点」と「上下関係」が分かれば十分です。`,
+    fillIn: [
+      { prompt: R`$y=x^2-3x$ は $1\leqq x\leqq 4$ の中でどこで $x$ 軸と交わる？`, choices: [R`$x = 0$`, R`$x = 3$`], ans: 1 },
+      { prompt: R`よって積分区間はどう分ける？`, choices: [R`$[1, 3]$（下側）と $[3, 4]$（上側）`, R`$[1, 4]$ を一気に積分する`], ans: 0 }
+    ],
+    generate(orig) {
+      const k = orig ? 3 : pick([2, 4]), end = k + 1;
+      const S1 = -((k**3/3 - k*(k**2)/2) - (1/3 - k/2));
+      const S2 = ((end**3/3 - k*(end**2)/2) - (k**3/3 - k*(k**2)/2));
+      return {
+        statement: R`放物線 $y=x^2-${k}x$ と $x$ 軸および $x=1, x=${end}$ で囲まれた2部分の面積の和を求めよ。`,
+        inputs: [{ label: "面積の和", type: "number", expr: `${S1+S2}`, placeholder: "31/6" }],
+        steps: [R`$x=${k}$ で分割し $\int_1^{${k}}(-x^2+${k}x)\,dx + \int_{${k}}^{${end}}(x^2-${k}x)\,dx = ${orig ? '\\frac{31}{6}' : fracTex(Math.round((S1+S2)*6), 6)}$`],
+        graph: {
+          xMin: -0.5, xMax: end+0.6, yMin: -k*k/4-1, yMax: end*(end-k)+1.5,
+          curves: [{ fn: x => x*x-k*x, color: '#1e40af' }],
+          fill: [{ a: 1, b: k, top: () => 0, bottom: x => x*x-k*x }, { a: k, b: end, top: x => x*x-k*x, bottom: () => 0 }],
+          vLines: [1, end]
+        }
+      };
+    }
+  },
+  {
+    id: 204, chapter: "40 定積分と図形の面積", level: "基本", prereq: [203],
+    title: "2つの曲線の間の面積",
+    guide: [R`グラフで上下関係を調べ，$\int_a^b \{(\text{上の式})-(\text{下の式})\}\,dx$ を計算します。`],
+    lecture: R`2曲線の上下関係がグラフから読み取りにくいときは、「(上の式) − (下の式)」を計算して平方完成などで常に正になることを確かめる方法もあります。`,
+    fillIn: [
+      { prompt: R`2曲線 $y=f(x), y=g(x)$ で $f(x)\geqq g(x)$ のとき面積は？`, choices: [R`$\int_a^b \{f(x)-g(x)\}\,dx$`, R`$\int_a^b \{f(x)+g(x)\}\,dx$`], ans: 0 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`(1) $y=x^2,\ y=x^2-2,\ x=-1,\ x=2$<br>(2) $y=-\frac{x^2}{2}+x+\frac{5}{2},\ y=1-x^2,\ x=0,\ x=2$`,
+        inputs: [
+          { label: "(1) S=", type: "number", expr: "6", placeholder: "6" },
+          { label: "(2) S=", type: "number", expr: "19/3", placeholder: "19/3" }
+        ],
+        steps: [R`(1) $\int_{-1}^2 2\,dx = 6$`, R`(2) $\int_0^2(\frac{x^2}{2}+x+\frac{3}{2})\,dx = \frac{19}{3}$`],
+        graph: {
+          xMin: -1.5, xMax: 2.5, yMin: -3, yMax: 5,
+          curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => x*x-2, color: '#0f766e' }],
+          fill: { a: -1, b: 2, top: x => x*x, bottom: x => x*x-2 }, vLines: [-1, 2]
+        }
+      };
+      const d = randInt(2, 5);
+      return {
+        statement: R`2曲線 $y=x^2,\ y=x^2-${d}$ と $x=-1,\ x=2$ で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: `${d*3}`, placeholder: "数値" }],
+        steps: [R`$\int_{-1}^2 ${d}\,dx = ${d*3}$`],
+        graph: {
+          xMin: -1.5, xMax: 2.5, yMin: -d-1, yMax: 5,
+          curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => x*x-d, color: '#0f766e' }],
+          fill: { a: -1, b: 2, top: x => x*x, bottom: x => x*x-d }, vLines: [-1, 2]
+        }
+      };
+    }
+  },
+  {
+    id: 205, chapter: "40 定積分と図形の面積", level: "標準", prereq: [202, 204],
+    title: "放物線と直線・2つの放物線の面積",
+    guide: [R`連立方程式から交点の $x$ 座標 $\alpha, \beta$ を求めます。`, R`1/6公式 $\int_\alpha^\beta (x-\alpha)(x-\beta)\,dx = -\frac{1}{6}(\beta-\alpha)^3$ を活用します（2つの放物線なら $x^2$ の係数の差 $|a-a'|$ を忘れずに！）。`],
+    lecture: R`1/6公式を使うときは、①「1/6 の前にマイナスが付く」、②「(上端−下端)の3乗」、③「$x^2$ の係数を括り出す」の3点に注意！`,
+    fillIn: [
+      { prompt: R`(1) $y=x^2-x-4$ と $y=x-1$ の交点の $x$ 座標は？`, choices: [R`$x = -1, 3$`, R`$x = 1, -3$`], ans: 0 },
+      { prompt: R`(2) $y=x^2-4$ と $y=-x^2-2x$ の引き算をすると $x^2$ の係数はどうなる？`, choices: [R`$-1$`, R`$-2$ （面積が2倍になる）`], ans: 1 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`(1) $y=x^2-x-4,\ y=x-1$　　(2) $y=x^2-4,\ y=-x^2-2x$`,
+        inputs: [
+          { label: "(1) S=", type: "number", expr: "32/3", placeholder: "32/3" },
+          { label: "(2) S=", type: "number", expr: "9", placeholder: "9" }
+        ],
+        steps: [R`(1) $x=-1, 3$ より $\frac{1}{6}(3-(-1))^3 = \frac{32}{3}$`, R`(2) $x=-2, 1$ より $2\cdot\frac{1}{6}(1-(-2))^3 = 9$`],
+        graph: {
+          xMin: -2.5, xMax: 4, yMin: -5, yMax: 5,
+          curves: [{ fn: x => x*x-x-4, color: '#1e40af' }, { fn: x => x-1, color: '#be123c' }],
+          fill: { a: -1, b: 3, top: x => x-1, bottom: x => x*x-x-4 }
+        }
+      };
+      const p = -randInt(1, 2), q = randInt(1, 3), m = p+q, c = -p*q;
+      return {
+        statement: R`放物線 $y=x^2$ と直線 $y=${m}x${c>=0?'+'+c:c}$ で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: `(${q-p})^3/6`, placeholder: "分数" }],
+        steps: [R`交点 $x=${p}, ${q}$ より $S = \frac{1}{6}(${q-p})^3 = ${fracTex((q-p)**3, 6)}$`],
+        graph: {
+          xMin: p-1, xMax: q+1, yMin: -1, yMax: Math.max(p*p, q*q)+2,
+          curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => m*x+c, color: '#be123c' }],
+          fill: { a: p, b: q, top: x => m*x+c, bottom: x => x*x }
+        }
+      };
+    }
+  },
+  {
+    id: 206, chapter: "40 定積分と図形の面積", level: "標準", prereq: [202, 203],
+    title: "3次関数のグラフと $x$ 軸の間の面積",
+    guide: [R`因数分解して $x$ 軸との共有点（重解＝接する、単解＝交わる）からグラフの概形を描きます。`, R`上下が入れ替わる場合は積分区間を分けます。`],
+    lecture: R`増減表を書かなくても、「$x^3$ の係数の符号」と「因数分解の形（接するか交わるか）」だけで面積計算に必要なグラフが描けます。`,
+    fillIn: [
+      { prompt: R`(1) $y=x^3-4x^2 = x^2(x-4)$ のグラフは $x=0$ で $x$ 軸とどうなる？`, choices: [R`突き抜けて交わる`, R`重解なので接する`], ans: 1 },
+      { prompt: R`$0\leqq x\leqq 4$ でグラフは $x$ 軸のどちら側？`, choices: [R`下側 ($y\leqq 0$)`, R`上側 ($y\geqq 0$)`], ans: 0 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`(1) $y=x^3-4x^2$ と $x$ 軸で囲まれた面積。<br>(2) $y=x^3-5x^2+6x$ と $x$ 軸で囲まれた2部分の面積の和。`,
+        inputs: [
+          { label: "(1) S=", type: "number", expr: "64/3", placeholder: "64/3" },
+          { label: "(2) 和=", type: "number", expr: "37/12", placeholder: "37/12" }
+        ],
+        steps: [R`(1) $\int_0^4 (-x^3+4x^2)\,dx = \frac{64}{3}$`, R`(2) $\int_0^2(x^3-5x^2+6x)\,dx + \int_2^3(-x^3+5x^2-6x)\,dx = \frac{37}{12}$`],
+        graph: {
+          xMin: -1, xMax: 4.8, yMin: -10, yMax: 4,
+          curves: [{ fn: x => x**3-4*x*x, color: '#1e40af' }],
+          fill: { a: 0, b: 4, top: () => 0, bottom: x => x**3-4*x*x }
+        }
+      };
+      const a = pick([2, 3, 5]);
+      return {
+        statement: R`曲線 $y=x^3-${a}x^2$ と $x$ 軸で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: `${a}^4/12`, placeholder: "分数" }],
+        steps: [R`$\int_0^{${a}}(${a}x^2-x^3)\,dx = ${fracTex(a**4, 12)}$`],
+        graph: {
+          xMin: -1, xMax: a+1, yMin: -(4*(a**3))/27-1, yMax: 4,
+          curves: [{ fn: x => x**3-a*x*x, color: '#1e40af' }],
+          fill: { a: 0, b: a, top: () => 0, bottom: x => x**3-a*x*x }
+        }
+      };
+    }
+  },
+  {
+    id: 207, chapter: "40 定積分と図形の面積", level: "標準", prereq: [203],
+    title: "絶対値を含む関数の定積分",
+    guide: [R`絶対値の中身 $x^2-4$ の正負が変わる境界 $x=2$ で積分区間を分割して絶対値を外します。`],
+    lecture: R`$\int_1^3 |x^2-4|\,dx$ の値は、図形的には「曲線 $y=|x^2-4|$ と $x$ 軸、$x=1, x=3$ で囲まれた面積」と同じ意味になります。`,
+    fillIn: [
+      { prompt: R`積分区間 $1\leqq x\leqq 3$ の中で、$x^2-4=0$ となる境界は？`, choices: [R`$x = 2$`, R`$x = -2, 2$`], ans: 0 },
+      { prompt: R`$1\leqq x\leqq 2$ のとき $|x^2-4|$ を外すと？`, choices: [R`$x^2-4$`, R`$-(x^2-4)$`], ans: 1 }
+    ],
+    generate(orig) {
+      const a = orig ? 2 : 1, b = orig ? 3 : 2, s = orig ? 1 : 0;
+      const F = x => (x**3)/3 - a*a*x;
+      const ans = -(F(a)-F(s)) + (F(b)-F(a));
+      return {
+        statement: R`定積分 $\displaystyle\int_{${s}}^{${b}} |x^2 - ${a*a}|\,dx$ を求めよ。`,
+        inputs: [{ label: "値", type: "number", expr: `${ans}`, placeholder: "数値" }],
+        steps: [R`$x=${a}$ で分割し $\int_{${s}}^{${a}}(${a*a}-x^2)\,dx + \int_{${a}}^{${b}}(x^2-${a*a})\,dx = ${orig ? '4' : fracTex(Math.round(ans*3), 3)}$`],
+        graph: {
+          xMin: -0.5, xMax: b+0.5, yMin: -0.5, yMax: b*b-a*a+2,
+          curves: [{ fn: x => Math.abs(x*x-a*a), color: '#1e40af' }],
+          fill: { a: s, b, top: x => Math.abs(x*x-a*a), bottom: () => 0 }, vLines: [s, b]
+        }
+      };
+    }
+  },
+  {
+    id: 208, chapter: "発展学習", level: "発展", prereq: [196],
+    title: "定積分を含む等式から関数を求める",
+    guide: [R`積分変数 $t$ に無関係な $x$ は $\int$ の前に出し，$\int_0^1 f(t)\,dt = k$ （定数）とおきます。`, R`できた $f(t)$ の式を $k = \int_0^1 f(t)\,dt$ に代入して $k$ の方程式を解きます。`],
+    lecture: R`上端と下端がともに「定数（0と1）」の定積分は、中身が未知の関数 $f(t)$ でも必ず「1つの定数 $k$」になります。これが最大のカギです。`,
+    fillIn: [
+      { prompt: R`$\int_0^1 x f(t)\,dt$ において、$x$ はどう扱える？`, choices: [R`積分変数 $t$ と無関係なので $\int$ の前に出せる`, R`$t$ と同じなので出せない`], ans: 0 },
+      { prompt: R`定数とおいた $\int_0^1 f(t)\,dt = k$ を使うと $f(x)$ は？`, choices: [R`$2x^2+1+k$`, R`$2x^2+kx+1$`], ans: 1 }
+    ],
+    generate(orig) {
+      const a = orig ? 2 : pick([2, 3, 4]), c = orig ? 1 : randInt(1, 3);
+      const kN = 2*a + 6*c;
+      return {
+        statement: R`$f(x)=${a}x^2+${c}+\displaystyle\int_0^1 x f(t)\,dt$ を満たす関数 $f(x)$ を求めよ。`,
+        inputs: [{ label: "f(x)=", type: "expr", expr: `${a}*x^2+(${kN}/3)*x+${c}`, placeholder: "2x^2+10/3*x+1" }],
+        steps: [R`$\int_0^1 f(t)\,dt = k$ とおくと $f(x)=${a}x^2+kx+${c}$`, R`$k=\int_0^1(${a}t^2+kt+${c})\,dt \implies k=${fracTex(kN, 3)}$`]
+      };
+    }
+  },
+  {
+    id: 209, chapter: "発展学習", level: "発展", prereq: [195, 200],
+    title: "定積分で表された関数の極値",
+    guide: [R`両辺を $x$ で微分して $f'(x)$ を求め，極値をとる $x$ を特定します。`, R`その $x$ を定積分に代入して極値を求めます（1/6公式も使えます）。`],
+    lecture: R`$f(2)=\int_2^2 t(t-2)\,dt = 0$ のように、下端と同じ $x$ を代入したときの極値は計算なしで即 $0$ と分かります！`,
+    fillIn: [
+      { prompt: R`$f(x)=\int_2^x t(t-2)\,dt$ を $x$ で微分すると $f'(x)$ は？`, choices: [R`$x(x-2)$`, R`$t(t-2)$`], ans: 0 },
+      { prompt: R`極大値をとる $x=0$ での値 $f(0) = \int_2^0 t(t-2)\,dt$ は？`, choices: [R`$-\frac{4}{3}$`, R`$\frac{4}{3}$`], ans: 1 }
+    ],
+    generate(orig) {
+      const a = orig ? 2 : pick([1, 3]);
+      const maxVal = (a**3)/6;
+      return {
+        statement: R`$f(x)=\displaystyle\int_${a}^x t(t-${a})\,dt$ の極大値と極小値を求めよ。`,
+        inputs: [
+          { label: "極大値", type: "number", expr: `${a}^3/6`, placeholder: "4/3" },
+          { label: "極小値", type: "number", expr: "0", placeholder: "0" }
+        ],
+        steps: [R`$f'(x)=x(x-${a})$ より $x=0$ で極大，$x=${a}$ で極小`, R`極大値 $f(0)=${fracTex(a**3, 6)}$，極小値 $f(${a})=0$`],
+        graph: {
+          xMin: -1.5, xMax: a+1.5, yMin: -1, yMax: maxVal+1.5,
+          curves: [{ fn: x => (x**3)/3 - (a/2)*x*x + maxVal, color: '#1e40af' }],
+          points: [{ x: 0, y: maxVal, label: '極大' }, { x: a, y: 0, label: '極小' }]
+        }
+      };
+    }
+  },
+  {
+    id: 210, chapter: "発展学習", level: "発展", prereq: [202, 205],
+    title: "面積の値から関数の係数を求める",
+    guide: [R`交点の $x$ 座標を $p$ で表し，1/6公式で面積 $S$ を $p$ の式にします。`, R`下のグラフのスライダーで $p$ を動かしてイメージを掴んでみましょう。`],
+    lecture: R`文字 $p$ が含まれていても、やることは例題202・205とまったく同じです。「$x^2$ の係数 $p$ を $\int$ の前に括り出す」のがポイントです。`,
+    fillIn: [
+      { prompt: R`$px^2-x=0$ の解は $x=0$ と何？`, choices: [R`$x = p$`, R`$x = \frac{1}{p}$`], ans: 1 },
+      { prompt: R`面積 $S$ を $p$ で表すと？`, choices: [R`$\frac{1}{6p^2}$`, R`$\frac{p}{6}$`], ans: 0 }
+    ],
+    generate(orig) {
+      const k = orig ? 3 : pick([1, 2, 4]);
+      const tN = orig ? 3 : k*k, tD = orig ? 2 : 6;
+      const pAns = orig ? "1/3" : `1/${k}`;
+      return {
+        statement: R`$p>0$ とする。$y=px^2-x$ と $x$ 軸で囲まれた面積 $S$ が $S=${fracTex(tN, tD)}$ となる $p$ を求めよ。`,
+        inputs: [{ label: "p=", type: "number", expr: pAns, placeholder: "1/3" }],
+        steps: [R`$S = -p\int_0^{1/p} x(x-\frac{1}{p})\,dx = \frac{1}{6p^2}$`, R`$\frac{1}{6p^2} = ${fracTex(tN, tD)} \implies p = ${orig?'\\frac{1}{3}':'\\frac{1}{'+k+'}'}$`],
+        slider: {
+          label: "p の値", min: 0.2, max: 1.5, step: 0.05, initial: orig ? 0.33 : 0.5,
+          onUpdate: p => ({
+            info: `現在の面積 S = ${(1/(6*p*p)).toFixed(3)}`,
+            graph: {
+              xMin: -0.5, xMax: 5.5, yMin: -1.5, yMax: 1.5,
+              curves: [{ fn: x => p*x*x - x, color: '#1e40af' }],
+              fill: { a: 0, b: 1/p, top: () => 0, bottom: x => p*x*x - x }
+            }
+          })
+        }
+      };
+    }
+  },
+  {
+    id: 211, chapter: "発展学習", level: "発展", prereq: [204],
+    title: "放物線とその接線の間の面積",
+    guide: [R`2つの接線の方程式と，その交点の $x$ 座標を求めます。`, R`(放物線) − (接線) は必ず $(x-\text{接点})^2$ の平方の形になります！`],
+    lecture: R`被積分関数が $(x-\alpha)^2$ になるため、公式 $\int (x-\alpha)^2\,dx = \frac{1}{3}(x-\alpha)^3+C$ を使うと計算が圧倒的に速くなります。`,
+    fillIn: [
+      { prompt: R`$(-1, 1)$ と $(2, 4)$ における接線の交点の $x$ 座標は？`, choices: [R`$x = \frac{1}{2}$ （ちょうど中点）`, R`$x = 1$`], ans: 0 },
+      { prompt: R`$-1\leqq x\leqq \frac{1}{2}$ での被積分関数 $x^2 - (-2x-1)$ は？`, choices: [R`$(x+1)^2$`, R`$(x-1)^2$`], ans: 0 }
+    ],
+    generate(orig) {
+      const a = orig ? -1 : -randInt(1, 2), b = orig ? 2 : randInt(1, 3), mid = (a+b)/2;
+      return {
+        statement: R`放物線 $y=x^2$ 上の2点 $(${a}, ${a*a}),\ (${b}, ${b*b})$ の接線とこの放物線で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: `(${b}-${a})^3/12`, placeholder: "9/4" }],
+        steps: [R`2接線の交点は $x=${fracTex(a+b, 2)}$`, R`$\int_{${a}}^{${fracTex(a+b,2)}}(x-(${a}))^2\,dx + \int_{${fracTex(a+b,2)}}^{${b}}(x-${b})^2\,dx = ${fracTex((b-a)**3, 12)}$`],
+        graph: {
+          xMin: a-0.8, xMax: b+0.8, yMin: a*b-1, yMax: Math.max(a*a, b*b)+1,
+          curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => 2*a*x-a*a, color: '#be123c' }, { fn: x => 2*b*x-b*b, color: '#0f766e' }],
+          fill: [{ a, b: mid, top: x => x*x, bottom: x => 2*a*x-a*a }, { a: mid, b, top: x => x*x, bottom: x => 2*b*x-b*b }]
+        }
+      };
+    }
+  },
+  {
+    id: 212, chapter: "発展学習", level: "発展", prereq: [204],
+    title: "2つの放物線とその共通接線の間の面積",
+    guide: [R`$C_1$ 上の接線が $C_2$ に接する条件（判別式 $D=0$）から接線 $l$ を決定します。`, R`$C_1$ と $C_2$ の交点で積分区間を分けます。`],
+    lecture: R`2つの放物線 $C_1, C_2$ の $x^2$ の係数がともに $1$ なので、対称性より2つの分割領域の面積は等しくなります。`,
+    fillIn: [
+      { prompt: R`$C_1$ 上の点 $(a, a^2)$ での接線 $y=2ax-a^2$ が $C_2$ に接する条件は？`, choices: [R`連立した2次方程式の判別式 $D=0$`, R`頂点の座標が一致する`], ans: 0 }
+    ],
+    generate(orig) {
+      const p = orig ? 2 : 4, bC = -2*p, cC = 2*p*p, aV = p/2, xC = p, xT2 = aV + p;
+      const S = ((p/2)**3 * 2)/3;
+      return {
+        statement: R`$C_1:y=x^2$ と $C_2:y=x^2${bC}x+${cC}$ の共通接線 $l$ と $C_1, C_2$ で囲まれた面積 $S$ を求めよ。`,
+        inputs: [
+          { label: "l:", type: "line", expr: `${p}*x-${aV*aV}`, placeholder: "y=2x-1" },
+          { label: "S=", type: "number", expr: `${S}`, placeholder: "2/3" }
+        ],
+        steps: [R`$l: y=${p}x-${aV*aV}$`, R`交点 $x=${xC}$ で分割し $S = ${orig?'\\frac{2}{3}':fracTex(Math.round(S*3), 3)}$`],
+        graph: {
+          xMin: 0, xMax: xT2+1, yMin: -2, yMax: xT2*xT2,
+          curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => x*x+bC*x+cC, color: '#0f766e' }, { fn: x => p*x-aV*aV, color: '#be123c' }],
+          fill: [{ a: aV, b: xC, top: x => x*x, bottom: x => p*x-aV*aV }, { a: xC, b: xT2, top: x => x*x+bC*x+cC, bottom: x => p*x-aV*aV }]
+        }
+      };
+    }
+  },
+  {
+    id: 213, chapter: "発展学習", level: "発展", prereq: [204],
+    title: "3次関数のグラフと接線の間の面積",
+    guide: [R`$x=\alpha$ で接するとき，$C$ と $l$ の式を引いた 3次式は必ず $(x-\alpha)^2$ で割り切れます。`],
+    lecture: R`積分計算では $(x+1)^2(x-2) = (x+1)^2\{(x+1)-3\} = (x+1)^3 - 3(x+1)^2$ と変形すると $\int (x+1)^n\,dx$ が使えて暗算レベルで解けます。`,
+    fillIn: [
+      { prompt: R`$(-1, 1)$ で接するとき，$x^3-3x-2 = 0$ は必ず何を因数にもつ？`, choices: [R`$(x-1)^2$`, R`$(x+1)^2$`], ans: 1 }
+    ],
+    generate(orig) {
+      if (orig) return {
+        statement: R`$C:y=x^3-2x$ 上の点 $(-1, 1)$ での接線 $l$ について，(1) $l$ の式，(2) 接点以外の共有点の $x$ 座標，(3) $C$ と $l$ で囲まれた面積 $S$。`,
+        inputs: [
+          { label: "(1) l:", type: "line", expr: "x+2", placeholder: "y=x+2" },
+          { label: "(2) x=", type: "number", expr: "2", placeholder: "2" },
+          { label: "(3) S=", type: "number", expr: "27/4", placeholder: "27/4" }
+        ],
+        steps: [R`(1) $y=x+2$`, R`(2) $(x+1)^2(x-2)=0 \implies x=2$`, R`(3) $\int_{-1}^2 \{(x+2)-(x^3-2x)\}\,dx = \frac{27}{4}$`],
+        graph: {
+          xMin: -2, xMax: 2.6, yMin: -2, yMax: 5.5,
+          curves: [{ fn: x => x**3-2*x, color: '#1e40af' }, { fn: x => x+2, color: '#be123c' }],
+          fill: { a: -1, b: 2, top: x => x+2, bottom: x => x**3-2*x }
+        }
+      };
+      const k = pick([3, 4]), y0 = 1-k, m = 3-k, b = y0-m;
+      return {
+        statement: R`$C:y=x^3-${k}x$ 上の点 $(1, ${y0})$ の接線 $l$ と $C$ で囲まれた面積 $S$ を求めよ。`,
+        inputs: [{ label: "l:", type: "line", expr: `${m}*x+${b}`, placeholder: "y=..." }, { label: "S=", type: "number", expr: "27/4", placeholder: "27/4" }],
+        steps: [R`$l: y=${m}x${b>=0?'+'+b:b}$`, R`$(x-1)^2(x+2)=0$ より $S=\frac{27}{4}$`],
+        graph: {
+          xMin: -2.5, xMax: 2, yMin: -4, yMax: 4,
+          curves: [{ fn: x => x**3-k*x, color: '#1e40af' }, { fn: x => m*x+b, color: '#be123c' }],
+          fill: { a: -2, b: 1, top: x => x**3-k*x, bottom: x => m*x+b }
+        }
+      };
+    }
+  },
+  {
+    id: 214, chapter: "発展学習", level: "発展", prereq: [205],
+    title: "放物線と円が囲む面積",
+    guide: [R`円の式 $y=2+\sqrt{4-x^2}$ は数学IIでは積分できないため，扇形と三角形に図形分割します。`],
+    lecture: R`円が絡む面積は「（扇形 − 三角形）＋（直線と放物線の間の面積）」のハイブリッド計算が鉄則です。`,
+    fillIn: [
+      { prompt: R`円 $x^2+(y-2)^2=4$ と $y=x^2$ の交点（原点以外）の $y$ 座標は？`, choices: [R`$y = 3$`, R`$y = 4$`], ans: 0 },
+      { prompt: R`上の円弧部分の面積はどう求める？`, choices: [R`無理やり積分する`, R`扇形 $ABC$ − $\triangle ABC$ で求める`], ans: 1 }
+    ],
+    generate() {
+      return {
+        statement: R`連立不等式 $x^2+(y-2)^2 \leqq 4,\quad y \geqq x^2$ の表す領域の面積 $S$ を求めよ。`,
+        inputs: [{ label: "S=", type: "number", expr: "4*pi/3 + 3*sqrt(3)", placeholder: "4*pi/3 + 3*sqrt(3)" }],
+        steps: [R`交点は $(0,0), (\pm\sqrt{3}, 3)$。中心角は $\frac{2}{3}\pi$`, R`$(\text{扇形}-\triangle ABC) + \int_{-\sqrt{3}}^{\sqrt{3}}(3-x^2)\,dx = \frac{4}{3}\pi + 3\sqrt{3}$`],
+        graph: {
+          xMin: -2.5, xMax: 2.5, yMin: -0.5, yMax: 4.5,
+          curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => 2+Math.sqrt(Math.max(0,4-x*x)), color: '#0f766e' }, { fn: x => 2-Math.sqrt(Math.max(0,4-x*x)), color: '#0f766e' }],
+          fill: { a: -Math.sqrt(3), b: Math.sqrt(3), top: x => 2+Math.sqrt(Math.max(0,4-x*x)), bottom: x => x*x }
+        }
+      };
+    }
+  },
+  {
+    id: 215, chapter: "発展学習", level: "発展", prereq: [205],
+    title: "面積を2等分する直線の傾き",
+    guide: [R`上の部分と下の部分を別々に比べず，「全体の面積 $S$ ＝ 下側の面積 $S_1 \times 2$」と立式します。`],
+    lecture: R`$(a+1)^3 = 2$ は展開せず、そのまま 3乗根 $a+1 = \sqrt[3]{2}$ を使って一発で解きます。`,
+    fillIn: [
+      { prompt: R`上側の面積 $S_2$ を直接積分するより楽な条件式は？`, choices: [R`全体の面積 $S = 2 S_1$`, R`$S_1 = S_2$ をそのまま解く`], ans: 0 }
+    ],
+    generate(orig) {
+      const k = orig ? 1 : 2, aV = k*(Math.cbrt(2)-1);
+      return {
+        statement: R`放物線 $y=x(x-${k})$ と直線 $y=ax$ ($a>0$) で囲まれた面積が $x$ 軸で2等分されるとき，$a$ を求めよ。`,
+        inputs: [{ label: "a=", type: "number", expr: `${k}*(cbrt(2)-1)`, placeholder: orig?"cbrt(2)-1":"2*(cbrt(2)-1)" }],
+        steps: [R`$S=\frac{1}{6}(a+${k})^3,\ S_1=\frac{1}{6}\cdot ${k}^3$`, R`$S=2S_1 \implies (a+${k})^3 = 2\cdot ${k}^3 \implies a = ${k===1?'':k}(\sqrt[3]{2}-1)$`],
+        graph: {
+          xMin: -0.5, xMax: k+aV+0.8, yMin: -k*k/4-0.5, yMax: 1.5,
+          curves: [{ fn: x => x*(x-k), color: '#1e40af' }, { fn: x => aV*x, color: '#be123c' }],
+          fill: { a: 0, b: k+aV, top: x => aV*x, bottom: x => x*(x-k) }
+        }
+      };
+    }
+  },
+  {
+    id: 216, chapter: "発展学習", level: "発展", prereq: [203],
+    title: "面積の最小値（微分利用）",
+    guide: [R`交点 $x=m$ で積分区間を分けて面積 $S(m)$ を $m$ の3次関数で表し，微分して最小値を求めます。`, R`下のスライダーで $m$ を動かして面積が一番小さくなる瞬間を探してみましょう！`],
+    lecture: R`積分を使って求めた面積 $S(m)$ を、さらに「微分」して最小値を求める、微積分の総合問題です。`,
+    fillIn: [
+      { prompt: R`$0\leqq x\leqq m$ と $m\leqq x\leqq 1$ で上下関係はどうなる？`, choices: [R`どちらも放物線が上`, R`途中で直線と放物線の上下が入れ替わる`], ans: 1 }
+    ],
+    generate() {
+      const calcS = m => (m**3)/3 - m/2 + 1/3;
+      return {
+        statement: R`$0<m<1$ とする。$0\leqq x\leqq 1$ で $y=x^2$ と $y=mx$ で囲まれた2部分の面積の和 $S(m)$ と，その最小値および $m$ を求めよ。`,
+        inputs: [
+          { label: "(1) S(m)=", type: "expr", expr: "m^3/3-m/2+1/3", placeholder: "m^3/3 - m/2 + 1/3" },
+          { label: "(2) m=", type: "number", expr: "sqrt(2)/2", placeholder: "sqrt(2)/2" },
+          { label: "(2) 最小値=", type: "number", expr: "(2-sqrt(2))/6", placeholder: "(2-sqrt(2))/6" }
+        ],
+        steps: [R`(1) $S(m) = \int_0^m(mx-x^2)\,dx + \int_m^1(x^2-mx)\,dx = \frac{m^3}{3}-\frac{m}{2}+\frac{1}{3}$`, R`(2) $S'(m)=m^2-\frac{1}{2}=0 \implies m=\frac{\sqrt{2}}{2}$ で最小値 $\frac{2-\sqrt{2}}{6}$`],
+        slider: {
+          label: "傾き m の値", min: 0.1, max: 0.95, step: 0.01, initial: 0.71,
+          onUpdate: m => ({
+            info: `現在の面積 S(${m.toFixed(2)}) = ${calcS(m).toFixed(4)}`,
+            graph: {
+              xMin: -0.15, xMax: 1.15, yMin: -0.1, yMax: 1.1,
+              curves: [{ fn: x => x*x, color: '#1e40af' }, { fn: x => m*x, color: '#be123c' }],
+              fill: [{ a: 0, b: m, top: x => m*x, bottom: x => x*x }, { a: m, b: 1, top: x => x*x, bottom: x => m*x }],
+              vLines: [1]
+            }
+          })
+        }
+      };
+    }
+  }
+];
+
+// ==========================================
+// 4. 状態管理・UI更新
+// ==========================================
+let currentId = 193, isOrig = true, currentInst = null;
+let hintLevel = 0, activeFilter = 'all', focusedInput = null;
+let ratings = JSON.parse(localStorage.getItem('integral_ratings_v2') || '{}'); // { id: 'A'|'B'|'C' }
+
+function renderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+      throwOnError: false
+    });
+  }
+}
+
+function updateProgress() {
+  const mastered = Object.values(ratings).filter(v => v === 'A' || v === 'B').length;
+  document.getElementById('progress-pill').textContent = `${mastered} / ${PROBLEMS.length} 習得`;
+}
+
+function renderSidebar() {
+  const list = document.getElementById('problem-list');
+  list.innerHTML = '';
+  let lastCh = '';
+  PROBLEMS.forEach(p => {
+    const r = ratings[p.id];
+    if (activeFilter === 'todo' && (r === 'A' || r === 'B')) return;
+    if (activeFilter === 'A' && r !== 'A') return;
+
+    if (p.chapter !== lastCh) {
+      const lbl = document.createElement('div');
+      lbl.className = 'chapter-label'; lbl.textContent = p.chapter;
+      list.appendChild(lbl); lastCh = p.chapter;
+    }
+    const btn = document.createElement('button');
+    btn.className = 'prob-item' + (p.id === currentId ? ' active' : '');
+    const markTxt = r === 'A' ? '◎' : (r === 'B' ? '○' : (r === 'C' ? '×' : ''));
+    const markCls = r ? `mark-${r}` : '';
+    btn.innerHTML = `
+      <span class="badge badge-${p.level}">${p.level}</span>
+      <span>例題 ${p.id}</span>
+      <span class="rating-mark ${markCls}">${markTxt}</span>
+    `;
+    btn.onclick = () => loadProblem(p.id, true);
+    list.appendChild(btn);
+  });
+}
+
+function loadProblem(id, orig = true) {
+  currentId = id; isOrig = orig; hintLevel = 0;
+  const prob = PROBLEMS.find(p => p.id === id);
+  currentInst = prob.generate(orig);
+
+  document.getElementById('p-badge').className = `badge badge-${prob.level}`;
+  document.getElementById('p-badge').textContent = prob.level;
+  document.getElementById('p-chapter').textContent = prob.chapter;
+  document.getElementById('mode-tag').textContent = orig ? '【教科書の例題】' : '【ランダム類題】';
+  document.getElementById('p-title').innerHTML = `例題 ${prob.id}：${prob.title}`;
+
+  // 前提リンク
+  const preRow = document.getElementById('prereq-row');
+  preRow.innerHTML = prob.prereq.length ? '<span>困ったら →</span>' : '';
+  prob.prereq.forEach(pid => {
+    const b = document.createElement('button');
+    b.className = 'prereq-link'; b.textContent = `例題 ${pid}`;
+    b.onclick = () => loadProblem(pid, true);
+    preRow.appendChild(b);
+  });
+
+  document.getElementById('p-statement').innerHTML = currentInst.statement;
+
+  // グラフ＆スライダー
+  const gWrap = document.getElementById('graph-wrap');
+  const sBox = document.getElementById('slider-container');
+  const gridEl = document.getElementById('grid-prob');
+  const canvas = document.getElementById('plot-canvas');
+
+  if (currentInst.slider) {
+    gWrap.classList.remove('hidden'); gridEl.style.gridTemplateColumns = '';
+    sBox.classList.remove('hidden');
+    const sl = currentInst.slider;
+    sBox.innerHTML = `
+      <div style="display:flex; justify-content:space-between;">
+        <strong>${sl.label}</strong><span id="sl-val">${sl.initial}</span>
+      </div>
+      <input type="range" id="graph-slider" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${sl.initial}" />
+      <div id="sl-info" style="color:var(--primary); font-weight:700;"></div>
+    `;
+    const updateSl = val => {
+      document.getElementById('sl-val').textContent = Number(val).toFixed(2);
+      const res = sl.onUpdate(Number(val));
+      document.getElementById('sl-info').textContent = res.info;
+      drawGraph(canvas, res.graph);
+    };
+    document.getElementById('graph-slider').oninput = e => updateSl(e.target.value);
+    updateSl(sl.initial);
+  } else if (currentInst.graph) {
+    gWrap.classList.remove('hidden'); gridEl.style.gridTemplateColumns = '';
+    sBox.classList.add('hidden');
+    drawGraph(canvas, currentInst.graph);
+  } else {
+    gWrap.classList.add('hidden'); gridEl.style.gridTemplateColumns = '1fr';
+  }
+
+  // 入力欄＋リアルタイムプレビュー
+  const inWrap = document.getElementById('inputs-container');
+  inWrap.innerHTML = '';
+  document.getElementById('keypad').classList.add('hidden');
+  currentInst.inputs.forEach((inp, idx) => {
+    const item = document.createElement('div');
+    item.className = 'answer-item';
+    item.innerHTML = `
+      <div class="answer-row">
+        <span class="answer-label">${inp.label}</span>
+        <input type="text" class="math-input" id="ans-in-${idx}" placeholder="${inp.placeholder}" />
+        <span class="preview-chip hidden" id="ans-pv-${idx}"></span>
+        <span class="fb-badge hidden" id="ans-fb-${idx}"></span>
+      </div>
+    `;
+    inWrap.appendChild(item);
+    const inputEl = item.querySelector('input');
+    const pvEl = item.querySelector('.preview-chip');
+    inputEl.onfocus = () => {
+      focusedInput = inputEl;
+      document.getElementById('keypad').classList.remove('hidden');
+    };
+    inputEl.oninput = () => {
+      const tex = renderPreviewTex(inputEl.value);
+      if (tex) { pvEl.textContent = tex; pvEl.classList.remove('hidden'); renderMath(pvEl); }
+      else pvEl.classList.add('hidden');
+    };
+  });
+
+  // ヒント＆自己評価リセット
+  document.getElementById('overall-msg').textContent = '';
+  document.getElementById('hint-area').classList.add('hidden');
+  document.getElementById('hint-area').innerHTML = '';
+  document.getElementById('btn-step-hint').textContent = `💡 ヒントを見る (0/${prob.guide.length})`;
+  document.getElementById('self-rate-bar').classList.add('hidden');
+
+  // 穴埋めお助けタブ
+  const fillWrap = document.getElementById('fill-container');
+  fillWrap.innerHTML = '';
+  prob.fillIn.forEach((f, sIdx) => {
+    const box = document.createElement('div');
+    box.className = 'fill-step';
+    box.innerHTML = `<div><strong>Step ${sIdx+1}.</strong> ${f.prompt}</div><div class="fill-choices"></div>`;
+    const cWrap = box.querySelector('.fill-choices');
+    f.choices.forEach((ch, cIdx) => {
+      const cb = document.createElement('button');
+      cb.className = 'choice-btn'; cb.innerHTML = ch;
+      cb.onclick = () => {
+        cWrap.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+        cb.classList.add(cIdx === f.ans ? 'correct' : 'wrong');
+      };
+      cWrap.appendChild(cb);
+    });
+    fillWrap.appendChild(box);
+  });
+
+  // 解説・Lectureタブ
+  document.getElementById('solution-steps').innerHTML =
+    currentInst.steps.map(s => `<div class="step-line">${s}</div>`).join('');
+  document.getElementById('lecture-area').innerHTML = `<strong>📌 Lecture（ポイント）</strong><br>${prob.lecture}`;
+
+  renderSidebar();
+  renderMath(document.querySelector('main'));
+}
+
+// ==========================================
+// 5. イベント配線
+// ==========================================
+// タブ切替
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    ['solve', 'fill', 'explain'].forEach(name => {
+      document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== t);
+    });
+    renderMath(document.getElementById(`tab-${t}`));
+  };
+});
+
+// フィルタ
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderSidebar();
+  };
+});
+
+// 数式パレット挿入
+document.querySelectorAll('.key-btn').forEach(btn => {
+  btn.onmousedown = e => {
+    e.preventDefault(); // inputのフォーカスを奪わない
+    if (!focusedInput) return;
+    const ins = btn.dataset.ins;
+    const s = focusedInput.selectionStart, end = focusedInput.selectionEnd;
+    focusedInput.value = focusedInput.value.slice(0, s) + ins + focusedInput.value.slice(end);
+    const pos = ins.endsWith('()') ? s + ins.length - 1 : s + ins.length;
+    focusedInput.setSelectionRange(pos, pos);
+    focusedInput.dispatchEvent(new Event('input'));
+  };
+});
+
+// 段階ヒント
+document.getElementById('btn-step-hint').onclick = () => {
+  const prob = PROBLEMS.find(p => p.id === currentId);
+  if (hintLevel < prob.guide.length) hintLevel++;
+  const hBox = document.getElementById('hint-area');
+  hBox.classList.remove('hidden');
+  hBox.innerHTML = prob.guide.slice(0, hintLevel).map((g, i) => `<div><strong>ヒント${i+1}：</strong>${g}</div>`).join('');
+  document.getElementById('btn-step-hint').textContent = `💡 ヒントを見る (${hintLevel}/${prob.guide.length})`;
+  renderMath(hBox);
+};
+
+// 答え合わせ & 自己評価表示
+document.getElementById('btn-check').onclick = () => {
+  let allOk = true;
+  currentInst.inputs.forEach((inp, idx) => {
+    const val = document.getElementById(`ans-in-${idx}`).value;
+    const fb = document.getElementById(`ans-fb-${idx}`);
+    const res = checkAnswer(val, inp);
+    fb.classList.remove('hidden', 'fb-ok', 'fb-ng');
+    fb.classList.add(res.ok ? 'fb-ok' : 'fb-ng');
+    fb.textContent = res.msg;
+    if (!res.ok) allOk = false;
+  });
+
+  const msgEl = document.getElementById('overall-msg');
+  msgEl.style.color = allOk ? 'var(--success)' : 'var(--accent)';
+  msgEl.textContent = allOk ? '全問正解！' : '惜しい！赤字のヒントを確認しよう';
+
+  // 自己評価バーを表示
+  const rateBar = document.getElementById('self-rate-bar');
+  rateBar.classList.remove('hidden');
+  updateRateButtonsUI();
+};
+
+function updateRateButtonsUI() {
+  const r = ratings[currentId];
+  document.querySelectorAll('.rate-btn').forEach(b => {
+    b.className = 'rate-btn' + (b.dataset.rate === r ? ` sel-${r}` : '');
+  });
+}
+
+document.querySelectorAll('.rate-btn').forEach(btn => {
+  btn.onclick = () => {
+    ratings[currentId] = btn.dataset.rate;
+    localStorage.setItem('integral_ratings_v2', JSON.stringify(ratings));
+    updateRateButtonsUI();
+    updateProgress();
+    renderSidebar();
+  };
+});
+
+document.getElementById('btn-original').onclick = () => loadProblem(currentId, true);
+document.getElementById('btn-variant').onclick = () => loadProblem(currentId, false);
+
+// 公式モーダル
+document.getElementById('btn-open-formula').onclick = () => {
+  const m = document.getElementById('formula-modal');
+  m.classList.remove('hidden');
+  renderMath(m);
+};
+document.getElementById('btn-close-formula').onclick = () => document.getElementById('formula-modal').classList.add('hidden');
+document.getElementById('formula-modal').onclick = e => {
+  if (e.target.id === 'formula-modal') e.target.classList.add('hidden');
+};
+
+// 手書きメモドロワー（Pointer Events対応）
+const scratchDrawer = document.getElementById('scratch-drawer');
+const sCanvas = document.getElementById('scratch-canvas');
+const sCtx = sCanvas.getContext('2d');
+let penColor = '#0f172a', penSize = 2, isDrawing = false;
+
+function resizeScratch() {
+  const rect = sCanvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  const img = sCanvas.width > 0 ? sCtx.getImageData(0, 0, sCanvas.width, sCanvas.height) : null;
+  sCanvas.width = rect.width; sCanvas.height = rect.height;
+  if (img) sCtx.putImageData(img, 0, 0);
+}
+
+document.getElementById('btn-toggle-scratch').onclick = e => {
+  scratchDrawer.classList.toggle('hidden');
+  e.target.classList.toggle('active');
+  if (!scratchDrawer.classList.contains('hidden')) setTimeout(resizeScratch, 20);
+};
+
+document.querySelectorAll('.pen-dot').forEach(dot => {
+  dot.onclick = () => {
+    document.querySelectorAll('.pen-dot').forEach(d => d.classList.remove('active'));
+    dot.classList.add('active');
+    penColor = dot.dataset.color; penSize = Number(dot.dataset.size);
+  };
+});
+document.getElementById('btn-eraser').onclick = () => { penColor = '#ffffff'; penSize = 18; };
+document.getElementById('btn-clear-scratch').onclick = () => sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+
+sCanvas.addEventListener('pointerdown', e => {
+  isDrawing = true; sCanvas.setPointerCapture(e.pointerId);
+  const r = sCanvas.getBoundingClientRect();
+  sCtx.beginPath(); sCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+});
+sCanvas.addEventListener('pointermove', e => {
+  if (!isDrawing) return;
+  const r = sCanvas.getBoundingClientRect();
+  sCtx.strokeStyle = penColor; sCtx.lineWidth = penSize; sCtx.lineCap = 'round';
+  sCtx.lineTo(e.clientX - r.left, e.clientY - r.top); sCtx.stroke();
+});
+sCanvas.addEventListener('pointerup', () => { isDrawing = false; });
+
+// 初期化
+window.addEventListener('DOMContentLoaded', () => {
+  updateProgress();
+  loadProblem(193, true);
+});
+</script>
+</body>
+</html>
